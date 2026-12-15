@@ -432,7 +432,7 @@ export default function App() {
               place: "Exército Brasileiro · Suzano/SP",
             },
             {
-              title: "Jovem Aprendiz — Guarda Mirim",
+              title: "Guarda Mirim",
               place: "Guarda Mirim de Suzano · Suzano/SP",
             },
             {
@@ -440,7 +440,7 @@ export default function App() {
               place: "System Informática",
             },
             {
-              title: "Pacote Office 360",
+              title: "Pacote Office 365",
               place: "Microsoft Office",
             },
           ].map((item) => (
