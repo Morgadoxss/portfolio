@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Portfólio — visual moderno/premium, mobile-first. Tokens alimentam as
+   classes bg-[var(--pf-*)] / text-[var(--pf-*)] do App; tema escuro usa a
+   mesma linguagem, invertida. */
+:root {
+  --pf-bg: #f7f9fc;
+  --pf-surface: #ffffff;
+  --pf-surface2: #eef3fb;
+  --pf-text: #0f172a;
+  --pf-muted: #5b6b82;
+  --pf-border: #e2e8f0;
+  --pf-accent: #2563eb;
+  --pf-accent2: #118dff;
+  --pf-on-accent: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --pf-bg: #0b1220;
+  --pf-surface: #111a2e;
+  --pf-surface2: #1a2742;
+  --pf-text: #f1f5f9;
+  --pf-muted: #94a3b8;
+  --pf-border: #24304d;
+  --pf-accent: #3b82f6;
+  --pf-accent2: #118dff;
+  --pf-on-accent: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--pf-bg);
+  color: var(--pf-text);
+}
+
+/* entrada suave das seções/cards */
+@keyframes pf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pf-rise {
+  animation: pf-rise 0.55s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pf-rise {
+    animation: none;
+  }
+}
