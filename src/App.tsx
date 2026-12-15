@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const GITHUB = 'https://github.com/Morgadoxss'
 
@@ -132,15 +132,22 @@ function Section({
   id,
   title,
   subtitle,
+  compact = false,
   children
 }: {
   id: string
   title: string
   subtitle?: string
+  compact?: boolean
   children: React.ReactNode
 }) {
   return (
-    <section id={id} className="mx-auto w-full max-w-5xl px-5 py-12 sm:py-16">
+    <section
+      id={id}
+      className={`mx-auto w-full max-w-5xl px-5 ${
+        compact ? 'py-8 sm:py-10' : 'py-12 sm:py-16'
+      }`}
+    >
       <div className="pf-rise">
         <h2 className="text-2xl font-extrabold tracking-tight text-[var(--pf-text)] sm:text-3xl">
           {title}
@@ -150,8 +157,105 @@ function Section({
         )}
         <div className="mt-3 h-1 w-14 rounded-full bg-[var(--pf-accent)]" />
       </div>
-      <div className="mt-8">{children}</div>
+      <div className={compact ? 'mt-6' : 'mt-8'}>{children}</div>
     </section>
+  )
+}
+
+function ProjectsCarousel() {
+  const trackRef = useRef<HTMLDivElement>(null)
+
+  const scrollByCard = (direction: 1 | -1) => {
+    const track = trackRef.current
+    if (!track) return
+    const card = track.querySelector<HTMLElement>('[data-project-card]')
+    const amount = card ? card.offsetWidth + 16 : track.clientWidth * 0.85
+    track.scrollBy({ left: direction * amount, behavior: 'smooth' })
+  }
+
+  return (
+    <div className="relative">
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <p className="text-sm font-semibold text-[var(--pf-muted)]">
+          Deslize para o lado para ver todos →
+        </p>
+        <div className="hidden shrink-0 gap-2 sm:flex">
+          <button
+            type="button"
+            onClick={() => scrollByCard(-1)}
+            aria-label="Projeto anterior"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--pf-border)] bg-[var(--pf-surface)] font-extrabold transition hover:bg-[var(--pf-surface2)]"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByCard(1)}
+            aria-label="Próximo projeto"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--pf-border)] bg-[var(--pf-surface)] font-extrabold transition hover:bg-[var(--pf-surface2)]"
+          >
+            →
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={trackRef}
+        className="pf-carousel -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-3 sm:mx-0 sm:px-1"
+        aria-label="Projetos em carrossel"
+      >
+        {PROJECTS.map((project, i) => (
+          <article
+            key={project.name}
+            data-project-card
+            className="pf-rise flex w-[82%] shrink-0 snap-start flex-col rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-5 shadow-sm transition hover:shadow-md sm:w-[46%] lg:w-[31.5%]"
+            style={{ animationDelay: `${i * 70}ms` }}
+          >
+            <div
+              aria-hidden
+              className="mb-4 h-1.5 w-12 rounded-full"
+              style={{ background: project.accent }}
+            />
+            <h3 className="text-lg font-extrabold tracking-tight">{project.name}</h3>
+            <p className="mt-0.5 text-sm font-bold" style={{ color: project.accent }}>
+              {project.tagline}
+            </p>
+            <p className="mt-2.5 line-clamp-4 flex-1 text-sm leading-relaxed text-[var(--pf-muted)]">
+              {project.description}
+            </p>
+            <div className="mt-3.5 flex flex-wrap gap-1.5">
+              {project.stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-full bg-[var(--pf-surface2)] px-2 py-0.5 text-[11px] font-bold text-[var(--pf-muted)]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+            <div className="mt-5 flex gap-2.5">
+              <a
+                href={project.site}
+                target="_blank"
+                rel="noreferrer"
+                className="flex-1 rounded-lg px-3 py-2 text-center text-sm font-bold text-white shadow transition hover:brightness-110"
+                style={{ background: project.accent }}
+              >
+                Abrir site ↗
+              </a>
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noreferrer"
+                className="flex-1 rounded-lg border border-[var(--pf-border)] px-3 py-2 text-center text-sm font-bold transition hover:bg-[var(--pf-surface2)]"
+              >
+                Código ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
   )
 }
 
@@ -180,10 +284,28 @@ export default function App() {
               Projetos
             </a>
             <a
+              href="#sobre"
+              className="hidden rounded-lg px-3 py-2 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)] sm:block"
+            >
+              Sobre
+            </a>
+            <a
+              href="#habilidades"
+              className="hidden rounded-lg px-3 py-2 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)] md:block"
+            >
+              Habilidades
+            </a>
+            <a
               href="#experiencia"
               className="hidden rounded-lg px-3 py-2 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)] sm:block"
             >
               Experiência
+            </a>
+            <a
+              href="#formacao"
+              className="hidden rounded-lg px-3 py-2 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)] md:block"
+            >
+              Formação
             </a>
             <a
               href={GITHUB}
@@ -215,7 +337,7 @@ export default function App() {
           aria-hidden
           className="pointer-events-none absolute -bottom-40 left-[-10%] h-80 w-80 rounded-full bg-[#2563EB]/15 blur-3xl"
         />
-        <div className="relative mx-auto w-full max-w-5xl px-5 pb-16 pt-14 sm:pb-20 sm:pt-20">
+        <div className="relative mx-auto w-full max-w-5xl px-5 pb-8 pt-10 sm:pb-10 sm:pt-14">
           <div className="pf-rise flex items-center gap-4">
             <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#118DFF] to-[#2563EB] text-2xl font-extrabold text-white shadow-lg sm:h-20 sm:w-20 sm:text-3xl">
               GB
@@ -273,6 +395,16 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* projetos — logo depois do hero, em carrossel */}
+      <Section
+        id="projetos"
+        title="Projetos"
+        subtitle="Sistemas completos, no ar e com código aberto no GitHub. Abra, teste e veja funcionando."
+        compact
+      >
+        <ProjectsCarousel />
+      </Section>
 
       {/* sobre */}
       <Section id="sobre" title="Sobre">
@@ -351,65 +483,6 @@ export default function App() {
             </li>
           ))}
         </ol>
-      </Section>
-
-      {/* projetos */}
-      <Section
-        id="projetos"
-        title="Projetos"
-        subtitle="Sistemas completos, no ar e com código aberto no GitHub. Abra, teste e veja funcionando."
-      >
-        <div className="grid gap-5 sm:grid-cols-2">
-          {PROJECTS.map((project, i) => (
-            <article
-              key={project.name}
-              className="pf-rise flex flex-col rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-              style={{ animationDelay: `${i * 70}ms` }}
-            >
-              <div
-                aria-hidden
-                className="mb-5 h-1.5 w-14 rounded-full"
-                style={{ background: project.accent }}
-              />
-              <h3 className="text-xl font-extrabold tracking-tight">{project.name}</h3>
-              <p className="mt-1 font-bold" style={{ color: project.accent }}>
-                {project.tagline}
-              </p>
-              <p className="mt-3 flex-1 leading-relaxed text-[var(--pf-muted)]">
-                {project.description}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full bg-[var(--pf-surface2)] px-2.5 py-1 text-xs font-bold text-[var(--pf-muted)]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-6 flex gap-3">
-                <a
-                  href={project.site}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 rounded-xl px-4 py-2.5 text-center font-bold text-white shadow transition hover:brightness-110"
-                  style={{ background: project.accent }}
-                >
-                  Abrir site ↗
-                </a>
-                <a
-                  href={project.repo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 rounded-xl border border-[var(--pf-border)] px-4 py-2.5 text-center font-bold transition hover:bg-[var(--pf-surface2)]"
-                >
-                  Código ↗
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
       </Section>
 
       {/* formação */}

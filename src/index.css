@@ -56,6 +56,26 @@ body {
   animation: pf-rise 0.55s ease both;
 }
 
+/* carrossel de projetos: rolagem horizontal com barra discreta */
+.pf-carousel {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pf-border) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pf-carousel::-webkit-scrollbar {
+  height: 6px;
+}
+
+.pf-carousel::-webkit-scrollbar-thumb {
+  background: var(--pf-border);
+  border-radius: 999px;
+}
+
+.pf-carousel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
