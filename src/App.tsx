@@ -414,16 +414,49 @@ export default function App() {
 
       {/* formação */}
       <Section id="formacao" title="Formação">
-        <div className="pf-rise rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-6 shadow-sm sm:p-8">
-          <p className="text-sm font-bold uppercase tracking-wide text-[var(--pf-accent)]">
-            Desde agosto de 2024
-          </p>
-          <h3 className="mt-1 text-lg font-extrabold tracking-tight">
-            Análise e Desenvolvimento de Sistemas (ADS)
-          </h3>
-          <p className="mt-1 text-[var(--pf-muted)]">
-            UMC — Universidade de Mogi das Cruzes · Mogi das Cruzes/SP
-          </p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="pf-rise rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-6 shadow-sm sm:col-span-2 sm:p-8">
+            <p className="text-sm font-bold uppercase tracking-wide text-[var(--pf-accent)]">
+              Desde agosto de 2024 · Cursando
+            </p>
+            <h3 className="mt-1 text-lg font-extrabold tracking-tight">
+              Análise e Desenvolvimento de Sistemas (ADS)
+            </h3>
+            <p className="mt-1 text-[var(--pf-muted)]">
+              UMC — Universidade de Mogi das Cruzes · Mogi das Cruzes/SP
+            </p>
+          </div>
+          {[
+            {
+              title: "Serviço Militar Obrigatório",
+              place: "Exército Brasileiro · Suzano/SP",
+            },
+            {
+              title: "Jovem Aprendiz — Guarda Mirim",
+              place: "Guarda Mirim de Suzano · Suzano/SP",
+            },
+            {
+              title: "Informática",
+              place: "System Informática",
+            },
+            {
+              title: "Pacote Office 360",
+              place: "Microsoft Office",
+            },
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="pf-rise rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-6 shadow-sm"
+            >
+              <p className="text-sm font-bold uppercase tracking-wide text-[var(--pf-accent)]">
+                Concluído
+              </p>
+              <h3 className="mt-1 text-lg font-extrabold tracking-tight">
+                {item.title}
+              </h3>
+              <p className="mt-1 text-[var(--pf-muted)]">{item.place}</p>
+            </div>
+          ))}
         </div>
       </Section>
 
