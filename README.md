@@ -1,6 +1,6 @@
-# Guilherme Broggio de Sousa — Portfólio
+# Guilherme Broggio Sousa — Portfólio
 
-Portfólio pessoal de **Guilherme Broggio de Sousa**, estudante de Análise e
+Portfólio pessoal de **Guilherme Broggio Sousa**, estudante de Análise e
 Desenvolvimento de Sistemas (ADS) na UMC, com experiência em suporte técnico,
 operações e dados (Power BI, ERP Bling e marketplaces) — em busca de estágio
 em TI.

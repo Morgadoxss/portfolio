@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 const GITHUB = 'https://github.com/Morgadoxss'
+const EMAIL = 'guibroggio@gmail.com'
 
 type Project = {
   name: string
@@ -57,22 +58,20 @@ const PROJECTS: Project[] = [
 
 const SKILL_GROUPS: { title: string; skills: string[] }[] = [
   {
-    title: 'Dados',
-    skills: ['Power BI', 'Excel', 'SQL']
+    title: 'Dados & BI',
+    skills: ['Power BI', 'Dashboards', 'Power Query', 'Excel', 'SQL']
   },
   {
     title: 'Desenvolvimento',
-    skills: ['React', 'TypeScript', 'Node', 'Java', 'Python', 'C#', 'C++', 'PHP']
+    skills: ['Python', 'Java', 'C++', 'SQL', 'React', 'TypeScript', 'Node']
   },
   {
-    title: 'Suporte & Operações',
-    skills: [
-      'Suporte técnico (hardware e software)',
-      'ERP Bling',
-      'Mercado Livre',
-      'Shopee',
-      'Magazine Luiza'
-    ]
+    title: 'Sistemas & ERPs',
+    skills: ['Office 365', 'SAP', 'JDE Edwards', 'Bling']
+  },
+  {
+    title: 'Idiomas',
+    skills: ['Inglês intermediário', 'Espanhol intermediário']
   }
 ]
 
@@ -84,29 +83,39 @@ const EXPERIENCE: {
   points: string[]
 }[] = [
   {
-    role: 'Assistente de operações e dados',
+    role: 'Assistente de Operações e Dados',
     company: 'B4B Imports',
     points: [
-      'Análise de dados e dashboards em Power BI',
-      'Operação no ERP Bling e gestão de marketplaces (Mercado Livre, Shopee e Magazine Luiza)'
+      'Registro e controle de produtos, precificação, compras e emissão de notas fiscais via ERP Bling',
+      'Cadastro e gestão de anúncios no Mercado Livre, Magazine Luiza e Shopee',
+      'Planilhas e dashboards em Power BI para acompanhamento de vendas, giro de estoque e apoio a decisões',
+      'Conferência de notas fiscais',
+      'Baixa sistêmica e liberação de mercadorias para transporte'
     ]
   },
   {
-    role: 'Assistente técnico',
+    role: 'Assistente Técnico',
     company: 'Sniper Segurança e Serviços',
     period: 'fev/2025 – jul/2025',
     place: 'Suzano/SP',
-    points: ['Suporte técnico de software e hardware aos usuários']
+    points: [
+      'Configuração e manutenção de software',
+      'Manutenção de hardware e equipamentos eletrônicos',
+      'Testes funcionais e diagnósticos',
+      'Atendimento e assistência técnica a usuários e clientes'
+    ]
   },
   {
-    role: 'Assistente administrativo',
+    role: 'Assistente Administrativo',
     company: 'Nadir',
     period: 'ago/2022 – jul/2024',
     points: [
-      'Compras de insumos industriais (areia, pallet, colmeia de papelão divisora)',
-      'Controle de estoque e lançamento do recebimento de mercadorias',
-      'Acompanhamento das saídas para entrega e para o e-commerce',
-      'Levantamento de notas fiscais de entrada para o setor (semanal e mensal)'
+      'Relatórios e planilhas de controle administrativo',
+      'Suporte aos setores e organização de dados',
+      'Arquivos e digitalização de documentos',
+      'Conferência de faturas e notas fiscais',
+      'Conferência de documentos e notas de carga, com contagem e identificação física',
+      'Compras de insumos (areia, pallet, colmeia de papelão), controle de estoque, recebimento e expedição'
     ]
   }
 ]
@@ -272,7 +281,7 @@ export default function App() {
               GB
             </span>
             <span className="hidden font-extrabold tracking-tight sm:block">
-              Guilherme Broggio de Sousa
+              Guilherme Broggio Sousa
             </span>
             <span className="font-extrabold tracking-tight sm:hidden">Guilherme</span>
           </a>
@@ -347,7 +356,7 @@ export default function App() {
                 Suzano/SP
               </p>
               <p className="text-sm font-semibold text-[var(--pf-muted)]">
-                Em busca de estágio em TI
+                Em busca de estágio em TI ou Dados
               </p>
             </div>
           </div>
@@ -356,22 +365,19 @@ export default function App() {
             className="pf-rise mt-8 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl"
             style={{ animationDelay: '60ms' }}
           >
-            Guilherme Broggio de Sousa
+            Guilherme Broggio Sousa
           </h1>
           <p
             className="pf-rise mt-3 text-xl font-bold text-[var(--pf-accent)] sm:text-2xl"
             style={{ animationDelay: '120ms' }}
           >
-            Estudante de ADS · Suporte, dados e desenvolvimento
+            Análise e Desenvolvimento de Sistemas
           </p>
           <p
             className="pf-rise mt-5 max-w-2xl text-base leading-relaxed text-[var(--pf-muted)] sm:text-lg"
             style={{ animationDelay: '180ms' }}
           >
-            Estudo Análise e Desenvolvimento de Sistemas na UMC e trago experiência
-            real de suporte técnico, operações e dados — Power BI, ERP e
-            marketplaces. Transformo essa rotina em sistemas web funcionais, com
-            projetos no ar que você pode abrir e testar agora.
+            Estudante de Análise e Desenvolvimento de Sistemas (UMC), com experiência em suporte técnico, atendimento, rotinas administrativas e conferência de notas e cargas. Trabalho com dashboards e tratamento de dados em Excel, Power BI e Power Query, e com sistemas como Office 365, SAP, JDE Edwards e Bling.
           </p>
 
           <div
@@ -392,6 +398,12 @@ export default function App() {
             >
               GitHub ↗
             </a>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] px-6 py-3 font-bold transition hover:bg-[var(--pf-surface2)]"
+            >
+              {EMAIL}
+            </a>
           </div>
         </div>
       </section>
@@ -410,19 +422,18 @@ export default function App() {
       <Section id="sobre" title="Sobre">
         <div className="pf-rise rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-6 shadow-sm sm:p-8">
           <p className="leading-relaxed text-[var(--pf-muted)]">
-            Comecei na área administrativa de uma indústria de vidro, cuidando de
-            compras de insumos, estoque, recebimento e notas fiscais. Depois atuei
-            com suporte técnico de software e hardware e, na sequência, com
-            operações e dados — dashboards em Power BI, ERP Bling e gestão de
-            marketplaces.
+            Sou estudante de <strong className="text-[var(--pf-text)]">Análise e
+            Desenvolvimento de Sistemas na UMC</strong>, com experiência em suporte
+            técnico (hardware, software e equipamentos eletrônicos), atendimento,
+            rotinas administrativas e conferência de notas e cargas.
           </p>
           <p className="mt-4 leading-relaxed text-[var(--pf-muted)]">
-            Hoje curso <strong className="text-[var(--pf-text)]">Análise e
-            Desenvolvimento de Sistemas na UMC</strong> (Mogi das Cruzes, desde
-            agosto de 2024) e construo projetos web completos — do banco de dados
-            à interface — inspirados nas rotinas que já vivi. Meu objetivo é uma{' '}
+            Trabalho com dashboards e tratamento de dados em Excel, Power BI e
+            Power Query, e com sistemas e ERPs como Office 365, SAP, JDE Edwards e
+            Bling. Tenho perfil organizado, ágil e com bom controle sob pressão, e
+            estou em busca de uma{' '}
             <strong className="text-[var(--pf-text)]">oportunidade de estágio em
-            TI</strong> para aplicar e evoluir tudo isso em um time de tecnologia.
+            TI ou Dados</strong>.
           </p>
         </div>
       </Section>
@@ -433,7 +444,7 @@ export default function App() {
         title="Habilidades"
         subtitle="O que uso no dia a dia, agrupado por área."
       >
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {SKILL_GROUPS.map((group, i) => (
             <div
               key={group.title}
@@ -488,41 +499,34 @@ export default function App() {
       {/* formação */}
       <Section id="formacao" title="Formação">
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="pf-rise rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-6 shadow-sm sm:col-span-2 sm:p-8">
-            <p className="text-sm font-bold uppercase tracking-wide text-[var(--pf-accent)]">
-              Desde agosto de 2024 · Cursando
-            </p>
-            <h3 className="mt-1 text-lg font-extrabold tracking-tight">
-              Análise e Desenvolvimento de Sistemas (ADS)
-            </h3>
-            <p className="mt-1 text-[var(--pf-muted)]">
-              UMC — Universidade de Mogi das Cruzes · Mogi das Cruzes/SP
-            </p>
-          </div>
           {[
             {
-              title: "Serviço Militar Obrigatório",
-              place: "Exército Brasileiro · Suzano/SP",
+              status: 'Cursando',
+              title: 'Análise e Desenvolvimento de Sistemas',
+              place: 'Universidade de Mogi das Cruzes'
             },
             {
-              title: "Guarda Mirim",
-              place: "Guarda Mirim de Suzano · Suzano/SP",
+              status: 'Concluído',
+              title: 'Guarda Mirim',
+              place: 'Guarda Mirim - Suzano'
             },
             {
-              title: "Informática",
-              place: "System Informática",
+              status: 'Concluído',
+              title: 'Serviço Militar - Obrigatório',
+              place: 'Exército Brasileiro'
             },
             {
-              title: "Pacote Office 365",
-              place: "Microsoft Office",
-            },
+              status: 'Concluído',
+              title: 'Office 365',
+              place: 'System: Escola de Informática'
+            }
           ].map((item) => (
             <div
               key={item.title}
               className="pf-rise rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-6 shadow-sm"
             >
               <p className="text-sm font-bold uppercase tracking-wide text-[var(--pf-accent)]">
-                Concluído
+                {item.status}
               </p>
               <h3 className="mt-1 text-lg font-extrabold tracking-tight">
                 {item.title}
@@ -543,8 +547,7 @@ export default function App() {
             Vamos conversar?
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-[var(--pf-muted)]">
-            Estou em busca de estágio em TI. Veja meu código e meus projetos no
-            GitHub — é o melhor jeito de conhecer meu trabalho.
+            Estou em busca de estágio em TI ou Dados. Veja meu código e meus projetos no GitHub ou me chame por e-mail.
           </p>
           <a
             href={GITHUB}
@@ -554,8 +557,14 @@ export default function App() {
           >
             github.com/Morgadoxss ↗
           </a>
+          <a
+            href={`mailto:${EMAIL}`}
+            className="ml-3 mt-6 inline-block rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] px-6 py-3 font-bold transition hover:bg-[var(--pf-surface2)]"
+          >
+            {EMAIL}
+          </a>
           <p className="mt-10 text-sm text-[var(--pf-muted)]">
-            Guilherme Broggio de Sousa · Suzano/SP
+            Guilherme Broggio Sousa · Suzano/SP
           </p>
         </div>
       </footer>
