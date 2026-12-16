@@ -53,6 +53,16 @@ const PROJECTS: Project[] = [
     site: 'https://gestao-de-estoque-2pc6.onrender.com',
     repo: 'https://github.com/Morgadoxss/gestao-de-estoque',
     accent: '#7C3AED'
+  },
+  {
+    name: 'Controle Financeiro',
+    tagline: 'Finanças pessoais em Python',
+    description:
+      'Controle de receitas e despesas com saldo do mês, meta de economia, despesas por categoria e evolução de 6 meses em dashboard estilo Power BI. Backend em Python com FastAPI e SQLite, exportação em CSV.',
+    stack: ['Python', 'FastAPI', 'SQLite', 'Dashboard'],
+    site: 'https://controle-financeiro-yipv.onrender.com',
+    repo: 'https://github.com/Morgadoxss/controle-financeiro',
+    accent: '#01B8AA'
   }
 ]
 
