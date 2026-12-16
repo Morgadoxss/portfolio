@@ -63,6 +63,16 @@ const PROJECTS: Project[] = [
     site: 'https://controle-financeiro-yipv.onrender.com',
     repo: 'https://github.com/Morgadoxss/controle-financeiro',
     accent: '#01B8AA'
+  },
+  {
+    name: 'AutoPrime Veículos',
+    tagline: 'Concessionária full-stack',
+    description:
+      'Site de concessionária refeito de um projeto da faculdade: catálogo com filtros, simulador de financiamento, agendamento de test drive e controle de estoque. Front em React e TypeScript, back-end em Python com FastAPI e banco SQL.',
+    stack: ['React', 'TypeScript', 'Python', 'SQL'],
+    site: 'https://concessionaria-971d.onrender.com',
+    repo: 'https://github.com/Morgadoxss/concessionaria',
+    accent: '#B8860B'
   }
 ]
 
