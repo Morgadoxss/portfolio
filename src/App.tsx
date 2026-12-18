@@ -724,7 +724,7 @@ export default function App() {
     <div className="min-h-screen bg-[var(--pf-bg)] text-[var(--pf-text)]">
       {/* topo */}
       <header className="sticky top-0 z-10 border-b border-[var(--pf-border)] bg-[var(--pf-bg)]/90 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 px-4 py-3 sm:px-5">
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-1 px-3 py-3 sm:gap-2 sm:px-5">
           <a href="#inicio" className="flex shrink-0 items-center gap-2 sm:gap-3">
             <img
               src={FOTO}
@@ -736,14 +736,14 @@ export default function App() {
             <span className="hidden whitespace-nowrap font-extrabold tracking-tight sm:block">
               Guilherme Broggio Sousa
             </span>
-            <span className="hidden whitespace-nowrap text-[15px] font-extrabold tracking-tight min-[370px]:block sm:hidden">
+            <span className="hidden whitespace-nowrap text-[15px] font-extrabold tracking-tight min-[430px]:block sm:hidden">
               Guilherme
             </span>
           </a>
-          <nav className="flex shrink-0 items-center gap-0.5 text-sm font-semibold sm:gap-2">
+          <nav className="flex shrink-0 items-center gap-0 text-[13px] font-semibold sm:gap-2 sm:text-sm">
             <a
               href="#projetos"
-              className="whitespace-nowrap rounded-lg px-2 py-2.5 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)] sm:px-3 sm:py-2"
+              className="whitespace-nowrap rounded-lg px-1.5 py-2.5 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)] sm:px-3 sm:py-2"
             >
               Projetos
             </a>
@@ -777,12 +777,9 @@ export default function App() {
               rel="noreferrer"
               aria-label="GitHub de Guilherme Broggio Sousa"
               title="GitHub"
-              className="flex h-10 min-w-10 items-center justify-center rounded-lg px-2 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)] sm:h-auto sm:min-w-0 sm:px-3 sm:py-2"
+              className="whitespace-nowrap rounded-lg px-1.5 py-2.5 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)] sm:px-3 sm:py-2"
             >
-              <span className="hidden sm:inline">GitHub</span>
-              <span aria-hidden className="text-[13px] font-extrabold tracking-tight sm:hidden">
-                GH
-              </span>
+              GitHub
             </a>
             <a
               href={LINKEDIN}
@@ -790,12 +787,9 @@ export default function App() {
               rel="noreferrer"
               aria-label="LinkedIn de Guilherme Broggio Sousa"
               title="LinkedIn"
-              className="flex h-10 min-w-10 items-center justify-center rounded-lg px-2 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)] sm:h-auto sm:min-w-0 sm:px-3 sm:py-2"
+              className="whitespace-nowrap rounded-lg px-1.5 py-2.5 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)] sm:px-3 sm:py-2"
             >
-              <span className="hidden sm:inline">LinkedIn</span>
-              <span aria-hidden className="text-[13px] font-extrabold tracking-tight sm:hidden">
-                in
-              </span>
+              LinkedIn
             </a>
             <button
               type="button"
