@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { FOTO, baixarCurriculo } from './assets'
+import {
+  PRINT_VAGACERTA,
+  PRINT_TABARATO,
+  PRINT_HELPDESK,
+  PRINT_ESTOQUE,
+  PRINT_AUTOPRIME
+} from './prints'
 
 const GITHUB = 'https://github.com/Morgadoxss'
 const LINKEDIN = 'https://www.linkedin.com/in/guilherme-b-de-sousa-65332a324'
@@ -42,6 +49,7 @@ type Project = {
   site: string
   repo: string
   accent: string
+  print?: string
 }
 
 const PROJECTS: Project[] = [
@@ -63,7 +71,8 @@ const PROJECTS: Project[] = [
     stack: ['React', 'TypeScript', 'Node', 'IA'],
     site: 'https://vagacerta-preview.onrender.com',
     repo: 'https://github.com/Morgadoxss/vagacerta-preview',
-    accent: '#2563EB'
+    accent: '#2563EB',
+    print: PRINT_VAGACERTA
   },
   {
     name: 'Tá Barato?',
@@ -83,7 +92,8 @@ const PROJECTS: Project[] = [
     stack: ['React', 'TypeScript', 'Node', 'Render'],
     site: 'https://monitor-de-precos-k6j7.onrender.com',
     repo: 'https://github.com/Morgadoxss/monitor-de-precos',
-    accent: '#0F9B8E'
+    accent: '#0F9B8E',
+    print: PRINT_TABARATO
   },
   {
     name: 'HelpDesk Pro',
@@ -103,7 +113,8 @@ const PROJECTS: Project[] = [
     stack: ['React', 'TypeScript', 'Node', 'Dashboard'],
     site: 'https://helpdesk-pro-t2xi.onrender.com',
     repo: 'https://github.com/Morgadoxss/helpdesk-pro',
-    accent: '#118DFF'
+    accent: '#118DFF',
+    print: PRINT_HELPDESK
   },
   {
     name: 'Gestão de Estoque',
@@ -123,7 +134,8 @@ const PROJECTS: Project[] = [
     stack: ['React', 'TypeScript', 'Node', 'Dashboard'],
     site: 'https://gestao-de-estoque-2pc6.onrender.com',
     repo: 'https://github.com/Morgadoxss/gestao-de-estoque',
-    accent: '#7C3AED'
+    accent: '#7C3AED',
+    print: PRINT_ESTOQUE
   },
   {
     name: 'Controle Financeiro',
@@ -163,7 +175,8 @@ const PROJECTS: Project[] = [
     stack: ['React', 'TypeScript', 'Python', 'SQL'],
     site: 'https://concessionaria-971d.onrender.com',
     repo: 'https://github.com/Morgadoxss/concessionaria',
-    accent: '#B8860B'
+    accent: '#B8860B',
+    print: PRINT_AUTOPRIME
   }
 ]
 
@@ -285,6 +298,26 @@ function Section({
 
 function ProjectPreview({ project }: { project: Project }) {
   const bars = [42, 68, 52, 84, 62, 96]
+  if (project.print) {
+    return (
+      <div className="mb-4 overflow-hidden rounded-xl border border-[var(--pf-border)] bg-white">
+        <div className="flex items-center gap-1.5 border-b border-black/10 bg-white px-3 py-2">
+          <span className="h-2 w-2 rounded-full bg-[#D13438]" />
+          <span className="h-2 w-2 rounded-full bg-[#F2C811]" />
+          <span className="h-2 w-2 rounded-full bg-[#107C10]" />
+          <span className="ml-2 truncate text-[10px] font-semibold text-neutral-500">
+            {project.site.replace('https://', '')}
+          </span>
+        </div>
+        <img
+          src={project.print}
+          alt={`Tela real do site ${project.name}: ${project.tagline}`}
+          className="block aspect-[8/5] w-full object-cover object-top"
+          loading="lazy"
+        />
+      </div>
+    )
+  }
   return (
     <div
       role="img"
