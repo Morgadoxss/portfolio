@@ -1074,7 +1074,7 @@ export default function App() {
             </a>
           </div>
           <p className="mt-10 text-sm text-[var(--pf-muted)]">
-            © 2026 Guilherme Broggio Sousa (Morgadoxss) · Suzano/SP
+            © 2026 Guilherme Broggio Sousa · Suzano/SP
           </p>
         </div>
       </footer>
