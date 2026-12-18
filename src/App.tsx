@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
+import { FOTO, baixarCurriculo } from './assets'
 
 const GITHUB = 'https://github.com/Morgadoxss'
 const EMAIL = 'guibroggio@gmail.com'
+const WHATSAPP =
+  'https://wa.me/5511992690636?text=' +
+  encodeURIComponent('Olá, Guilherme! Vi seu portfólio e quero conversar sobre uma oportunidade de estágio.')
 
 type Project = {
   name: string
@@ -191,6 +195,188 @@ function Section({
   )
 }
 
+
+function ProjectPreview({ project }: { project: Project }) {
+  const bars = [42, 68, 52, 84, 62, 96]
+  return (
+    <div
+      role="img"
+      aria-label={`Prévia visual do projeto ${project.name}: ${project.tagline}`}
+      className="mb-4 overflow-hidden rounded-xl border border-[var(--pf-border)] bg-[#F3F2F1]"
+    >
+      <div className="flex items-center gap-1.5 border-b border-black/10 bg-white px-3 py-2">
+        <span className="h-2 w-2 rounded-full bg-[#D13438]" />
+        <span className="h-2 w-2 rounded-full bg-[#F2C811]" />
+        <span className="h-2 w-2 rounded-full bg-[#107C10]" />
+        <span className="ml-2 truncate text-[10px] font-semibold text-neutral-500">
+          {project.site.replace('https://', '')}
+        </span>
+      </div>
+      <div className="p-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-extrabold text-neutral-800">{project.name}</span>
+          <span
+            className="rounded px-1.5 py-0.5 text-[9px] font-bold text-white"
+            style={{ background: project.accent }}
+          >
+            NO AR
+          </span>
+        </div>
+        <div className="mt-2 grid grid-cols-3 gap-1.5">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="rounded bg-white p-1.5 shadow-sm">
+              <div className="h-1.5 w-3/4 rounded bg-neutral-200" />
+              <div
+                className="mt-1.5 h-2.5 rounded"
+                style={{ background: project.accent, width: `${55 + i * 18}%`, opacity: 0.85 }}
+              />
+            </div>
+          ))}
+        </div>
+        <div className="mt-1.5 flex h-14 items-end gap-1.5 rounded bg-white p-2 shadow-sm">
+          {bars.map((h, i) => (
+            <div
+              key={i}
+              className="flex-1 rounded-t"
+              style={{ height: `${h}%`, background: project.accent, opacity: 0.45 + i * 0.1 }}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const SALES: { mes: string; canal: string; vendas: number; pedidos: number }[] = [
+  { mes: 'Jul', canal: 'Mercado Livre', vendas: 18400, pedidos: 142 },
+  { mes: 'Jul', canal: 'Shopee', vendas: 9200, pedidos: 118 },
+  { mes: 'Jul', canal: 'Magalu', vendas: 5100, pedidos: 41 },
+  { mes: 'Ago', canal: 'Mercado Livre', vendas: 20100, pedidos: 156 },
+  { mes: 'Ago', canal: 'Shopee', vendas: 10800, pedidos: 131 },
+  { mes: 'Ago', canal: 'Magalu', vendas: 5800, pedidos: 46 },
+  { mes: 'Set', canal: 'Mercado Livre', vendas: 19800, pedidos: 149 },
+  { mes: 'Set', canal: 'Shopee', vendas: 12400, pedidos: 148 },
+  { mes: 'Set', canal: 'Magalu', vendas: 6300, pedidos: 50 },
+  { mes: 'Out', canal: 'Mercado Livre', vendas: 22900, pedidos: 171 },
+  { mes: 'Out', canal: 'Shopee', vendas: 13900, pedidos: 162 },
+  { mes: 'Out', canal: 'Magalu', vendas: 7100, pedidos: 55 },
+  { mes: 'Nov', canal: 'Mercado Livre', vendas: 27400, pedidos: 203 },
+  { mes: 'Nov', canal: 'Shopee', vendas: 17600, pedidos: 209 },
+  { mes: 'Nov', canal: 'Magalu', vendas: 8900, pedidos: 68 },
+  { mes: 'Dez', canal: 'Mercado Livre', vendas: 31200, pedidos: 228 },
+  { mes: 'Dez', canal: 'Shopee', vendas: 19800, pedidos: 231 },
+  { mes: 'Dez', canal: 'Magalu', vendas: 10400, pedidos: 79 }
+]
+const CANAIS = ['Todos', 'Mercado Livre', 'Shopee', 'Magalu']
+const CANAL_COR: Record<string, string> = {
+  'Mercado Livre': '#118DFF',
+  Shopee: '#E8590C',
+  Magalu: '#7C3AED'
+}
+const brl = (v: number) =>
+  v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
+
+function SalesDashboard() {
+  const [canal, setCanal] = useState('Todos')
+  const rows = SALES.filter((r) => canal === 'Todos' || r.canal === canal)
+  const total = rows.reduce((a, r) => a + r.vendas, 0)
+  const pedidos = rows.reduce((a, r) => a + r.pedidos, 0)
+  const meses = ['Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'].map((mes) => ({
+    mes,
+    vendas: rows.filter((r) => r.mes === mes).reduce((a, r) => a + r.vendas, 0)
+  }))
+  const maxMes = Math.max(...meses.map((m) => m.vendas), 1)
+  const porCanal = ['Mercado Livre', 'Shopee', 'Magalu'].map((c) => ({
+    canal: c,
+    vendas: SALES.filter((r) => r.canal === c).reduce((a, r) => a + r.vendas, 0)
+  }))
+  const totalGeral = porCanal.reduce((a, c) => a + c.vendas, 0)
+
+  return (
+    <div className="overflow-hidden rounded border border-neutral-300 bg-[#F3F2F1] text-neutral-800 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#252423] px-4 py-2.5 text-white">
+        <span className="text-sm font-bold">Dashboard de vendas — marketplaces</span>
+        <span className="text-xs text-neutral-300">Relatório estilo Power BI · dados demonstrativos</span>
+      </div>
+      <div className="p-3 sm:p-4">
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Segmentador de canal de venda">
+          <span className="text-xs font-bold uppercase tracking-wide text-neutral-500">Canal</span>
+          {CANAIS.map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setCanal(c)}
+              aria-pressed={canal === c}
+              className={`rounded border px-3 py-1.5 text-sm font-semibold transition ${
+                canal === c
+                  ? 'border-[#118DFF] bg-[#118DFF] text-white'
+                  : 'border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-100'
+              }`}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-3 grid grid-cols-3 gap-3">
+          {[
+            { rotulo: 'Vendas (6 meses)', valor: brl(total) },
+            { rotulo: 'Pedidos', valor: pedidos.toLocaleString('pt-BR') },
+            { rotulo: 'Ticket médio', valor: brl(pedidos ? total / pedidos : 0) }
+          ].map((kpi) => (
+            <div key={kpi.rotulo} className="rounded bg-white p-3 shadow-sm sm:p-4">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">{kpi.rotulo}</p>
+              <p className="mt-1 truncate text-base font-extrabold sm:text-2xl">{kpi.valor}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-3 grid gap-3 lg:grid-cols-5">
+          <div className="rounded bg-white p-4 shadow-sm lg:col-span-3">
+            <p className="text-sm font-bold">Vendas por mês</p>
+            <div className="mt-3 flex h-36 items-end gap-2 sm:gap-3">
+              {meses.map((m) => (
+                <div key={m.mes} className="flex flex-1 flex-col items-center gap-1">
+                  <span className="text-[10px] font-semibold text-neutral-500">{brl(m.vendas)}</span>
+                  <div
+                    className="w-full bg-[#118DFF]"
+                    style={{ height: `${Math.max(4, (m.vendas / maxMes) * 96)}px` }}
+                    title={`${m.mes}: ${brl(m.vendas)}`}
+                  />
+                  <span className="text-xs font-semibold text-neutral-600">{m.mes}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="rounded bg-white p-4 shadow-sm lg:col-span-2">
+            <p className="text-sm font-bold">Participação por canal</p>
+            <div className="mt-3 space-y-3">
+              {porCanal.map((c) => (
+                <div key={c.canal}>
+                  <div className="flex justify-between text-xs font-semibold">
+                    <span>{c.canal}</span>
+                    <span>{Math.round((c.vendas / totalGeral) * 100)}%</span>
+                  </div>
+                  <div className="mt-1 h-3 bg-neutral-200">
+                    <div
+                      className="h-3"
+                      style={{ width: `${(c.vendas / totalGeral) * 100}%`, background: CANAL_COR[c.canal] }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-xs leading-relaxed text-neutral-500">
+              Mesmo tipo de acompanhamento que faço com Power BI e Power Query:
+              vendas, giro e apoio a decisões a partir dos dados dos marketplaces.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function ProjectsCarousel() {
   const trackRef = useRef<HTMLDivElement>(null)
 
@@ -240,11 +426,7 @@ function ProjectsCarousel() {
             className="pf-rise flex w-[82%] shrink-0 snap-start flex-col rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-5 shadow-sm transition hover:shadow-md sm:w-[46%] lg:w-[31.5%]"
             style={{ animationDelay: `${i * 70}ms` }}
           >
-            <div
-              aria-hidden
-              className="mb-4 h-1.5 w-12 rounded-full"
-              style={{ background: project.accent }}
-            />
+            <ProjectPreview project={project} />
             <h3 className="text-lg font-extrabold tracking-tight">{project.name}</h3>
             <p className="mt-0.5 text-sm font-bold" style={{ color: project.accent }}>
               {project.tagline}
@@ -297,9 +479,13 @@ export default function App() {
       <header className="sticky top-0 z-10 border-b border-[var(--pf-border)] bg-[var(--pf-bg)]/90 backdrop-blur">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-3">
           <a href="#inicio" className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#118DFF] to-[#2563EB] text-sm font-extrabold text-white shadow">
-              GB
-            </span>
+            <img
+              src={FOTO}
+              alt="Foto de Guilherme Broggio Sousa"
+              className="h-10 w-10 rounded-full object-cover shadow"
+              width={40}
+              height={40}
+            />
             <span className="hidden font-extrabold tracking-tight sm:block">
               Guilherme Broggio Sousa
             </span>
@@ -368,15 +554,23 @@ export default function App() {
         />
         <div className="relative mx-auto w-full max-w-5xl px-5 pb-8 pt-10 sm:pb-10 sm:pt-14">
           <div className="pf-rise flex items-center gap-4">
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#118DFF] to-[#2563EB] text-2xl font-extrabold text-white shadow-lg sm:h-20 sm:w-20 sm:text-3xl">
-              GB
-            </span>
+            <img
+              src={FOTO}
+              alt="Foto de Guilherme Broggio Sousa"
+              className="h-20 w-20 shrink-0 rounded-full object-cover shadow-lg ring-2 ring-[var(--pf-accent)] sm:h-24 sm:w-24"
+              width={96}
+              height={96}
+            />
             <div>
               <p className="text-sm font-bold uppercase tracking-widest text-[var(--pf-accent)]">
                 Suzano/SP
               </p>
               <p className="text-sm font-semibold text-[var(--pf-muted)]">
                 Em busca de estágio em TI ou Dados
+              </p>
+              <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-500" />
+                Disponível para estágio presencial em Suzano/SP e região, início imediato
               </p>
             </div>
           </div>
@@ -404,9 +598,24 @@ export default function App() {
             className="pf-rise mt-8 flex flex-wrap gap-3"
             style={{ animationDelay: '240ms' }}
           >
+            <button
+              type="button"
+              onClick={baixarCurriculo}
+              className="rounded-xl bg-[var(--pf-accent)] px-6 py-3 font-bold text-[var(--pf-on-accent)] shadow transition hover:brightness-110"
+            >
+              Baixar currículo (PDF)
+            </button>
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl bg-[#128C4B] px-6 py-3 font-bold text-white shadow transition hover:brightness-110"
+            >
+              WhatsApp
+            </a>
             <a
               href="#projetos"
-              className="rounded-xl bg-[var(--pf-accent)] px-6 py-3 font-bold text-[var(--pf-on-accent)] shadow transition hover:brightness-110"
+              className="rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] px-6 py-3 font-bold transition hover:bg-[var(--pf-surface2)]"
             >
               Ver projetos
             </a>
@@ -436,6 +645,16 @@ export default function App() {
         compact
       >
         <ProjectsCarousel />
+      </Section>
+
+      {/* dashboard de vendas — prova de dados/BI */}
+      <Section
+        id="dashboard"
+        title="Dashboard de vendas"
+        subtitle="Relatório estilo Power BI com segmentadores que filtram os visuais, como os que uso para acompanhar vendas em marketplaces. Dados demonstrativos."
+        compact
+      >
+        <SalesDashboard />
       </Section>
 
       {/* sobre */}
@@ -560,29 +779,50 @@ export default function App() {
       {/* rodapé / contato */}
       <footer className="border-t border-[var(--pf-border)]">
         <div className="mx-auto w-full max-w-5xl px-5 py-12 text-center">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#118DFF] to-[#2563EB] font-extrabold text-white shadow">
-            GB
-          </span>
+          <img
+            src={FOTO}
+            alt="Foto de Guilherme Broggio Sousa"
+            className="mx-auto h-14 w-14 rounded-full object-cover shadow"
+            width={56}
+            height={56}
+          />
           <h2 className="mt-5 text-2xl font-extrabold tracking-tight">
             Vamos conversar?
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-[var(--pf-muted)]">
-            Estou em busca de estágio em TI ou Dados. Veja meu código e meus projetos no GitHub ou me chame por e-mail.
+            Disponível para estágio presencial em Suzano/SP e região, início imediato. Baixe meu currículo ou me chame no WhatsApp.
           </p>
-          <a
-            href={GITHUB}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-6 inline-block rounded-xl bg-[var(--pf-accent)] px-6 py-3 font-bold text-[var(--pf-on-accent)] shadow transition hover:brightness-110"
-          >
-            github.com/Morgadoxss ↗
-          </a>
-          <a
-            href={`mailto:${EMAIL}`}
-            className="ml-3 mt-6 inline-block rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] px-6 py-3 font-bold transition hover:bg-[var(--pf-surface2)]"
-          >
-            {EMAIL}
-          </a>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              onClick={baixarCurriculo}
+              className="inline-block rounded-xl bg-[var(--pf-accent)] px-6 py-3 font-bold text-[var(--pf-on-accent)] shadow transition hover:brightness-110"
+            >
+              Baixar currículo (PDF)
+            </button>
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-block rounded-xl bg-[#128C4B] px-6 py-3 font-bold text-white shadow transition hover:brightness-110"
+            >
+              WhatsApp
+            </a>
+            <a
+              href={GITHUB}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-block rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] px-6 py-3 font-bold transition hover:bg-[var(--pf-surface2)]"
+            >
+              github.com/Morgadoxss ↗
+            </a>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="inline-block rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] px-6 py-3 font-bold transition hover:bg-[var(--pf-surface2)]"
+            >
+              {EMAIL}
+            </a>
+          </div>
           <p className="mt-10 text-sm text-[var(--pf-muted)]">
             Guilherme Broggio Sousa · Suzano/SP
           </p>
