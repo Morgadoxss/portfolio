@@ -3,9 +3,32 @@ import { FOTO, baixarCurriculo } from './assets'
 
 const GITHUB = 'https://github.com/Morgadoxss'
 const EMAIL = 'guibroggio@gmail.com'
-const WHATSAPP =
-  'https://wa.me/5511992690636?text=' +
-  encodeURIComponent('Olá, Guilherme! Vi seu portfólio e quero conversar sobre uma oportunidade de estágio.')
+const WHATSAPP_BASE = 'https://wa.me/5511992690636?text='
+
+const WHATSAPP_SUBJECTS = [
+  {
+    label: 'Oportunidade de estágio',
+    message: 'Olá, Guilherme! Vi seu portfólio e quero conversar sobre uma oportunidade de estágio.'
+  },
+  {
+    label: 'Contratação / vaga de trabalho',
+    message:
+      'Olá, Guilherme! Vi seu portfólio e quero conversar sobre uma oportunidade de trabalho/contratação.'
+  },
+  {
+    label: 'Quero um site ou sistema',
+    message:
+      'Olá, Guilherme! Vi seu portfólio e quero conversar sobre a criação de um site/sistema.'
+  },
+  {
+    label: 'Outro assunto',
+    message: 'Olá, Guilherme! Vi seu portfólio e quero conversar.'
+  }
+]
+
+function whatsappLink(message: string) {
+  return WHATSAPP_BASE + encodeURIComponent(message)
+}
 
 type Project = {
   name: string
@@ -472,6 +495,20 @@ function ProjectsCarousel() {
 
 export default function App() {
   const { dark, toggle } = useTheme()
+  const [whatsappOpen, setWhatsappOpen] = useState(false)
+
+  useEffect(() => {
+    if (!whatsappOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setWhatsappOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [whatsappOpen])
 
   return (
     <div className="min-h-screen bg-[var(--pf-bg)] text-[var(--pf-text)]">
@@ -605,14 +642,14 @@ export default function App() {
             >
               Baixar currículo (PDF)
             </button>
-            <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              type="button"
+              onClick={() => setWhatsappOpen(true)}
+              aria-haspopup="dialog"
               className="rounded-xl bg-[#128C4B] px-6 py-3 font-bold text-white shadow transition hover:brightness-110"
             >
               WhatsApp
-            </a>
+            </button>
             <a
               href="#projetos"
               className="rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] px-6 py-3 font-bold transition hover:bg-[var(--pf-surface2)]"
@@ -800,14 +837,14 @@ export default function App() {
             >
               Baixar currículo (PDF)
             </button>
-            <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              type="button"
+              onClick={() => setWhatsappOpen(true)}
+              aria-haspopup="dialog"
               className="inline-block rounded-xl bg-[#128C4B] px-6 py-3 font-bold text-white shadow transition hover:brightness-110"
             >
               WhatsApp
-            </a>
+            </button>
             <a
               href={GITHUB}
               target="_blank"
@@ -828,6 +865,59 @@ export default function App() {
           </p>
         </div>
       </footer>
+
+      {/* seletor de assunto do WhatsApp */}
+      {whatsappOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-4 sm:items-center"
+          onClick={() => setWhatsappOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="whatsapp-dialog-title"
+            className="w-full max-w-md rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-6 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h2
+                  id="whatsapp-dialog-title"
+                  className="text-xl font-extrabold tracking-tight"
+                >
+                  Chamar no WhatsApp
+                </h2>
+                <p className="mt-1 text-sm text-[var(--pf-muted)]">
+                  Sobre o que você quer conversar?
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setWhatsappOpen(false)}
+                aria-label="Fechar"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] text-lg font-bold transition hover:bg-[var(--pf-surface2)]"
+              >
+                ×
+              </button>
+            </div>
+            <div className="mt-5 flex flex-col gap-3">
+              {WHATSAPP_SUBJECTS.map((subject) => (
+                <a
+                  key={subject.label}
+                  href={whatsappLink(subject.message)}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setWhatsappOpen(false)}
+                  className="flex min-h-[52px] items-center justify-between gap-3 rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] px-5 py-3 text-left font-bold transition hover:border-[#128C4B] hover:bg-[#128C4B]/10"
+                >
+                  <span>{subject.label}</span>
+                  <span aria-hidden className="text-[#128C4B]">→</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
