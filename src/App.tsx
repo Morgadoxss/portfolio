@@ -46,7 +46,7 @@ const PROJECTS: Project[] = [
     tagline: 'Currículo com IA e busca de vagas',
     description:
       'Adapta o currículo para cada vaga com inteligência artificial, mostra a aderência da candidatura e reúne vagas para buscar e se candidatar em um só lugar.',
-    stack: ['React', 'TypeScript', 'Node', 'IA (Gemini)'],
+    stack: ['React', 'TypeScript', 'Node', 'IA'],
     site: 'https://vagacerta-preview.onrender.com',
     repo: 'https://github.com/Morgadoxss/vagacerta-preview',
     accent: '#2563EB'
@@ -861,7 +861,7 @@ export default function App() {
             </a>
           </div>
           <p className="mt-10 text-sm text-[var(--pf-muted)]">
-            Guilherme Broggio Sousa · Suzano/SP
+            © 2026 Guilherme Broggio Sousa (Morgadoxss) · Suzano/SP
           </p>
         </div>
       </footer>
