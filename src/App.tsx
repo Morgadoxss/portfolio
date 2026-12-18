@@ -9,7 +9,7 @@ import {
 } from './prints'
 
 const GITHUB = 'https://github.com/Morgadoxss'
-const LINKEDIN = 'https://www.linkedin.com/in/guilherme-b-de-sousa-65332a324'
+const LINKEDIN = 'https://www.linkedin.com/in/guilherme-broggio-de-sousa-65332a324'
 const EMAIL = 'guibroggio@gmail.com'
 const WHATSAPP_BASE = 'https://wa.me/5511992690636?text='
 
