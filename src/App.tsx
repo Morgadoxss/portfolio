@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { FOTO, baixarCurriculo } from './assets'
 
 const GITHUB = 'https://github.com/Morgadoxss'
+const LINKEDIN = 'https://www.linkedin.com/in/guilherme-b-de-sousa-65332a324'
 const EMAIL = 'guibroggio@gmail.com'
 const WHATSAPP_BASE = 'https://wa.me/5511992690636?text='
 
@@ -34,6 +35,9 @@ type Project = {
   name: string
   tagline: string
   description: string
+  problem: string
+  did: string
+  highlights: string[]
   stack: string[]
   site: string
   repo: string
@@ -46,6 +50,16 @@ const PROJECTS: Project[] = [
     tagline: 'Currículo com IA e busca de vagas',
     description:
       'Adapta o currículo para cada vaga com inteligência artificial, mostra a aderência da candidatura e reúne vagas para buscar e se candidatar em um só lugar.',
+    problem:
+      'Adaptar o currículo para cada vaga leva tempo, e as vagas ficam espalhadas em vários sites. Sem ajustar o currículo, a candidatura perde aderência logo na triagem.',
+    did:
+      'Construí uma plataforma que lê o currículo, adapta o conteúdo para a descrição da vaga com IA, mostra a aderência e reúne busca de vagas, alertas e candidaturas em um só lugar — com cadastro por pessoa e dados separados por conta.',
+    highlights: [
+      'Currículo adaptado com IA e prévia fiel ao PDF',
+      'Busca de vagas reais com filtros, incluindo vagas PCD e tipo de deficiência',
+      'Alertas de vagas novas e treino de entrevista',
+      'Login por e-mail, com os dados de cada pessoa isolados'
+    ],
     stack: ['React', 'TypeScript', 'Node', 'IA'],
     site: 'https://vagacerta-preview.onrender.com',
     repo: 'https://github.com/Morgadoxss/vagacerta-preview',
@@ -56,6 +70,16 @@ const PROJECTS: Project[] = [
     tagline: 'Comparação e monitoramento de preços',
     description:
       'Compara preços entre lojas, acompanha o histórico de cada produto e avisa quando o preço cai — feito para não perder promoção.',
+    problem:
+      'O mesmo produto muda de preço de uma loja para outra, e promoção boa some rápido. Conferir loja por loja, todo dia, não funciona.',
+    did:
+      'Criei um comparador que reúne ofertas de eletrônicos e outros produtos, acompanha o histórico de preço e avisa quando o valor cai, para comprar na hora certa.',
+    highlights: [
+      'Comparação de preços entre Amazon, Americanas e Carrefour',
+      'Histórico de preço de cada produto',
+      'Alertas de queda de preço no próprio site',
+      'Busca pelo modelo exato, filtros e produtos salvos'
+    ],
     stack: ['React', 'TypeScript', 'Node', 'Render'],
     site: 'https://monitor-de-precos-k6j7.onrender.com',
     repo: 'https://github.com/Morgadoxss/monitor-de-precos',
@@ -66,6 +90,16 @@ const PROJECTS: Project[] = [
     tagline: 'Chamados de suporte com SLA',
     description:
       'Sistema de chamados de suporte técnico com prioridades, prazos de SLA, histórico de atendimento e dashboard de indicadores em estilo Power BI. Inspirado na rotina real de service desk.',
+    problem:
+      'No suporte técnico, chamado sem prioridade e sem prazo vira bagunça: o urgente espera atrás do simples e ninguém sabe o que está atrasado.',
+    did:
+      'A partir da minha experiência como assistente técnico, desenvolvi um sistema de chamados com prioridades, prazos de SLA, histórico de atendimento e indicadores para acompanhar a fila.',
+    highlights: [
+      'Chamados com prioridade, status e prazo de SLA',
+      'Histórico e comentários em cada atendimento',
+      'Dashboard de indicadores em estilo Power BI',
+      'Filtros para encontrar o chamado certo rápido'
+    ],
     stack: ['React', 'TypeScript', 'Node', 'Dashboard'],
     site: 'https://helpdesk-pro-t2xi.onrender.com',
     repo: 'https://github.com/Morgadoxss/helpdesk-pro',
@@ -76,6 +110,16 @@ const PROJECTS: Project[] = [
     tagline: 'Compras, estoque e notas fiscais',
     description:
       'Controle de compras, recebimento, estoque, expedição e levantamento de notas fiscais de entrada, com dashboard de indicadores em estilo Power BI. Inspirado na rotina de uma indústria de vidro.',
+    problem:
+      'Na rotina industrial que vivi, compras de insumos, recebimento, estoque, expedição e notas fiscais de entrada precisavam bater — qualquer divergência travava o setor.',
+    did:
+      'Transformei essa rotina em sistema: controle de compras, entrada e saída de estoque, expedição e levantamento de notas fiscais de entrada, com indicadores para enxergar o estoque sem planilha solta.',
+    highlights: [
+      'Compras de insumos e controle de estoque',
+      'Recebimento, expedição e notas fiscais de entrada',
+      'Dashboard de indicadores em estilo Power BI',
+      'Baseado na minha rotina real na indústria'
+    ],
     stack: ['React', 'TypeScript', 'Node', 'Dashboard'],
     site: 'https://gestao-de-estoque-2pc6.onrender.com',
     repo: 'https://github.com/Morgadoxss/gestao-de-estoque',
@@ -86,6 +130,16 @@ const PROJECTS: Project[] = [
     tagline: 'Finanças pessoais em Python',
     description:
       'Controle de receitas e despesas com saldo do mês, meta de economia, despesas por categoria e evolução de 6 meses em dashboard estilo Power BI. Backend em Python com FastAPI e SQLite, exportação em CSV.',
+    problem:
+      'Sem registrar receitas e despesas, o dinheiro do mês some sem a gente saber para onde foi — e guardar uma meta de economia fica só na intenção.',
+    did:
+      'Desenvolvi em Python uma aplicação para lançar receitas e despesas, acompanhar saldo e meta do mês, ver gastos por categoria e a evolução dos últimos meses, com exportação para planilha.',
+    highlights: [
+      'Receitas, despesas, saldo e meta de economia do mês',
+      'Despesas por categoria e evolução de 6 meses',
+      'Backend em Python com FastAPI e SQLite',
+      'Exportação em CSV para abrir no Excel'
+    ],
     stack: ['Python', 'FastAPI', 'SQLite', 'Dashboard'],
     site: 'https://controle-financeiro-yipv.onrender.com',
     repo: 'https://github.com/Morgadoxss/controle-financeiro',
@@ -96,6 +150,16 @@ const PROJECTS: Project[] = [
     tagline: 'Concessionária full-stack',
     description:
       'Site de concessionária refeito de um projeto da faculdade: catálogo com filtros, simulador de financiamento, agendamento de test drive e controle de estoque. Front em React e TypeScript, back-end em Python com FastAPI e banco SQL.',
+    problem:
+      'Um projeto de concessionária da faculdade precisava virar um site completo de verdade: catálogo navegável, financiamento calculado e test drive agendado, não só telas paradas.',
+    did:
+      'Refiz o projeto de forma full-stack, com front em React e TypeScript e back-end em Python com banco SQL, ligando catálogo, estoque e agendamento no mesmo sistema.',
+    highlights: [
+      'Catálogo de veículos com filtros e estoque',
+      'Simulador de financiamento',
+      'Agendamento de test drive',
+      'React e TypeScript no front, Python e SQL no back-end'
+    ],
     stack: ['React', 'TypeScript', 'Python', 'SQL'],
     site: 'https://concessionaria-971d.onrender.com',
     repo: 'https://github.com/Morgadoxss/concessionaria',
@@ -402,6 +466,20 @@ function SalesDashboard() {
 
 function ProjectsCarousel() {
   const trackRef = useRef<HTMLDivElement>(null)
+  const [selected, setSelected] = useState<Project | null>(null)
+
+  useEffect(() => {
+    if (!selected) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelected(null)
+    }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [selected])
 
   const scrollByCard = (direction: 1 | -1) => {
     const track = trackRef.current
@@ -467,7 +545,15 @@ function ProjectsCarousel() {
                 </span>
               ))}
             </div>
-            <div className="mt-5 flex gap-2.5">
+            <button
+              type="button"
+              onClick={() => setSelected(project)}
+              aria-haspopup="dialog"
+              className="mt-4 w-full rounded-lg border border-[var(--pf-border)] px-3 py-2 text-sm font-bold transition hover:bg-[var(--pf-surface2)]"
+            >
+              Ver detalhes do projeto
+            </button>
+            <div className="mt-2.5 flex gap-2.5">
               <a
                 href={project.site}
                 target="_blank"
@@ -489,6 +575,97 @@ function ProjectsCarousel() {
           </article>
         ))}
       </div>
+
+      {selected && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-4 sm:items-center"
+          onClick={() => setSelected(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-dialog-title"
+            className="max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-6 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h3
+                  id="project-dialog-title"
+                  className="text-2xl font-extrabold tracking-tight"
+                >
+                  {selected.name}
+                </h3>
+                <p className="mt-0.5 text-sm font-bold" style={{ color: selected.accent }}>
+                  {selected.tagline}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelected(null)}
+                aria-label="Fechar detalhes do projeto"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] text-lg font-bold transition hover:bg-[var(--pf-surface2)]"
+              >
+                ×
+              </button>
+            </div>
+
+            <h4 className="mt-6 text-sm font-extrabold uppercase tracking-wide text-[var(--pf-muted)]">
+              O problema
+            </h4>
+            <p className="mt-1.5 leading-relaxed text-[var(--pf-muted)]">{selected.problem}</p>
+
+            <h4 className="mt-5 text-sm font-extrabold uppercase tracking-wide text-[var(--pf-muted)]">
+              O que eu fiz
+            </h4>
+            <p className="mt-1.5 leading-relaxed text-[var(--pf-muted)]">{selected.did}</p>
+
+            <ul className="mt-4 space-y-1.5 text-[var(--pf-muted)]">
+              {selected.highlights.map((item) => (
+                <li key={item} className="flex gap-2">
+                  <span
+                    aria-hidden
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+                    style={{ background: selected.accent }}
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-5 flex flex-wrap gap-1.5">
+              {selected.stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-full bg-[var(--pf-surface2)] px-2.5 py-1 text-[11px] font-bold text-[var(--pf-muted)]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-6 flex gap-2.5">
+              <a
+                href={selected.site}
+                target="_blank"
+                rel="noreferrer"
+                className="flex-1 rounded-lg px-3 py-2.5 text-center text-sm font-bold text-white shadow transition hover:brightness-110"
+                style={{ background: selected.accent }}
+              >
+                Abrir site ↗
+              </a>
+              <a
+                href={selected.repo}
+                target="_blank"
+                rel="noreferrer"
+                className="flex-1 rounded-lg border border-[var(--pf-border)] px-3 py-2.5 text-center text-sm font-bold transition hover:bg-[var(--pf-surface2)]"
+              >
+                Ver código no GitHub ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -566,6 +743,14 @@ export default function App() {
               className="rounded-lg px-3 py-2 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)]"
             >
               GitHub
+            </a>
+            <a
+              href={LINKEDIN}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-lg px-3 py-2 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)]"
+            >
+              LinkedIn
             </a>
             <button
               type="button"
@@ -650,6 +835,14 @@ export default function App() {
             >
               WhatsApp
             </button>
+            <a
+              href={LINKEDIN}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl bg-[#0A66C2] px-6 py-3 font-bold text-white shadow transition hover:brightness-110"
+            >
+              LinkedIn ↗
+            </a>
             <a
               href="#projetos"
               className="rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] px-6 py-3 font-bold transition hover:bg-[var(--pf-surface2)]"
@@ -845,6 +1038,14 @@ export default function App() {
             >
               WhatsApp
             </button>
+            <a
+              href={LINKEDIN}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-block rounded-xl bg-[#0A66C2] px-6 py-3 font-bold text-white shadow transition hover:brightness-110"
+            >
+              LinkedIn ↗
+            </a>
             <a
               href={GITHUB}
               target="_blank"
