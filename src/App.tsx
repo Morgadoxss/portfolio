@@ -691,24 +691,26 @@ export default function App() {
     <div className="min-h-screen bg-[var(--pf-bg)] text-[var(--pf-text)]">
       {/* topo */}
       <header className="sticky top-0 z-10 border-b border-[var(--pf-border)] bg-[var(--pf-bg)]/90 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-3">
-          <a href="#inicio" className="flex items-center gap-3">
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 px-4 py-3 sm:px-5">
+          <a href="#inicio" className="flex shrink-0 items-center gap-2 sm:gap-3">
             <img
               src={FOTO}
               alt="Foto de Guilherme Broggio Sousa"
-              className="h-10 w-10 rounded-full object-cover shadow"
+              className="h-10 w-10 shrink-0 rounded-full object-cover shadow"
               width={40}
               height={40}
             />
-            <span className="hidden font-extrabold tracking-tight sm:block">
+            <span className="hidden whitespace-nowrap font-extrabold tracking-tight sm:block">
               Guilherme Broggio Sousa
             </span>
-            <span className="font-extrabold tracking-tight sm:hidden">Guilherme</span>
+            <span className="hidden whitespace-nowrap text-[15px] font-extrabold tracking-tight min-[370px]:block sm:hidden">
+              Guilherme
+            </span>
           </a>
-          <nav className="flex items-center gap-1 text-sm font-semibold sm:gap-2">
+          <nav className="flex shrink-0 items-center gap-0.5 text-sm font-semibold sm:gap-2">
             <a
               href="#projetos"
-              className="rounded-lg px-3 py-2 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)]"
+              className="whitespace-nowrap rounded-lg px-2 py-2.5 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)] sm:px-3 sm:py-2"
             >
               Projetos
             </a>
@@ -740,23 +742,33 @@ export default function App() {
               href={GITHUB}
               target="_blank"
               rel="noreferrer"
-              className="rounded-lg px-3 py-2 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)]"
+              aria-label="GitHub de Guilherme Broggio Sousa"
+              title="GitHub"
+              className="flex h-10 min-w-10 items-center justify-center rounded-lg px-2 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)] sm:h-auto sm:min-w-0 sm:px-3 sm:py-2"
             >
-              GitHub
+              <span className="hidden sm:inline">GitHub</span>
+              <span aria-hidden className="text-[13px] font-extrabold tracking-tight sm:hidden">
+                GH
+              </span>
             </a>
             <a
               href={LINKEDIN}
               target="_blank"
               rel="noreferrer"
-              className="rounded-lg px-3 py-2 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)]"
+              aria-label="LinkedIn de Guilherme Broggio Sousa"
+              title="LinkedIn"
+              className="flex h-10 min-w-10 items-center justify-center rounded-lg px-2 text-[var(--pf-muted)] transition hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)] sm:h-auto sm:min-w-0 sm:px-3 sm:py-2"
             >
-              LinkedIn
+              <span className="hidden sm:inline">LinkedIn</span>
+              <span aria-hidden className="text-[13px] font-extrabold tracking-tight sm:hidden">
+                in
+              </span>
             </a>
             <button
               type="button"
               onClick={toggle}
               aria-label={dark ? 'Usar tema claro' : 'Usar tema escuro'}
-              className="ml-1 flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] text-lg transition hover:bg-[var(--pf-surface2)]"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] text-lg transition hover:bg-[var(--pf-surface2)] sm:ml-1"
             >
               {dark ? '☀️' : '🌙'}
             </button>
