@@ -5,7 +5,9 @@ import {
   PRINT_TABARATO,
   PRINT_HELPDESK,
   PRINT_ESTOQUE,
-  PRINT_AUTOPRIME
+  PRINT_AUTOPRIME,
+  PRINT_FINANCEIRO,
+  PRINT_FLUENTIA
 } from './prints'
 
 const GITHUB = 'https://github.com/Morgadoxss'
@@ -38,6 +40,8 @@ function whatsappLink(message: string) {
   return WHATSAPP_BASE + encodeURIComponent(message)
 }
 
+type ProjectCategory = 'ia' | 'dados' | 'python'
+
 type Project = {
   name: string
   tagline: string
@@ -46,11 +50,19 @@ type Project = {
   did: string
   highlights: string[]
   stack: string[]
+  category: ProjectCategory
   site: string
   repo: string
   accent: string
   print?: string
 }
+
+const PROJECT_FILTERS: { id: 'todos' | ProjectCategory; label: string }[] = [
+  { id: 'todos', label: 'Todos' },
+  { id: 'ia', label: 'IA & Full-Stack' },
+  { id: 'dados', label: 'Dados & BI' },
+  { id: 'python', label: 'Python' }
+]
 
 const PROJECTS: Project[] = [
   {
@@ -61,60 +73,41 @@ const PROJECTS: Project[] = [
     problem:
       'Adaptar o currículo para cada vaga leva tempo, e as vagas ficam espalhadas em vários sites. Sem ajustar o currículo, a candidatura perde aderência logo na triagem.',
     did:
-      'Construí uma plataforma que lê o currículo, adapta o conteúdo para a descrição da vaga com IA, mostra a aderência e reúne busca de vagas, alertas e candidaturas em um só lugar — com cadastro por pessoa e dados separados por conta.',
+      'Construí uma plataforma que lê o currículo, adapta o conteúdo para a descrição da vaga com IA, mostra a aderência e reúne busca de vagas, alertas e candidaturas em um só lugar — com login e dados isolados no Supabase.',
     highlights: [
       'Currículo adaptado com IA e prévia fiel ao PDF',
       'Busca de vagas reais com filtros, incluindo vagas PCD e tipo de deficiência',
       'Alertas de vagas novas e treino de entrevista',
-      'Login por e-mail, com os dados de cada pessoa isolados'
+      'Login seguro e dados isolados por conta no Supabase (RLS)'
     ],
-    stack: ['React', 'TypeScript', 'Node', 'IA'],
+    stack: ['React', 'TypeScript', 'Supabase', 'IA'],
+    category: 'ia',
     site: 'https://morgadoxss.github.io/vagacerta-preview/',
     repo: 'https://github.com/Morgadoxss/vagacerta-preview',
     accent: '#2563EB',
     print: PRINT_VAGACERTA
   },
   {
-    name: 'Tá Barato?',
-    tagline: 'Comparação e monitoramento de preços',
+    name: 'FluentIA',
+    tagline: 'Inglês com IA e trilha gamificada',
     description:
-      'Compara preços entre lojas, acompanha o histórico de cada produto e avisa quando o preço cai — feito para não perder promoção.',
+      'Plataforma de aprendizado de inglês em português com trilha gamificada em 5 níveis, 32 lições, 170 exercícios, laboratório de pronúncia e conversação com tutores de IA.',
     problem:
-      'O mesmo produto muda de preço de uma loja para outra, e promoção boa some rápido. Conferir loja por loja, todo dia, não funciona.',
+      'Estudar inglês sozinho costuma virar conteúdo solto: falta sequência clara, treino de pronúncia e prática real de conversação sem travar no erro.',
     did:
-      'Criei um comparador que reúne ofertas de eletrônicos e outros produtos, acompanha o histórico de preço e avisa quando o valor cai, para comprar na hora certa.',
+      'Criei uma plataforma em português que reúne trilha gamificada de 5 níveis, planos diários de 5 a 30 min, conversação com 4 tutores de IA (incluindo o Modo Oddi), laboratório de pronúncia e flashcards de revisão inteligente.',
     highlights: [
-      'Comparação de preços entre Amazon, Americanas e Carrefour',
-      'Histórico de preço de cada produto',
-      'Alertas de queda de preço no próprio site',
-      'Busca pelo modelo exato, filtros e produtos salvos'
+      'Trilha gamificada com 5 níveis, 32 lições e 170 exercícios',
+      'Conversação por voz e texto com tutores de IA e Modo Oddi',
+      'Laboratório de pronúncia com transcrição IPA e áudio US/UK',
+      'Login e progresso sincronizado por usuário no Supabase'
     ],
-    stack: ['React', 'TypeScript', 'Node', 'GitHub Pages'],
-    site: 'https://morgadoxss.github.io/monitor-de-precos/',
-    repo: 'https://github.com/Morgadoxss/monitor-de-precos',
-    accent: '#0F9B8E',
-    print: PRINT_TABARATO
-  },
-  {
-    name: 'HelpDesk Pro',
-    tagline: 'Chamados de suporte com SLA',
-    description:
-      'Sistema de chamados de suporte técnico com prioridades, prazos de SLA, histórico de atendimento e dashboard de indicadores em estilo Power BI. Inspirado na rotina real de service desk.',
-    problem:
-      'No suporte técnico, chamado sem prioridade e sem prazo vira bagunça: o urgente espera atrás do simples e ninguém sabe o que está atrasado.',
-    did:
-      'A partir da minha experiência como assistente técnico, desenvolvi um sistema de chamados com prioridades, prazos de SLA, histórico de atendimento e indicadores para acompanhar a fila.',
-    highlights: [
-      'Chamados com prioridade, status e prazo de SLA',
-      'Histórico e comentários em cada atendimento',
-      'Dashboard de indicadores em estilo Power BI',
-      'Filtros para encontrar o chamado certo rápido'
-    ],
-    stack: ['React', 'TypeScript', 'Node', 'Dashboard'],
-    site: 'https://morgadoxss.github.io/helpdesk-pro/',
-    repo: 'https://github.com/Morgadoxss/helpdesk-pro',
-    accent: '#118DFF',
-    print: PRINT_HELPDESK
+    stack: ['JavaScript', 'Supabase', 'PostgreSQL', 'IA'],
+    category: 'ia',
+    site: 'https://morgadoxss.github.io/fluentia/',
+    repo: 'https://github.com/Morgadoxss/fluentia',
+    accent: '#10B981',
+    print: PRINT_FLUENTIA
   },
   {
     name: 'Gestão de Estoque',
@@ -132,10 +125,55 @@ const PROJECTS: Project[] = [
       'Baseado na minha rotina real na indústria'
     ],
     stack: ['React', 'TypeScript', 'Node', 'Dashboard'],
+    category: 'dados',
     site: 'https://morgadoxss.github.io/gestao-de-estoque/',
     repo: 'https://github.com/Morgadoxss/gestao-de-estoque',
     accent: '#7C3AED',
     print: PRINT_ESTOQUE
+  },
+  {
+    name: 'HelpDesk Pro',
+    tagline: 'Chamados de suporte com SLA',
+    description:
+      'Sistema de chamados de suporte técnico com prioridades, prazos de SLA, histórico de atendimento e dashboard de indicadores em estilo Power BI. Inspirado na rotina real de service desk.',
+    problem:
+      'No suporte técnico, chamado sem prioridade e sem prazo vira bagunça: o urgente espera atrás do simples e ninguém sabe o que está atrasado.',
+    did:
+      'A partir da minha experiência como assistente técnico, desenvolvi um sistema de chamados com prioridades, prazos de SLA, histórico de atendimento e indicadores para acompanhar a fila.',
+    highlights: [
+      'Chamados com prioridade, status e prazo de SLA',
+      'Histórico e comentários em cada atendimento',
+      'Dashboard de indicadores em estilo Power BI',
+      'Filtros para encontrar o chamado certo rápido'
+    ],
+    stack: ['React', 'TypeScript', 'Node', 'Dashboard'],
+    category: 'dados',
+    site: 'https://morgadoxss.github.io/helpdesk-pro/',
+    repo: 'https://github.com/Morgadoxss/helpdesk-pro',
+    accent: '#118DFF',
+    print: PRINT_HELPDESK
+  },
+  {
+    name: 'Tá Barato?',
+    tagline: 'Comparação e monitoramento de preços',
+    description:
+      'Compara preços entre lojas, acompanha o histórico de cada produto e avisa quando o preço cai — feito para não perder promoção.',
+    problem:
+      'O mesmo produto muda de preço de uma loja para outra, e promoção boa some rápido. Conferir loja por loja, todo dia, não funciona.',
+    did:
+      'Criei um comparador que reúne ofertas de eletrônicos e outros produtos, acompanha o histórico de preço e avisa quando o valor cai, para comprar na hora certa.',
+    highlights: [
+      'Comparação de preços entre Amazon, Americanas e Carrefour',
+      'Histórico de preço de cada produto',
+      'Alertas de queda de preço no próprio site',
+      'Busca pelo modelo exato, filtros e produtos salvos'
+    ],
+    stack: ['React', 'TypeScript', 'Node', 'GitHub Pages'],
+    category: 'dados',
+    site: 'https://morgadoxss.github.io/monitor-de-precos/',
+    repo: 'https://github.com/Morgadoxss/monitor-de-precos',
+    accent: '#0F9B8E',
+    print: PRINT_TABARATO
   },
   {
     name: 'Controle Financeiro',
@@ -153,9 +191,11 @@ const PROJECTS: Project[] = [
       'Exportação em CSV para abrir no Excel'
     ],
     stack: ['Python', 'FastAPI', 'SQLite', 'Dashboard'],
+    category: 'python',
     site: 'https://morgadoxss.github.io/controle-financeiro/',
     repo: 'https://github.com/Morgadoxss/controle-financeiro',
-    accent: '#01B8AA'
+    accent: '#01B8AA',
+    print: PRINT_FINANCEIRO
   },
   {
     name: 'AutoPrime Veículos',
@@ -173,45 +213,26 @@ const PROJECTS: Project[] = [
       'React e TypeScript no front, Python e SQL no back-end'
     ],
     stack: ['React', 'TypeScript', 'Python', 'SQL'],
+    category: 'python',
     site: 'https://morgadoxss.github.io/concessionaria/',
     repo: 'https://github.com/Morgadoxss/concessionaria',
     accent: '#B8860B',
     print: PRINT_AUTOPRIME
-  },
-  {
-    name: 'FluentIA',
-    tagline: 'Inglês com IA e trilha gamificada',
-    description:
-      'Plataforma de aprendizado de inglês em português com trilha gamificada em 5 níveis, guia de gramática, laboratório de pronúncia, revisão com repetição espaçada e conversação com tutores de IA.',
-    problem:
-      'Estudar inglês sozinho costuma virar conteúdo solto: falta sequência clara, treino de pronúncia e prática real de conversação sem travar no erro.',
-    did:
-      'Criei uma plataforma em português que reúne trilha gamificada de 5 níveis, conversação por voz e texto com 4 tutores de IA (incluindo o Modo Oddi), laboratório de pronúncia e flashcards de revisão inteligente.',
-    highlights: [
-      'Trilha gamificada com 5 níveis, 32 lições e 170 exercícios',
-      'Conversação por voz e texto com tutores de IA e Modo Oddi',
-      'Laboratório de pronúncia com transcrição IPA e áudio US/UK',
-      'Revisão inteligente com repetição espaçada e caderno de erros'
-    ],
-    stack: ['JavaScript', 'Node', 'HTML/CSS', 'IA'],
-    site: 'https://morgadoxss.github.io/fluentia/',
-    repo: 'https://github.com/Morgadoxss/fluentia',
-    accent: '#4F46E5'
   }
 ]
 
 const SKILL_GROUPS: { title: string; skills: string[] }[] = [
   {
     title: 'Dados & BI',
-    skills: ['Power BI', 'Dashboards', 'Power Query', 'Excel', 'SQL']
+    skills: ['Power BI', 'Dashboards', 'Power Query', 'Excel', 'SQL', 'PostgreSQL']
   },
   {
     title: 'Desenvolvimento',
-    skills: ['Python', 'Java', 'C++', 'SQL', 'React', 'TypeScript', 'Node']
+    skills: ['Python', 'React', 'TypeScript', 'Node', 'APIs REST', 'Java', 'C++']
   },
   {
-    title: 'Sistemas & ERPs',
-    skills: ['Office 365', 'SAP', 'JDE Edwards', 'Bling']
+    title: 'Cloud & Sistemas',
+    skills: ['Supabase', 'Git/GitHub', 'Office 365', 'SAP', 'JDE Edwards', 'Bling']
   },
   {
     title: 'Idiomas',
@@ -240,7 +261,6 @@ const EXPERIENCE: {
   {
     role: 'Assistente Técnico',
     company: 'Sniper Segurança e Serviços',
-    period: 'fev/2025 – jul/2025',
     place: 'Suzano/SP',
     points: [
       'Configuração e manutenção de software',
@@ -252,7 +272,6 @@ const EXPERIENCE: {
   {
     role: 'Assistente Administrativo',
     company: 'Nadir',
-    period: 'ago/2022 – jul/2024',
     points: [
       'Relatórios e planilhas de controle administrativo',
       'Suporte aos setores e organização de dados',
@@ -433,24 +452,24 @@ function SalesDashboard() {
   const totalGeral = porCanal.reduce((a, c) => a + c.vendas, 0)
 
   return (
-    <div className="overflow-hidden rounded border border-neutral-300 bg-[#F3F2F1] text-neutral-800 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#252423] px-4 py-2.5 text-white">
+    <div className="overflow-hidden rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface2)] text-[var(--pf-text)] shadow-sm dark:bg-[#141923]">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#1F2430] px-4 py-2.5 text-white dark:bg-[#0D1118]">
         <span className="text-sm font-bold">Dashboard de vendas — marketplaces</span>
         <span className="text-xs text-neutral-300">Relatório estilo Power BI · dados demonstrativos</span>
       </div>
       <div className="p-3 sm:p-4">
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Segmentador de canal de venda">
-          <span className="text-xs font-bold uppercase tracking-wide text-neutral-500">Canal</span>
+          <span className="text-xs font-bold uppercase tracking-wide text-[var(--pf-muted)]">Canal</span>
           {CANAIS.map((c) => (
             <button
               key={c}
               type="button"
               onClick={() => setCanal(c)}
               aria-pressed={canal === c}
-              className={`rounded border px-3 py-1.5 text-sm font-semibold transition ${
+              className={`rounded-lg border px-3 py-1.5 text-sm font-semibold transition ${
                 canal === c
                   ? 'border-[#118DFF] bg-[#118DFF] text-white'
-                  : 'border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-100'
+                  : 'border-[var(--pf-border)] bg-[var(--pf-surface)] text-[var(--pf-text)] hover:bg-neutral-100 dark:hover:bg-white/10'
               }`}
             >
               {c}
@@ -464,49 +483,49 @@ function SalesDashboard() {
             { rotulo: 'Pedidos', valor: pedidos.toLocaleString('pt-BR') },
             { rotulo: 'Ticket médio', valor: brl(pedidos ? total / pedidos : 0) }
           ].map((kpi) => (
-            <div key={kpi.rotulo} className="rounded bg-white p-3 shadow-sm sm:p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">{kpi.rotulo}</p>
-              <p className="mt-1 truncate text-base font-extrabold sm:text-2xl">{kpi.valor}</p>
+            <div key={kpi.rotulo} className="rounded-lg border border-[var(--pf-border)] bg-[var(--pf-surface)] p-3 shadow-sm sm:p-4">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--pf-muted)]">{kpi.rotulo}</p>
+              <p className="mt-1 truncate text-base font-extrabold text-[var(--pf-text)] sm:text-2xl">{kpi.valor}</p>
             </div>
           ))}
         </div>
 
         <div className="mt-3 grid gap-3 lg:grid-cols-5">
-          <div className="rounded bg-white p-4 shadow-sm lg:col-span-3">
-            <p className="text-sm font-bold">Vendas por mês</p>
+          <div className="rounded-lg border border-[var(--pf-border)] bg-[var(--pf-surface)] p-4 shadow-sm lg:col-span-3">
+            <p className="text-sm font-bold text-[var(--pf-text)]">Vendas por mês</p>
             <div className="mt-3 flex h-36 items-end gap-2 sm:gap-3">
               {meses.map((m) => (
                 <div key={m.mes} className="flex flex-1 flex-col items-center gap-1">
-                  <span className="text-[10px] font-semibold text-neutral-500">{brl(m.vendas)}</span>
+                  <span className="text-[10px] font-semibold text-[var(--pf-muted)]">{brl(m.vendas)}</span>
                   <div
-                    className="w-full bg-[#118DFF]"
+                    className="w-full rounded-t bg-[#118DFF]"
                     style={{ height: `${Math.max(4, (m.vendas / maxMes) * 96)}px` }}
                     title={`${m.mes}: ${brl(m.vendas)}`}
                   />
-                  <span className="text-xs font-semibold text-neutral-600">{m.mes}</span>
+                  <span className="text-xs font-semibold text-[var(--pf-muted)]">{m.mes}</span>
                 </div>
               ))}
             </div>
           </div>
-          <div className="rounded bg-white p-4 shadow-sm lg:col-span-2">
-            <p className="text-sm font-bold">Participação por canal</p>
+          <div className="rounded-lg border border-[var(--pf-border)] bg-[var(--pf-surface)] p-4 shadow-sm lg:col-span-2">
+            <p className="text-sm font-bold text-[var(--pf-text)]">Participação por canal</p>
             <div className="mt-3 space-y-3">
               {porCanal.map((c) => (
                 <div key={c.canal}>
-                  <div className="flex justify-between text-xs font-semibold">
+                  <div className="flex justify-between text-xs font-semibold text-[var(--pf-text)]">
                     <span>{c.canal}</span>
                     <span>{Math.round((c.vendas / totalGeral) * 100)}%</span>
                   </div>
-                  <div className="mt-1 h-3 bg-neutral-200">
+                  <div className="mt-1 h-3 rounded-full bg-neutral-200 dark:bg-white/10">
                     <div
-                      className="h-3"
+                      className="h-3 rounded-full"
                       style={{ width: `${(c.vendas / totalGeral) * 100}%`, background: CANAL_COR[c.canal] }}
                     />
                   </div>
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-xs leading-relaxed text-neutral-500">
+            <p className="mt-4 text-xs leading-relaxed text-[var(--pf-muted)]">
               Mesmo tipo de acompanhamento que faço com Power BI e Power Query:
               vendas, giro e apoio a decisões a partir dos dados dos marketplaces.
             </p>
@@ -520,6 +539,12 @@ function SalesDashboard() {
 function ProjectsCarousel() {
   const trackRef = useRef<HTMLDivElement>(null)
   const [selected, setSelected] = useState<Project | null>(null)
+  const [filter, setFilter] = useState<'todos' | ProjectCategory>('todos')
+  const visibleProjects = PROJECTS.filter((p) => filter === 'todos' || p.category === filter)
+
+  useEffect(() => {
+    if (trackRef.current) trackRef.current.scrollTo({ left: 0, behavior: 'smooth' })
+  }, [filter])
 
   useEffect(() => {
     if (!selected) return
@@ -544,11 +569,32 @@ function ProjectsCarousel() {
 
   return (
     <div className="relative">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-[var(--pf-muted)]">
-          Deslize para o lado para ver todos →
-        </p>
-        <div className="hidden shrink-0 gap-2 sm:flex">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar projetos por área">
+          {PROJECT_FILTERS.map((f) => {
+            const count = PROJECTS.filter((p) => f.id === 'todos' || p.category === f.id).length
+            const active = filter === f.id
+            return (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setFilter(f.id)}
+                aria-pressed={active}
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition sm:text-sm ${
+                  active
+                    ? 'border-[var(--pf-accent)] bg-[var(--pf-accent)] text-[var(--pf-on-accent)] shadow-sm'
+                    : 'border-[var(--pf-border)] bg-[var(--pf-surface)] text-[var(--pf-muted)] hover:bg-[var(--pf-surface2)] hover:text-[var(--pf-text)]'
+                }`}
+              >
+                {f.label} <span className="opacity-75">({count})</span>
+              </button>
+            )
+          })}
+        </div>
+        <div className="hidden shrink-0 items-center gap-2 sm:flex">
+          <span className="mr-1 text-xs font-semibold text-[var(--pf-muted)]">
+            {visibleProjects.length} projeto{visibleProjects.length === 1 ? '' : 's'}
+          </span>
           <button
             type="button"
             onClick={() => scrollByCard(-1)}
@@ -573,7 +619,7 @@ function ProjectsCarousel() {
         className="pf-carousel -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-3 sm:mx-0 sm:px-1"
         aria-label="Projetos em carrossel"
       >
-        {PROJECTS.map((project, i) => (
+        {visibleProjects.map((project, i) => (
           <article
             key={project.name}
             data-project-card
@@ -851,7 +897,7 @@ export default function App() {
               </p>
               <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
                 <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-500" />
-                Disponível para estágio presencial em Suzano/SP e região, início imediato
+                Disponível para estágio presencial (Suzano/SP e região), híbrido ou remoto · início imediato
               </p>
             </div>
           </div>
@@ -872,17 +918,23 @@ export default function App() {
             className="pf-rise mt-5 max-w-2xl text-base leading-relaxed text-[var(--pf-muted)] sm:text-lg"
             style={{ animationDelay: '180ms' }}
           >
-            Estudante de Análise e Desenvolvimento de Sistemas (UMC), com experiência em suporte técnico, atendimento, rotinas administrativas e conferência de notas e cargas. Trabalho com dashboards e tratamento de dados em Excel, Power BI e Power Query, e com sistemas como Office 365, SAP, JDE Edwards e Bling.
+            Transformo rotinas reais de suporte, operações e dados em dashboards e sistemas web no ar — usando Power BI, Python, React, TypeScript e Supabase.
           </p>
 
           <div
             className="pf-rise mt-8 flex flex-wrap gap-3"
             style={{ animationDelay: '240ms' }}
           >
+            <a
+              href="#projetos"
+              className="rounded-xl bg-[var(--pf-accent)] px-6 py-3 font-bold text-[var(--pf-on-accent)] shadow transition hover:brightness-110"
+            >
+              Ver projetos
+            </a>
             <button
               type="button"
               onClick={baixarCurriculo}
-              className="rounded-xl bg-[var(--pf-accent)] px-6 py-3 font-bold text-[var(--pf-on-accent)] shadow transition hover:brightness-110"
+              className="rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] px-6 py-3 font-bold transition hover:bg-[var(--pf-surface2)]"
             >
               Baixar currículo (PDF)
             </button>
@@ -894,32 +946,18 @@ export default function App() {
             >
               WhatsApp
             </button>
-            <a
-              href={LINKEDIN}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-xl bg-[#0A66C2] px-6 py-3 font-bold text-white shadow transition hover:brightness-110"
-            >
+          </div>
+          <div
+            className="pf-rise mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-[var(--pf-muted)]"
+            style={{ animationDelay: '280ms' }}
+          >
+            <a href={LINKEDIN} target="_blank" rel="noreferrer" className="transition hover:text-[var(--pf-accent)]">
               LinkedIn ↗
             </a>
-            <a
-              href="#projetos"
-              className="rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] px-6 py-3 font-bold transition hover:bg-[var(--pf-surface2)]"
-            >
-              Ver projetos
-            </a>
-            <a
-              href={GITHUB}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] px-6 py-3 font-bold transition hover:bg-[var(--pf-surface2)]"
-            >
+            <a href={GITHUB} target="_blank" rel="noreferrer" className="transition hover:text-[var(--pf-accent)]">
               GitHub ↗
             </a>
-            <a
-              href={`mailto:${EMAIL}`}
-              className="rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface)] px-6 py-3 font-bold transition hover:bg-[var(--pf-surface2)]"
-            >
+            <a href={`mailto:${EMAIL}`} className="transition hover:text-[var(--pf-accent)]">
               {EMAIL}
             </a>
           </div>
@@ -950,18 +988,11 @@ export default function App() {
       <Section id="sobre" title="Sobre">
         <div className="pf-rise rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-6 shadow-sm sm:p-8">
           <p className="leading-relaxed text-[var(--pf-muted)]">
-            Sou estudante de <strong className="text-[var(--pf-text)]">Análise e
-            Desenvolvimento de Sistemas na UMC</strong>, com experiência em suporte
-            técnico (hardware, software e equipamentos eletrônicos), atendimento,
-            rotinas administrativas e conferência de notas e cargas.
+            Curso <strong className="text-[var(--pf-text)]">Análise e Desenvolvimento de Sistemas na UMC</strong> e gosto de resolver problemas concretos com tecnologia. Nas minhas experiências na <strong className="text-[var(--pf-text)]">Nadir</strong>, na <strong className="text-[var(--pf-text)]">Sniper</strong> e na <strong className="text-[var(--pf-text)]">B4B Imports</strong>, vivi de perto o que trava o dia a dia: chamados sem prioridade, estoque desalinhado, conferência de notas e planilhas difíceis de atualizar.
           </p>
           <p className="mt-4 leading-relaxed text-[var(--pf-muted)]">
-            Trabalho com dashboards e tratamento de dados em Excel, Power BI e
-            Power Query, e com sistemas e ERPs como Office 365, SAP, JDE Edwards e
-            Bling. Tenho perfil organizado, ágil e com bom controle sob pressão, e
-            estou em busca de uma{' '}
-            <strong className="text-[var(--pf-text)]">oportunidade de estágio em
-            TI ou Dados</strong>.
+            Por isso cada projeto deste portfólio nasceu de uma necessidade real — do <strong className="text-[var(--pf-text)]">HelpDesk Pro</strong> ao <strong className="text-[var(--pf-text)]">Gestão de Estoque</strong>, passando por <strong className="text-[var(--pf-text)]">VagaCerta</strong> e <strong className="text-[var(--pf-text)]">FluentIA</strong> com IA e Supabase. Tenho perfil organizado, aprendo rápido e busco um{' '}
+            <strong className="text-[var(--pf-text)]">estágio em TI ou Dados (presencial, híbrido ou remoto)</strong>.
           </p>
         </div>
       </Section>
@@ -1079,7 +1110,7 @@ export default function App() {
             Vamos conversar?
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-[var(--pf-muted)]">
-            Disponível para estágio presencial em Suzano/SP e região, início imediato. Baixe meu currículo ou me chame no WhatsApp.
+            Disponível para estágio presencial (Suzano/SP e região), híbrido ou remoto, com início imediato. Baixe meu currículo ou me chame no WhatsApp.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
