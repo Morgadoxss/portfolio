@@ -69,7 +69,7 @@ const PROJECTS: Project[] = [
       'Login por e-mail, com os dados de cada pessoa isolados'
     ],
     stack: ['React', 'TypeScript', 'Node', 'IA'],
-    site: 'https://vagacerta-preview.onrender.com',
+    site: 'https://morgadoxss.github.io/vagacerta-preview/',
     repo: 'https://github.com/Morgadoxss/vagacerta-preview',
     accent: '#2563EB',
     print: PRINT_VAGACERTA
@@ -89,8 +89,8 @@ const PROJECTS: Project[] = [
       'Alertas de queda de preço no próprio site',
       'Busca pelo modelo exato, filtros e produtos salvos'
     ],
-    stack: ['React', 'TypeScript', 'Node', 'Render'],
-    site: 'https://monitor-de-precos-k6j7.onrender.com',
+    stack: ['React', 'TypeScript', 'Node', 'GitHub Pages'],
+    site: 'https://morgadoxss.github.io/monitor-de-precos/',
     repo: 'https://github.com/Morgadoxss/monitor-de-precos',
     accent: '#0F9B8E',
     print: PRINT_TABARATO
@@ -111,7 +111,7 @@ const PROJECTS: Project[] = [
       'Filtros para encontrar o chamado certo rápido'
     ],
     stack: ['React', 'TypeScript', 'Node', 'Dashboard'],
-    site: 'https://helpdesk-pro-t2xi.onrender.com',
+    site: 'https://morgadoxss.github.io/helpdesk-pro/',
     repo: 'https://github.com/Morgadoxss/helpdesk-pro',
     accent: '#118DFF',
     print: PRINT_HELPDESK
@@ -132,7 +132,7 @@ const PROJECTS: Project[] = [
       'Baseado na minha rotina real na indústria'
     ],
     stack: ['React', 'TypeScript', 'Node', 'Dashboard'],
-    site: 'https://gestao-de-estoque-2pc6.onrender.com',
+    site: 'https://morgadoxss.github.io/gestao-de-estoque/',
     repo: 'https://github.com/Morgadoxss/gestao-de-estoque',
     accent: '#7C3AED',
     print: PRINT_ESTOQUE
@@ -153,7 +153,7 @@ const PROJECTS: Project[] = [
       'Exportação em CSV para abrir no Excel'
     ],
     stack: ['Python', 'FastAPI', 'SQLite', 'Dashboard'],
-    site: 'https://controle-financeiro-yipv.onrender.com',
+    site: 'https://morgadoxss.github.io/controle-financeiro/',
     repo: 'https://github.com/Morgadoxss/controle-financeiro',
     accent: '#01B8AA'
   },
@@ -173,10 +173,30 @@ const PROJECTS: Project[] = [
       'React e TypeScript no front, Python e SQL no back-end'
     ],
     stack: ['React', 'TypeScript', 'Python', 'SQL'],
-    site: 'https://concessionaria-971d.onrender.com',
+    site: 'https://morgadoxss.github.io/concessionaria/',
     repo: 'https://github.com/Morgadoxss/concessionaria',
     accent: '#B8860B',
     print: PRINT_AUTOPRIME
+  },
+  {
+    name: 'FluentIA',
+    tagline: 'Inglês com IA e trilha gamificada',
+    description:
+      'Plataforma de aprendizado de inglês em português com trilha gamificada em 5 níveis, guia de gramática, laboratório de pronúncia, revisão com repetição espaçada e conversação com tutores de IA.',
+    problem:
+      'Estudar inglês sozinho costuma virar conteúdo solto: falta sequência clara, treino de pronúncia e prática real de conversação sem travar no erro.',
+    did:
+      'Criei uma plataforma em português que reúne trilha gamificada de 5 níveis, conversação por voz e texto com 4 tutores de IA (incluindo o Modo Oddi), laboratório de pronúncia e flashcards de revisão inteligente.',
+    highlights: [
+      'Trilha gamificada com 5 níveis, 32 lições e 170 exercícios',
+      'Conversação por voz e texto com tutores de IA e Modo Oddi',
+      'Laboratório de pronúncia com transcrição IPA e áudio US/UK',
+      'Revisão inteligente com repetição espaçada e caderno de erros'
+    ],
+    stack: ['JavaScript', 'Node', 'HTML/CSS', 'IA'],
+    site: 'https://morgadoxss.github.io/fluentia/',
+    repo: 'https://github.com/Morgadoxss/fluentia',
+    accent: '#4F46E5'
   }
 ]
 
