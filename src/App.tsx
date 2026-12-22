@@ -89,20 +89,20 @@ const PROJECTS: Project[] = [
   },
   {
     name: 'FluentIA',
-    tagline: 'Inglês com IA e trilha gamificada',
+    tagline: 'Inglês e espanhol para brasileiros',
     description:
-      'Plataforma de aprendizado de inglês em português com trilha gamificada em 5 níveis, 32 lições, 170 exercícios, laboratório de pronúncia e conversação com tutores de IA.',
+      'Plataforma de inglês e espanhol feita para brasileiros: 285 lições em trilha por nível, do A1 ao Nativo+, com áudio natural em duas vozes, tutor de IA que corrige vícios de brasileiro, pronúncia avaliada pelo microfone, revisão espaçada e prova de saída por nível.',
     problem:
-      'Estudar inglês sozinho costuma virar conteúdo solto: falta sequência clara, treino de pronúncia e prática real de conversação sem travar no erro.',
+      'Aplicativo de idioma genérico não corrige o erro típico de quem fala português, promete fluência rápida e deixa o aluno clicando sem falar de verdade.',
     did:
-      'Criei uma plataforma em português que reúne trilha gamificada de 5 níveis, planos diários de 5 a 30 min, conversação com 4 tutores de IA (incluindo o Modo Oddi), laboratório de pronúncia e flashcards de revisão inteligente.',
+      'Construí uma plataforma completa em JavaScript puro, com trilha estruturada por nível nos dois idiomas, gramática em português com as armadilhas clássicas de brasileiro, diálogo para ouvir antes de ler, ditado, escrita livre e fala espontânea em cada lição — com conta individual e progresso que retoma exatamente onde cada pessoa parou.',
     highlights: [
-      'Trilha gamificada com 5 níveis, 32 lições e 170 exercícios',
-      'Conversação por voz e texto com tutores de IA e Modo Oddi',
-      'Laboratório de pronúncia com transcrição IPA e áudio US/UK',
-      'Login e progresso sincronizado por usuário no Supabase'
+      '285 lições: 185 de inglês e 100 de espanhol, do A1 ao Nativo+',
+      'Áudio natural em duas vozes, feminina e masculina, em todas as lições',
+      'Tutor de IA direto, que corrige vícios de brasileiro sem passar pano',
+      'Pronúncia pelo microfone, revisão espaçada e prova de saída por nível'
     ],
-    stack: ['JavaScript', 'Supabase', 'PostgreSQL', 'IA'],
+    stack: ['JavaScript', 'GitHub Pages', 'Supabase', 'IA'],
     category: 'ia',
     site: 'https://morgadoxss.github.io/fluentia/',
     repo: 'https://github.com/Morgadoxss/fluentia',
