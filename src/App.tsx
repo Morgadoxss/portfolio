@@ -250,6 +250,7 @@ const EXPERIENCE: {
   {
     role: 'Assistente de Operações e Dados',
     company: 'B4B Imports',
+    period: 'set/2025 – ago/2026',
     points: [
       'Registro e controle de produtos, precificação, compras e emissão de notas fiscais via ERP Bling',
       'Cadastro e gestão de anúncios no Mercado Livre, Magazine Luiza e Shopee',
@@ -261,6 +262,7 @@ const EXPERIENCE: {
   {
     role: 'Assistente Técnico',
     company: 'Sniper Segurança e Serviços',
+    period: 'fev/2025 – jul/2025',
     place: 'Suzano/SP',
     points: [
       'Configuração e manutenção de software',
@@ -272,6 +274,7 @@ const EXPERIENCE: {
   {
     role: 'Assistente Administrativo',
     company: 'Nadir',
+    period: 'ago/2022 – jul/2024',
     points: [
       'Relatórios e planilhas de controle administrativo',
       'Suporte aos setores e organização de dados',
@@ -912,13 +915,13 @@ export default function App() {
             className="pf-rise mt-3 text-xl font-bold text-[var(--pf-accent)] sm:text-2xl"
             style={{ animationDelay: '120ms' }}
           >
-            Análise e Desenvolvimento de Sistemas
+            Dados, suporte técnico e sistemas web
           </p>
           <p
             className="pf-rise mt-5 max-w-2xl text-base leading-relaxed text-[var(--pf-muted)] sm:text-lg"
             style={{ animationDelay: '180ms' }}
           >
-            Transformo rotinas reais de suporte, operações e dados em dashboards e sistemas web no ar — usando Power BI, Python, React, TypeScript e Supabase.
+            Estudante de Análise e Desenvolvimento de Sistemas na UMC, em busca de estágio em TI ou Dados. Transformo rotinas reais de suporte, operações e dados em dashboards e sistemas web no ar — usando Power BI, Python, React, TypeScript e Supabase.
           </p>
 
           <div
@@ -960,6 +963,37 @@ export default function App() {
             <a href={`mailto:${EMAIL}`} className="transition hover:text-[var(--pf-accent)]">
               {EMAIL}
             </a>
+          </div>
+
+          {/* resumo em números — assinatura visual de dashboard */}
+          <div
+            className="pf-rise mt-8 overflow-hidden rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface2)] shadow-sm"
+            style={{ animationDelay: '320ms' }}
+            aria-label="Resumo em números"
+          >
+            <div className="flex items-center justify-between gap-2 bg-[#1F2430] px-4 py-2 text-white dark:bg-[#0D1118]">
+              <span className="text-xs font-bold uppercase tracking-wide">Resumo</span>
+              <span className="text-xs text-neutral-300">Power BI · Python · React · Supabase</span>
+            </div>
+            <div className="grid grid-cols-3 gap-2 p-2 sm:gap-3 sm:p-3">
+              {[
+                { valor: '7', rotulo: 'projetos publicados' },
+                { valor: '3', rotulo: 'experiências profissionais' },
+                { valor: '285', rotulo: 'lições no FluentIA' }
+              ].map((kpi) => (
+                <div
+                  key={kpi.rotulo}
+                  className="rounded-lg border border-[var(--pf-border)] bg-[var(--pf-surface)] p-3 shadow-sm sm:p-4"
+                >
+                  <p className="text-2xl font-extrabold tracking-tight text-[var(--pf-accent)] sm:text-3xl">
+                    {kpi.valor}
+                  </p>
+                  <p className="mt-0.5 text-[11px] font-semibold leading-snug text-[var(--pf-muted)] sm:text-xs">
+                    {kpi.rotulo}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
