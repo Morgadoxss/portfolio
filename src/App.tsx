@@ -221,22 +221,41 @@ const PROJECTS: Project[] = [
   }
 ]
 
-const SKILL_GROUPS: { title: string; skills: string[] }[] = [
+const SKILL_GROUPS: {
+  title: string
+  skills: string[]
+  ondeUsei: { label: string; href: string }[]
+}[] = [
   {
     title: 'Dados & BI',
-    skills: ['Power BI', 'Dashboards', 'Power Query', 'Excel', 'SQL', 'PostgreSQL']
+    skills: ['Power BI', 'Dashboards', 'Power Query', 'Excel', 'SQL', 'PostgreSQL'],
+    ondeUsei: [
+      { label: 'Dashboard de vendas', href: '#dashboard' },
+      { label: 'Gestão de Estoque', href: 'https://morgadoxss.github.io/gestao-de-estoque/' }
+    ]
   },
   {
     title: 'Desenvolvimento',
-    skills: ['Python', 'React', 'TypeScript', 'Node', 'APIs REST', 'Java', 'C++']
+    skills: ['Python', 'React', 'TypeScript', 'Node', 'APIs REST', 'Java', 'C++'],
+    ondeUsei: [
+      { label: 'FluentIA', href: 'https://morgadoxss.github.io/fluentia/' },
+      { label: 'VagaCerta', href: 'https://morgadoxss.github.io/vagacerta-preview/' }
+    ]
   },
   {
     title: 'Cloud & Sistemas',
-    skills: ['Supabase', 'Git/GitHub', 'Office 365', 'SAP', 'JDE Edwards', 'Bling']
+    skills: ['Supabase', 'Git/GitHub', 'Office 365', 'SAP', 'JDE Edwards', 'Bling'],
+    ondeUsei: [
+      { label: 'VagaCerta (Supabase)', href: 'https://morgadoxss.github.io/vagacerta-preview/' },
+      { label: 'FluentIA (Supabase)', href: 'https://morgadoxss.github.io/fluentia/' }
+    ]
   },
   {
     title: 'Idiomas',
-    skills: ['Inglês intermediário', 'Espanhol intermediário']
+    skills: ['Inglês intermediário', 'Espanhol intermediário'],
+    ondeUsei: [
+      { label: 'FluentIA — inglês e espanhol', href: 'https://morgadoxss.github.io/fluentia/' }
+    ]
   }
 ]
 
@@ -1055,6 +1074,23 @@ export default function App() {
                   </span>
                 ))}
               </div>
+              <p className="mt-4 border-t border-[var(--pf-border)] pt-3 text-sm leading-relaxed text-[var(--pf-muted)]">
+                <span className="font-bold text-[var(--pf-text)]">Onde usei:</span>{' '}
+                {group.ondeUsei.map((item, j) => (
+                  <span key={item.label}>
+                    {j > 0 && ' · '}
+                    <a
+                      href={item.href}
+                      {...(item.href.startsWith('#')
+                        ? {}
+                        : { target: '_blank', rel: 'noreferrer' })}
+                      className="font-semibold text-[var(--pf-accent)] underline decoration-[var(--pf-accent)]/40 underline-offset-2 transition hover:decoration-[var(--pf-accent)]"
+                    >
+                      {item.label}
+                    </a>
+                  </span>
+                ))}
+              </p>
             </div>
           ))}
         </div>
@@ -1091,13 +1127,19 @@ export default function App() {
 
       {/* formação */}
       <Section id="formacao" title="Formação">
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="pf-rise rounded-2xl border-2 border-[var(--pf-accent)]/50 bg-[var(--pf-surface)] p-6 shadow-sm sm:p-8">
+          <p className="text-sm font-bold uppercase tracking-wide text-[var(--pf-accent)]">
+            Cursando
+          </p>
+          <h3 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            Análise e Desenvolvimento de Sistemas
+          </h3>
+          <p className="mt-1 text-lg text-[var(--pf-muted)]">
+            Universidade de Mogi das Cruzes
+          </p>
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
           {[
-            {
-              status: 'Cursando',
-              title: 'Análise e Desenvolvimento de Sistemas',
-              place: 'Universidade de Mogi das Cruzes'
-            },
             {
               status: 'Concluído',
               title: 'Guarda Mirim',
@@ -1116,15 +1158,13 @@ export default function App() {
           ].map((item) => (
             <div
               key={item.title}
-              className="pf-rise rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-6 shadow-sm"
+              className="pf-rise rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-4 shadow-sm"
             >
-              <p className="text-sm font-bold uppercase tracking-wide text-[var(--pf-accent)]">
+              <p className="text-xs font-bold uppercase tracking-wide text-[var(--pf-accent)]">
                 {item.status}
               </p>
-              <h3 className="mt-1 text-lg font-extrabold tracking-tight">
-                {item.title}
-              </h3>
-              <p className="mt-1 text-[var(--pf-muted)]">{item.place}</p>
+              <h3 className="mt-1 font-extrabold tracking-tight">{item.title}</h3>
+              <p className="mt-0.5 text-sm text-[var(--pf-muted)]">{item.place}</p>
             </div>
           ))}
         </div>
