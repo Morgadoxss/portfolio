@@ -10,18 +10,19 @@ Este repositório é o código do meu portfólio, onde reúno quem sou, minhas
 habilidades, minha experiência profissional e os projetos que construí e
 coloquei no ar, com link direto para cada site e para o código no GitHub.
 
-**Site:** https://portfolio-3wo6.onrender.com
+**Site:** https://morgadoxss.github.io/portfolio/
 
 ## Projetos em destaque
 
 | Projeto | O que é | Site |
 | --- | --- | --- |
-| **VagaCerta** | Adaptação de currículo com IA e busca de vagas | https://vagacerta-preview.onrender.com |
-| **Tá Barato?** | Comparação e monitoramento de preços com alertas | https://monitor-de-precos-k6j7.onrender.com |
-| **HelpDesk Pro** | Chamados de suporte com SLA e dashboard estilo Power BI | https://helpdesk-pro-t2xi.onrender.com |
-| **Gestão de Estoque** | Compras, estoque, expedição e notas fiscais de entrada | https://gestao-de-estoque-2pc6.onrender.com |
-| **Controle Financeiro** | Finanças pessoais em Python (FastAPI + SQLite) com dashboard | https://controle-financeiro-yipv.onrender.com |
-| **AutoPrime Veículos** | Concessionária full-stack: React/TypeScript + Python + SQL | https://concessionaria-971d.onrender.com |
+| **FluentIA** | Plataforma de inglês e espanhol com IA, áudios neurais e PWA | https://morgadoxss.github.io/fluentia/ |
+| **VagaCerta** | Adaptação de currículo com IA e busca de vagas | https://morgadoxss.github.io/vagacerta-preview/ |
+| **Tá Barato?** | Comparação e monitoramento de preços com alertas | https://morgadoxss.github.io/monitor-de-precos/ |
+| **HelpDesk Pro** | Chamados de suporte com SLA e dashboard estilo Power BI | https://morgadoxss.github.io/helpdesk-pro/ |
+| **Gestão de Estoque** | Compras, estoque, expedição e notas fiscais de entrada | https://morgadoxss.github.io/gestao-de-estoque/ |
+| **Controle Financeiro** | Finanças pessoais em Python (FastAPI + SQLite) com dashboard | https://morgadoxss.github.io/controle-financeiro/ |
+| **AutoPrime Veículos** | Concessionária full-stack: React/TypeScript + Python + SQL | https://morgadoxss.github.io/concessionaria/ |
 
 Cada projeto nasceu da minha rotina real de trabalho ou dos estudos: suporte
 técnico, estoque e notas fiscais, vendas em marketplaces e o projeto de
@@ -47,21 +48,21 @@ npm run dev     # desenvolvimento em http://localhost:5173
 npm run build   # gera a pasta dist/
 ```
 
-## Publicação (Render)
+## Publicação
 
-Publico como **Static Site** no Render: o `render.yaml` roda
-`npm install && npm run build` e serve a pasta `dist/`, sem precisar de
-servidor nem de plano pago.
+O site é publicado no **GitHub Pages** em https://morgadoxss.github.io/portfolio/ (branch `gh-pages`). O arquivo `render.yaml` também é mantido como opção alternativa de deploy como *Static Site* no Render.
 
 ## Estrutura
 
 ```
 portfolio/
 ├── index.html          # título, fontes e tema inicial
-├── render.yaml         # publicação como Static Site no Render
+├── public/             # foto, prints dos projetos, currículo PDF e imagem OG
+├── render.yaml         # opção alternativa de publicação no Render
 ├── src/
 │   ├── App.tsx         # hero, projetos, dashboard, sobre, habilidades, experiência, formação
-│   ├── assets.ts       # foto e currículo embutidos
+│   ├── assets.ts       # referência da foto e download do currículo
+│   ├── prints.ts       # referências dos prints dos projetos
 │   ├── index.css       # tokens de cor (claro/escuro) e animações
 │   └── main.tsx
 ├── package.json
@@ -73,6 +74,6 @@ portfolio/
 - **E-mail:** guibroggio@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/guilherme-broggio-de-sousa-65332a324
 - **GitHub:** https://github.com/Morgadoxss
-- **Portfólio:** https://portfolio-3wo6.onrender.com
+- **Portfólio:** https://morgadoxss.github.io/portfolio/
 
 Disponível para estágio presencial em Suzano/SP e região, com início imediato.
