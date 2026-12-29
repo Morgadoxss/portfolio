@@ -254,6 +254,7 @@ const SKILL_GROUPS: {
     skills: ['Power BI', 'Dashboards', 'Power Query', 'Excel', 'SQL', 'PostgreSQL'],
     ondeUsei: [
       { label: 'Dashboard de vendas', href: '#dashboard' },
+      { label: 'Dashboards Power BI — Nadir', href: 'power-bi/' },
       { label: 'Gestão de Estoque', href: 'https://morgadoxss.github.io/gestao-de-estoque/' }
     ]
   },
@@ -1093,6 +1094,21 @@ export default function App() {
         compact
       >
         <SalesDashboard />
+        <div className="pf-rise mt-6 rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-6 shadow-sm sm:p-8">
+          <h3 className="text-lg font-bold text-[var(--pf-text)]">Dashboards Power BI — minha rotina na Nadir</h3>
+          <p className="mt-2 leading-relaxed text-[var(--pf-muted)]">
+            Na Nadir, eu construía relatórios em Power BI para acompanhar o estoque de insumos de produção, os
+            EPIs e materiais de operação, as requisições internas e de manutenção e a conferência de notas
+            fiscais. Recriei esses quatro relatórios no mesmo padrão — segmentadores e gráficos interativos que
+            filtram todos os visuais ao clicar — com dados ilustrativos, sem nenhum dado interno da empresa.
+          </p>
+          <a
+            href="power-bi/"
+            className="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--pf-accent,#2563eb)] px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90"
+          >
+            Abrir os dashboards Power BI ↗
+          </a>
+        </div>
       </Section>
 
       {/* sobre */}

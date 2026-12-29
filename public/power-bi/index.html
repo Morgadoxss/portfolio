@@ -1,0 +1,1458 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Dashboards Power BI — Nadir</title>
+    <style>
+      :root{
+        --page:#efefef; --ink:#1b1b1b; --muted:#5b5b5b; --line:#d6d6d6;
+        --accent:#0f6cbd; --accent-ink:#ffffff;
+        /* Canvas do relatório: sempre claro, como uma página de Power BI */
+        --canvas:#e9e9e9; --visual:#ffffff; --visual-ink:#252423; --visual-muted:#605e5c;
+        --visual-line:#e1dfdd; --blue:#118dff; --navy:#12239e; --orange:#e66c37;
+        --red:#d64550; --amber:#c19c00; --green:#1aab40; --teal:#00a3a3; --purple:#744ec2;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{ --page:#191919; --ink:#f3f2f1; --muted:#c8c6c4; --line:#3b3a39; --accent:#4cc2ff; --accent-ink:#0b2a44; }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{
+        margin:0; background:var(--page); color:var(--ink);
+        font-family:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+        line-height:1.5;
+        padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button{font:inherit; cursor:pointer; min-height:36px}
+      .wrap{max-width:1280px; margin:0 auto; padding:28px 20px 56px}
+
+      /* ---------- Cabeçalho do estudo de caso ---------- */
+      .kicker{font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); margin:0 0 6px}
+      h1{font-size:clamp(28px,4.5vw,42px); line-height:1.12; margin:0 0 10px; font-weight:700}
+      .byline{margin:0 0 4px; font-size:16px}
+      .byline strong{font-weight:700}
+      .lede{margin:0; color:var(--muted); max-width:78ch}
+      .notice{
+        margin:18px 0 0; padding:12px 16px; border:1px solid var(--line);
+        border-left:4px solid var(--amber); background:var(--visual); color:var(--visual-ink);
+        font-size:14px;
+      }
+      .notice strong{font-weight:700}
+
+      /* ---------- Abas dos relatórios ---------- */
+      .tabs{display:flex; flex-wrap:wrap; gap:8px; margin:26px 0 0}
+      .tab{
+        border:1px solid var(--line); background:var(--visual); color:var(--visual-ink);
+        padding:10px 18px; font-size:15px; font-weight:600; border-radius:2px;
+      }
+      .tab .num{color:var(--visual-muted); font-weight:400; margin-right:8px}
+      .tab[aria-selected="true"]{background:#252423; color:#fff; border-color:#252423}
+      .tab[aria-selected="true"] .num{color:#c8c6c4}
+      .tab:focus-visible, .slicer button:focus-visible, .clear:focus-visible,
+      button.hbar:focus-visible, button.col:focus-visible, .donut-legend button:focus-visible{
+        outline:2px solid var(--accent); outline-offset:2px;
+      }
+
+      .panel{margin-top:18px}
+      .panel[hidden]{display:none}
+      .panel h2{font-size:clamp(22px,3vw,30px); margin:6px 0 6px; line-height:1.2}
+      .panel .problem-line{margin:0 0 16px; color:var(--muted); max-width:88ch}
+
+      /* ---------- Canvas Power BI ---------- */
+      .canvas{background:var(--canvas); border:1px solid var(--line); padding:14px; color:var(--visual-ink)}
+      .report-head{
+        background:var(--visual); padding:14px 18px; display:flex; flex-wrap:wrap;
+        gap:8px 16px; align-items:center; justify-content:space-between; margin-bottom:10px;
+      }
+      .report-head .rt{font-size:20px; font-weight:700; line-height:1.2}
+      .report-head .rs{font-size:13px; color:var(--visual-muted)}
+      .badge{
+        font-size:12px; font-weight:700; letter-spacing:.03em; text-transform:uppercase;
+        border:1px solid var(--amber); color:#7a6200; padding:4px 10px; white-space:nowrap;
+      }
+      .cross-note{
+        background:#252423; color:#fff; font-size:13.5px; padding:9px 14px; margin-bottom:10px;
+      }
+      .cross-note b{color:#7cc4ff}
+      .grid{display:grid; gap:10px}
+      .slicers{grid-template-columns:repeat(4,1fr); margin-bottom:10px}
+      .slicers.three{grid-template-columns:repeat(3,1fr)}
+      .visual{background:var(--visual); padding:14px 16px; min-width:0; border:1px solid var(--visual-line)}
+      .visual h3{font-size:14px; font-weight:600; margin:0 0 10px; color:var(--visual-ink)}
+      .visual h3 .hint{font-weight:400; color:var(--visual-muted); font-size:12px}
+      .slicer .opts{display:flex; flex-wrap:wrap; gap:6px}
+      .slicer button{
+        border:1px solid #c8c6c4; background:#fff; color:var(--visual-ink);
+        padding:6px 12px; font-size:13px; border-radius:2px;
+      }
+      .slicer button:hover{border-color:var(--blue)}
+      .slicer button[aria-pressed="true"]{background:var(--blue); border-color:var(--blue); color:#fff; font-weight:600}
+      .clear{
+        border:1px solid #c8c6c4; background:#fff; color:var(--visual-ink);
+        padding:6px 14px; font-size:13px; border-radius:2px; font-weight:600;
+      }
+      .clear:hover{border-color:var(--red); color:var(--red)}
+      .slicer-foot{display:flex; align-items:center; flex-wrap:wrap; gap:6px 0; margin-bottom:10px}
+      .slicer-foot .active-note{font-size:13px; color:var(--visual-muted); margin-left:12px}
+
+      .kpis{grid-template-columns:repeat(4,1fr); margin-bottom:10px}
+      .kpi .label{font-size:13px; color:var(--visual-muted); margin:0}
+      .kpi .value{font-size:clamp(26px,3.4vw,38px); font-weight:700; line-height:1.15; margin:2px 0}
+      .kpi .sub{font-size:13px; color:var(--visual-muted); margin:0}
+      .kpi.alert .value{color:var(--red)}
+
+      .charts{grid-template-columns:7fr 5fr; margin-bottom:10px}
+      .charts.equal{grid-template-columns:1fr 1fr}
+      .charts.three{grid-template-columns:1fr 1fr 1fr}
+      .legend{display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--visual-muted); margin-top:8px}
+      .legend .sw{display:inline-block; width:12px; height:12px; margin-right:5px; vertical-align:-1px}
+      .legend .ln{display:inline-block; width:16px; height:3px; margin-right:5px; vertical-align:middle}
+
+      /* Barras horizontais clicáveis (cross-filter) */
+      .hbars{display:grid; gap:6px}
+      button.hbar{
+        display:block; width:100%; text-align:left; background:none; border:1px solid transparent;
+        padding:6px 8px; margin:0 -8px; width:calc(100% + 16px); color:var(--visual-ink); border-radius:2px;
+      }
+      button.hbar:hover{border-color:#c8c6c4; background:#faf9f8}
+      button.hbar.sel{border-color:var(--blue); background:#eff6ff}
+      button.hbar.dim{opacity:.38}
+      .hbar .row{display:flex; justify-content:space-between; gap:12px; font-size:13px; margin-bottom:4px}
+      .hbar .row .v{font-weight:600; white-space:nowrap}
+      .hbar .track{height:16px; background:#f3f2f1}
+      .hbar .fill{height:100%}
+      .empty{color:var(--visual-muted); font-size:14px; padding:18px 0; margin:0}
+      [data-cross]{cursor:pointer}
+      svg [data-cross]:hover{opacity:.85}
+      svg [data-cross]:focus{outline:none; stroke:#252423; stroke-width:2}
+
+      .donut-wrap{display:flex; align-items:center; gap:20px; flex-wrap:wrap}
+      .donut-legend{list-style:none; margin:0; padding:0; font-size:14px; display:grid; gap:4px}
+      .donut-legend button{
+        background:none; border:1px solid transparent; text-align:left; padding:5px 10px;
+        color:var(--visual-ink); border-radius:2px; min-height:32px;
+      }
+      .donut-legend button:hover{border-color:#c8c6c4; background:#faf9f8}
+      .donut-legend button.sel{border-color:var(--blue); background:#eff6ff}
+      .donut-legend button.dim{opacity:.38}
+      .donut-legend .sw{display:inline-block; width:12px; height:12px; margin-right:8px}
+      .donut-legend b{font-weight:700}
+
+      .stacked{display:flex; align-items:flex-end; gap:10px; height:230px; padding-top:22px}
+      .stacked button.col{
+        flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+        height:100%; min-width:0; background:none; border:1px solid transparent; padding:4px 2px;
+        color:var(--visual-ink); border-radius:2px;
+      }
+      .stacked button.col:hover{border-color:#c8c6c4; background:#faf9f8}
+      .stacked button.col.sel{border-color:var(--blue); background:#eff6ff}
+      .stacked button.col.dim{opacity:.38}
+      .stacked .col .total{font-size:12px; font-weight:600; margin-bottom:5px; white-space:nowrap}
+      .stacked .bar{width:min(64px,80%); display:flex; flex-direction:column-reverse}
+      .stacked .seg{width:100%}
+      .stacked .mlabel{font-size:13px; color:var(--visual-muted); margin-top:7px}
+
+      table{width:100%; border-collapse:collapse; font-size:14px}
+      th{ text-align:left; font-weight:600; color:var(--visual-muted); font-size:12px;
+          text-transform:uppercase; letter-spacing:.03em; padding:8px 10px; background:#f3f2f1; }
+      td{padding:8px 10px; border-bottom:1px solid var(--visual-line); vertical-align:middle}
+      tbody tr:nth-child(even){background:#faf9f8}
+      td.num, th.num{text-align:right; font-variant-numeric:tabular-nums}
+      .pill{display:inline-block; font-size:12px; font-weight:700; padding:2px 10px; border-radius:999px; white-space:nowrap}
+      .pill.ok{background:#dff6dd; color:#0e5c1f}
+      .pill.warn{background:#fff4ce; color:#7a6200}
+      .pill.bad{background:#fde7e9; color:#a4262c}
+      .pill.info{background:#deecf9; color:#0b4f8a}
+
+      /* ---------- Estudo de caso ---------- */
+      .case{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px}
+      .case article{border:1px solid var(--line); background:var(--visual); color:var(--visual-ink); padding:18px}
+      .case h3{margin:0 0 8px; font-size:16px}
+      .case p{margin:0; font-size:15px}
+      .build{margin-top:10px; border:1px solid var(--line); background:var(--visual); color:var(--visual-ink); padding:18px}
+      .build h3{margin:0 0 8px; font-size:16px}
+      .build p{margin:0 0 12px; font-size:15px; max-width:88ch}
+      .chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; padding:0; list-style:none}
+      .chips li{font-size:13px; font-weight:600; border:1px solid #c8c6c4; padding:4px 12px; border-radius:999px}
+      pre.dax{
+        margin:0; background:#f3f2f1; border:1px solid var(--visual-line); padding:14px 16px;
+        font-family:Consolas,"Cascadia Mono",monospace; font-size:13.5px; line-height:1.55;
+        overflow-wrap:anywhere; white-space:pre-wrap;
+      }
+      footer{margin-top:34px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:14px}
+      footer p{margin:0}
+
+      @media (max-width:1100px){
+        .charts.three{grid-template-columns:1fr 1fr}
+      }
+      @media (max-width:960px){
+        .slicers,.slicers.three{grid-template-columns:1fr 1fr}
+        .charts,.charts.equal,.charts.three{grid-template-columns:1fr}
+        .case{grid-template-columns:1fr}
+      }
+      @media (max-width:640px){
+        .wrap{padding:20px 12px 48px}
+        .canvas{padding:8px}
+        .kpis{grid-template-columns:1fr 1fr}
+        .slicers,.slicers.three{grid-template-columns:1fr}
+        .tab{flex:1 1 100%; text-align:left}
+        table, tbody, tr, td{display:block; width:100%}
+        thead{display:none}
+        tbody tr{padding:8px 0; border-bottom:1px solid var(--visual-line)}
+        td{border-bottom:none; padding:4px 2px; display:flex; justify-content:space-between; gap:16px; text-align:right}
+        td::before{content:attr(data-label); font-weight:600; color:var(--visual-muted); font-size:12px; text-transform:uppercase; letter-spacing:.03em; text-align:left; padding-top:2px}
+        td.num{text-align:right}
+        .stacked{gap:4px}
+        .stacked .col .total{font-size:11px}
+      }
+      @media print{
+        .tabs,.clear,.cross-note{display:none}
+        .panel[hidden]{display:block}
+        body{background:#fff}
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <p class="kicker">Power BI · Estudo de caso</p>
+      <h1>Dashboards que eu construía na Nadir</h1>
+      <p class="byline"><strong>Guilherme Broggio Sousa</strong> — projetos de Power BI do meu período na Nadir</p>
+      <p class="lede">Na Nadir eu fiz muitos projetos em Power BI, e não era só uma lista de embalagens e matéria-prima: eram vários gráficos interativos, em que clicar num visual mudava todos os outros. Aqui eu recriei os temas que eu trabalhava lá, separados em páginas como eu organizava os relatórios: estoque de insumos de produção; EPI dos operadores de empilhadeira e materiais de operação, escritório e manutenção; requisições internas; e notas fiscais. Cada página com a mesma interação: segmentadores e clique nos gráficos filtrando a página inteira.</p>
+      <p class="notice"><strong>Dados 100% fictícios.</strong> Itens, fornecedores, notas e valores foram inventados para esta recriação. Os insumos são os de uma vidraria em geral — areia sílica, barrilha (soda calcinada), calcário, dolomita, feldspato, caco de vidro, colmeia de caixa, papel de forro — mas nenhum dado, número ou detalhe interno da empresa aparece aqui.</p>
+
+      <div class="tabs" role="tablist" aria-label="Relatórios recriados">
+        <button class="tab" role="tab" id="tab-estoque" aria-selected="true" aria-controls="panel-estoque"><span class="num">01</span>Estoque de insumos de produção</button>
+        <button class="tab" role="tab" id="tab-materiais" aria-selected="false" aria-controls="panel-materiais"><span class="num">02</span>EPI e materiais de operação</button>
+        <button class="tab" role="tab" id="tab-requisicoes" aria-selected="false" aria-controls="panel-requisicoes"><span class="num">03</span>Requisições internas e manutenção</button>
+        <button class="tab" role="tab" id="tab-notas" aria-selected="false" aria-controls="panel-notas"><span class="num">04</span>Conferência de notas fiscais</button>
+      </div>
+
+      <!-- ===================== DASHBOARD 1 ===================== -->
+      <section class="panel" id="panel-estoque" role="tabpanel" aria-labelledby="tab-estoque">
+        <h2>Estoque de insumos de produção</h2>
+        <p class="problem-line">O problema que ele resolve: numa fábrica de vidro, faltar areia, barrilha ou até colmeia divisória para a linha — e comprar além do consumo empata dinheiro em silo e prateleira. Sem uma visão única de saldo, consumo e compras, a falta de insumo costuma aparecer tarde. O EPI e os materiais de operação ficam no relatório seguinte, separados, como eu organizava as páginas.</p>
+
+        <div class="canvas" id="dash-prod">
+          <div class="report-head">
+            <div>
+              <div class="rt">Estoque de Insumos de Produção</div>
+              <div class="rs">Matéria-prima do vidro e embalagens: saldo, consumo, compras e cobertura</div>
+            </div>
+            <span class="badge">Dados fictícios</span>
+          </div>
+          <div class="cross-note"><b>Clique nos gráficos para filtrar:</b> numa categoria, num mês, num status ou num item — todos os outros visuais mudam junto, igual no Power BI. Clique de novo no mesmo lugar para desfazer.</div>
+
+          <div class="grid slicers three">
+            <div class="visual slicer" data-group="periodo">
+              <h3>Período</h3>
+              <div class="opts">
+                <button aria-pressed="true" data-value="all">Jan–Jun</button>
+                <button aria-pressed="false" data-value="q1">Jan–Mar</button>
+                <button aria-pressed="false" data-value="q2">Abr–Jun</button>
+              </div>
+            </div>
+            <div class="visual slicer" data-group="categoria">
+              <h3>Categoria</h3>
+              <div class="opts">
+                <button aria-pressed="true" data-value="all">Todas</button>
+                <button aria-pressed="false" data-value="Matéria-prima">Matéria-prima</button>
+                <button aria-pressed="false" data-value="Embalagens">Embalagens</button>
+              </div>
+            </div>
+            <div class="visual slicer" data-group="almox">
+              <h3>Almoxarifado</h3>
+              <div class="opts">
+                <button aria-pressed="true" data-value="all">Todos</button>
+                <button aria-pressed="false" data-value="Silos e pátios">Silos e pátios</button>
+                <button aria-pressed="false" data-value="Central">Central</button>
+                <button aria-pressed="false" data-value="Expedição">Expedição</button>
+              </div>
+            </div>
+          </div>
+          <div class="slicer-foot">
+            <button class="clear" data-clear="prod">Limpar filtros</button>
+            <span class="active-note" id="p1-note"></span>
+          </div>
+
+          <div class="grid kpis">
+            <div class="visual kpi"><p class="label">Valor em estoque</p><p class="value" id="p1-valor">—</p><p class="sub" id="p1-valor-sub"></p></div>
+            <div class="visual kpi alert"><p class="label">Itens abaixo do mínimo</p><p class="value" id="p1-criticos">—</p><p class="sub" id="p1-criticos-sub"></p></div>
+            <div class="visual kpi"><p class="label">Compras no período</p><p class="value" id="p1-compras">—</p><p class="sub" id="p1-compras-sub"></p></div>
+            <div class="visual kpi"><p class="label">Cobertura média do estoque</p><p class="value" id="p1-cobertura">—</p><p class="sub">dias de consumo no ritmo do período</p></div>
+          </div>
+
+          <div class="grid charts">
+            <div class="visual">
+              <h3>Compras × consumo por mês <span class="hint">(valor · clique num mês para filtrar)</span></h3>
+              <div id="p1-combo"></div>
+              <div class="legend">
+                <span><span class="sw" style="background:var(--blue)"></span>Compras</span>
+                <span><span class="ln" style="background:var(--orange)"></span>Consumo</span>
+              </div>
+            </div>
+            <div class="visual">
+              <h3>Valor em estoque por categoria <span class="hint">(clique para filtrar)</span></h3>
+              <div class="hbars" id="p1-categorias"></div>
+            </div>
+          </div>
+
+          <div class="grid charts three">
+            <div class="visual">
+              <h3>Itens por status de estoque <span class="hint">(clique para filtrar)</span></h3>
+              <div class="donut-wrap">
+                <div id="p1-donut"></div>
+                <ul class="donut-legend" id="p1-donut-legend"></ul>
+              </div>
+            </div>
+            <div class="visual">
+              <h3>Valor em estoque por almoxarifado <span class="hint">(clique para filtrar)</span></h3>
+              <div class="hbars" id="p1-almox"></div>
+            </div>
+            <div class="visual">
+              <h3>Maiores valores parados por item <span class="hint">(clique para isolar o item)</span></h3>
+              <div class="hbars" id="p1-top-itens"></div>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="visual">
+              <h3>Itens que pedem ação <span class="hint">(menor cobertura primeiro)</span></h3>
+              <table>
+                <thead><tr>
+                  <th>Item</th><th>Categoria</th><th>Almox.</th>
+                  <th class="num">Saldo</th><th class="num">Mínimo</th><th class="num">Cobertura</th><th>Status</th>
+                </tr></thead>
+                <tbody id="p1-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="case">
+          <article>
+            <h3>O problema real</h3>
+            <p>O vidro nasce de areia sílica, barrilha, calcário e outros minerais, e sai da fábrica protegido por colmeia divisória e papel de forro. Quando saldo, estoque mínimo, consumo e compras disso não estão na mesma tela, decidir o que comprar vira conferência manual, item a item — e a falta só aparece quando já está travando a operação.</p>
+          </article>
+          <article>
+            <h3>O que o painel faz</h3>
+            <p>Ele liga saldo, estoque mínimo, consumo e compras num relatório só, com medidas de cobertura em dias e de itens abaixo do mínimo. Segmentadores filtram a página, e os gráficos também: clicar em “Embalagens”, num mês ou num status recalcula KPIs, gráficos e tabela na hora, do mesmo jeito que eu montava as interações entre visuais no Power BI.</p>
+          </article>
+          <article>
+            <h3>Como usar na rotina</h3>
+            <p>A tabela ordenada pela menor cobertura funciona como lista de prioridade de compra: primeiro o que está abaixo do mínimo. Clicando numa categoria dá para separar a conversa — matéria-prima de silo é uma compra, colmeia e papel de forro é outra — e o gráfico de compras × consumo mostra onde se compra mais do que se consome, antes de o estoque virar excesso.</p>
+          </article>
+        </div>
+
+        <div class="build">
+          <h3>Como eu construo esse tipo de relatório</h3>
+          <ul class="chips">
+            <li>Power Query</li><li>Modelo com tabelas de fato e dimensão</li><li>Medidas DAX</li><li>Segmentadores</li><li>Interações entre visuais</li><li>Formatação condicional</li>
+          </ul>
+          <p>Trato e padronizo as bases no Power Query antes de relacionar as tabelas do modelo, e deixo as regras de negócio em medidas DAX — assim elas recalculam a cada segmentador e a cada clique num gráfico:</p>
+          <pre class="dax">Cobertura (dias) =
+DIVIDE ( [Saldo atual], [Consumo médio diário] )
+
+Itens abaixo do mínimo =
+COUNTROWS (
+    FILTER ( Itens, Itens[Saldo atual] &lt; Itens[Estoque mínimo] )
+)</pre>
+        </div>
+      </section>
+
+      <!-- ===================== DASHBOARD 2 — EPI E MATERIAIS ===================== -->
+      <section class="panel" id="panel-materiais" role="tabpanel" aria-labelledby="tab-materiais" hidden>
+        <h2>EPI e materiais de operação</h2>
+        <p class="problem-line">O problema que ele resolve: o operador de empilhadeira não pode ficar sem óculos de proteção, óculos de grau, luva ou protetor solar, e o escritório não pode parar por falta de toner ou folha A4. Eram muitos itens pequenos, de vários tipos — EPI, escritório e TI, manutenção e consumo interno — e sem controle a falta só aparecia na hora de entregar.</p>
+
+        <div class="canvas" id="dash-materiais">
+          <div class="report-head">
+            <div>
+              <div class="rt">EPI e Materiais de Operação</div>
+              <div class="rs">EPI dos operadores, escritório e TI, manutenção e consumo interno</div>
+            </div>
+            <span class="badge">Dados fictícios</span>
+          </div>
+          <div class="cross-note"><b>Clique nos gráficos para filtrar:</b> numa categoria, num mês, num status ou num item — todos os outros visuais mudam junto, igual no Power BI. Clique de novo no mesmo lugar para desfazer.</div>
+
+          <div class="grid slicers three">
+            <div class="visual slicer" data-group="periodo">
+              <h3>Período</h3>
+              <div class="opts">
+                <button aria-pressed="true" data-value="all">Jan–Jun</button>
+                <button aria-pressed="false" data-value="q1">Jan–Mar</button>
+                <button aria-pressed="false" data-value="q2">Abr–Jun</button>
+              </div>
+            </div>
+            <div class="visual slicer" data-group="categoria">
+              <h3>Categoria</h3>
+              <div class="opts">
+                <button aria-pressed="true" data-value="all">Todas</button>
+                <button aria-pressed="false" data-value="EPI">EPI</button>
+                <button aria-pressed="false" data-value="Escritório e TI">Escritório e TI</button>
+                <button aria-pressed="false" data-value="Manutenção">Manutenção</button>
+                <button aria-pressed="false" data-value="Consumo interno">Consumo interno</button>
+              </div>
+            </div>
+            <div class="visual slicer" data-group="almox">
+              <h3>Almoxarifado</h3>
+              <div class="opts">
+                <button aria-pressed="true" data-value="all">Todos</button>
+                <button aria-pressed="false" data-value="Central">Central</button>
+                <button aria-pressed="false" data-value="Manutenção">Manutenção</button>
+              </div>
+            </div>
+          </div>
+          <div class="slicer-foot">
+            <button class="clear" data-clear="materiais">Limpar filtros</button>
+            <span class="active-note" id="p2-note"></span>
+          </div>
+
+          <div class="grid kpis">
+            <div class="visual kpi"><p class="label">Valor em estoque</p><p class="value" id="p2-valor">—</p><p class="sub" id="p2-valor-sub"></p></div>
+            <div class="visual kpi alert"><p class="label">Itens abaixo do mínimo</p><p class="value" id="p2-criticos">—</p><p class="sub" id="p2-criticos-sub"></p></div>
+            <div class="visual kpi"><p class="label">Compras no período</p><p class="value" id="p2-compras">—</p><p class="sub" id="p2-compras-sub"></p></div>
+            <div class="visual kpi"><p class="label">Cobertura média do estoque</p><p class="value" id="p2-cobertura">—</p><p class="sub">dias de consumo no ritmo do período</p></div>
+          </div>
+
+          <div class="grid charts">
+            <div class="visual">
+              <h3>Compras × consumo por mês <span class="hint">(valor · clique num mês para filtrar)</span></h3>
+              <div id="p2-combo"></div>
+              <div class="legend">
+                <span><span class="sw" style="background:var(--blue)"></span>Compras</span>
+                <span><span class="ln" style="background:var(--orange)"></span>Consumo</span>
+              </div>
+            </div>
+            <div class="visual">
+              <h3>Valor em estoque por categoria <span class="hint">(clique para filtrar)</span></h3>
+              <div class="hbars" id="p2-categorias"></div>
+            </div>
+          </div>
+
+          <div class="grid charts three">
+            <div class="visual">
+              <h3>Itens por status de estoque <span class="hint">(clique para filtrar)</span></h3>
+              <div class="donut-wrap">
+                <div id="p2-donut"></div>
+                <ul class="donut-legend" id="p2-donut-legend"></ul>
+              </div>
+            </div>
+            <div class="visual">
+              <h3>Valor em estoque por almoxarifado <span class="hint">(clique para filtrar)</span></h3>
+              <div class="hbars" id="p2-almox"></div>
+            </div>
+            <div class="visual">
+              <h3>Maiores valores parados por item <span class="hint">(clique para isolar o item)</span></h3>
+              <div class="hbars" id="p2-top-itens"></div>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="visual">
+              <h3>Itens que pedem ação <span class="hint">(menor cobertura primeiro)</span></h3>
+              <table>
+                <thead><tr>
+                  <th>Item</th><th>Categoria</th><th>Almox.</th>
+                  <th class="num">Saldo</th><th class="num">Mínimo</th><th class="num">Cobertura</th><th>Status</th>
+                </tr></thead>
+                <tbody id="p2-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="case">
+          <article>
+            <h3>O problema real</h3>
+            <p>Para os operadores da empilhadeira tinha que ter óculos de proteção, óculos 3D, óculos de grau para quem usa, luva e protetor solar sempre disponíveis. Na mesma rotina entravam toner de impressora, folha A4, monitor, mouse, teclado, filtro de ar-condicionado e as peças de manutenção. Item pequeno também para a operação quando falta — e ninguém percebia até alguém pedir.</p>
+          </article>
+          <article>
+            <h3>O que o painel faz</h3>
+            <p>Ele separa esses materiais dos insumos de produção, numa página própria, com o mesmo controle: saldo, estoque mínimo, consumo, compras e cobertura em dias por categoria. Clicar em “EPI” mostra só a proteção dos operadores; clicar em “Escritório e TI”, só toner, folha A4 e periféricos — KPIs, gráficos e tabela recalculam juntos.</p>
+          </article>
+          <article>
+            <h3>Como usar na rotina</h3>
+            <p>A tabela pela menor cobertura vira a lista de reposição: primeiro o EPI abaixo do mínimo, porque operador sem óculos ou luva não trabalha. O gráfico de compras × consumo mostra onde se compra além do uso — monitor e teclado parados em prateleira são dinheiro empatado.</p>
+          </article>
+        </div>
+
+        <div class="build">
+          <h3>Como eu construo esse tipo de relatório</h3>
+          <ul class="chips">
+            <li>Power Query</li><li>Páginas separadas por tema</li><li>Medidas DAX</li><li>Segmentadores</li><li>Interações entre visuais</li><li>Formatação condicional</li>
+          </ul>
+          <p>A mesma base de itens alimenta as duas páginas de estoque; o que muda é o filtro de página por categoria, do jeito que eu separava os relatórios para cada público entender o seu:</p>
+          <pre class="dax">Itens críticos de EPI =
+CALCULATE (
+    [Itens abaixo do mínimo],
+    Itens[Categoria] = "EPI"
+)</pre>
+        </div>
+      </section>
+
+      <!-- ===================== DASHBOARD 3 — REQUISIÇÕES ===================== -->
+      <section class="panel" id="panel-requisicoes" role="tabpanel" aria-labelledby="tab-requisicoes" hidden>
+        <h2>Requisições internas e manutenção</h2>
+        <p class="problem-line">O problema que ele resolve: cada setor pedia material ao almoxarifado — EPI, toner, folha A4, peça de manutenção — e também abria requisição de manutenção. Sem consolidar, ninguém sabia quantas requisições estavam pendentes, de qual setor, nem há quanto tempo esperavam atendimento.</p>
+
+        <div class="canvas" id="dash-requisicoes">
+          <div class="report-head">
+            <div>
+              <div class="rt">Requisições Internas e Manutenção</div>
+              <div class="rs">Requisições de materiais e de manutenção por setor e solicitante: atendidas e pendentes</div>
+            </div>
+            <span class="badge">Dados fictícios</span>
+          </div>
+          <div class="cross-note"><b>Clique nos gráficos para filtrar:</b> num mês, num setor, numa categoria ou num status — todos os outros visuais mudam junto, igual no Power BI. Clique de novo no mesmo lugar para desfazer.</div>
+
+          <div class="grid slicers">
+            <div class="visual slicer" data-group="periodo">
+              <h3>Período</h3>
+              <div class="opts">
+                <button aria-pressed="true" data-value="all">Jan–Jun</button>
+                <button aria-pressed="false" data-value="q1">Jan–Mar</button>
+                <button aria-pressed="false" data-value="q2">Abr–Jun</button>
+              </div>
+            </div>
+            <div class="visual slicer" data-group="setor">
+              <h3>Setor</h3>
+              <div class="opts" id="slicer-setores">
+                <button aria-pressed="true" data-value="all">Todos</button>
+              </div>
+            </div>
+            <div class="visual slicer" data-group="tipo">
+              <h3>Tipo de requisição</h3>
+              <div class="opts">
+                <button aria-pressed="true" data-value="all">Todas</button>
+                <button aria-pressed="false" data-value="Material">Material</button>
+                <button aria-pressed="false" data-value="Manutenção">Manutenção</button>
+              </div>
+            </div>
+            <div class="visual slicer" data-group="status">
+              <h3>Status</h3>
+              <div class="opts">
+                <button aria-pressed="true" data-value="all">Todos</button>
+                <button aria-pressed="false" data-value="Atendida">Atendida</button>
+                <button aria-pressed="false" data-value="Pendente">Pendente</button>
+              </div>
+            </div>
+          </div>
+          <div class="slicer-foot">
+            <button class="clear" data-clear="requisicoes">Limpar filtros</button>
+            <span class="active-note" id="req-note"></span>
+          </div>
+
+          <div class="grid kpis">
+            <div class="visual kpi"><p class="label">Requisições no período</p><p class="value" id="r-total">—</p><p class="sub" id="r-total-sub"></p></div>
+            <div class="visual kpi"><p class="label">Atendidas</p><p class="value" id="r-atendidas">—</p><p class="sub" id="r-atendidas-sub"></p></div>
+            <div class="visual kpi alert"><p class="label">Pendentes</p><p class="value" id="r-pendentes">—</p><p class="sub" id="r-pendentes-sub"></p></div>
+            <div class="visual kpi"><p class="label">Tempo médio de atendimento</p><p class="value" id="r-tempo">—</p><p class="sub">dias entre abertura e atendimento</p></div>
+          </div>
+
+          <div class="grid charts">
+            <div class="visual">
+              <h3>Requisições por mês <span class="hint">(por status · clique num mês para filtrar)</span></h3>
+              <div class="stacked" id="r-meses"></div>
+              <div class="legend">
+                <span><span class="sw" style="background:var(--blue)"></span>Atendida</span>
+                <span><span class="sw" style="background:var(--amber)"></span>Pendente</span>
+              </div>
+            </div>
+            <div class="visual">
+              <h3>Requisições por setor <span class="hint">(clique para filtrar)</span></h3>
+              <div class="hbars" id="r-setores"></div>
+            </div>
+          </div>
+
+          <div class="grid charts three">
+            <div class="visual">
+              <h3>Requisições por status <span class="hint">(clique para filtrar)</span></h3>
+              <div class="donut-wrap">
+                <div id="r-donut"></div>
+                <ul class="donut-legend" id="r-donut-legend"></ul>
+              </div>
+            </div>
+            <div class="visual">
+              <h3>Requisições por categoria <span class="hint">(clique para filtrar)</span></h3>
+              <div class="hbars" id="r-categorias"></div>
+            </div>
+            <div class="visual">
+              <h3>Maiores solicitantes <span class="hint">(clique para filtrar)</span></h3>
+              <div class="hbars" id="r-solicitantes"></div>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="visual">
+              <h3>Requisições no filtro <span class="hint">(pendentes mais antigas primeiro)</span></h3>
+              <table>
+                <thead><tr>
+                  <th>Requisição</th><th>Setor · Solicitante</th><th>Item / serviço</th>
+                  <th class="num">Qtd.</th><th>Abertura</th><th>Status</th><th class="num">Tempo</th>
+                </tr></thead>
+                <tbody id="r-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="case">
+          <article>
+            <h3>O problema real</h3>
+            <p>Requisição de material e requisição de manutenção chegavam de todos os setores: óculos e luva para a expedição, toner e folha A4 para o administrativo, rolamento e correia para a manutenção. Sem uma visão única, a pendência antiga sumia no meio das novas e o setor só cobrava quando já estava parado.</p>
+          </article>
+          <article>
+            <h3>O que o painel faz</h3>
+            <p>Ele junta as requisições numa página só, separando material de manutenção, com status atendida ou pendente, setor, solicitante e tempo de atendimento. Clicar num setor, numa categoria ou num mês recalcula KPIs, gráficos e tabela — dá para ver tanto a fila geral quanto o que um setor específico está esperando.</p>
+          </article>
+          <article>
+            <h3>Como usar na rotina</h3>
+            <p>A tabela ordenada pelas pendentes mais antigas vira a pauta do dia do almoxarifado e da manutenção. O tempo médio de atendimento mostra se a fila está andando, e o gráfico por categoria aponta onde a demanda se concentra — EPI e escritório costumam liderar.</p>
+          </article>
+        </div>
+
+        <div class="build">
+          <h3>Como eu construí</h3>
+          <ul class="chips">
+            <li>Power Query</li><li>Medidas DAX</li><li>Segmentadores</li><li>Interações entre visuais</li><li>Colunas empilhadas por status</li>
+          </ul>
+          <p>Padronizo setor, solicitante, tipo e status no Power Query, e deixo atendimento e tempo médio como medidas DAX, recalculadas a cada filtro e a cada clique num gráfico:</p>
+          <pre class="dax">% atendidas =
+DIVIDE ( [Requisições atendidas], [Total de requisições] )
+
+Tempo médio de atendimento =
+AVERAGEX (
+    FILTER ( Requisicoes, Requisicoes[Status] = "Atendida" ),
+    Requisicoes[Data atendimento] - Requisicoes[Data abertura]
+)</pre>
+        </div>
+      </section>
+
+      <!-- ===================== DASHBOARD 4 — NOTAS FISCAIS ===================== -->
+      <section class="panel" id="panel-notas" role="tabpanel" aria-labelledby="tab-notas" hidden>
+        <h2>Conferência de notas fiscais e notas de carga</h2>
+        <p class="problem-line">O problema que ele resolve: nota fiscal e nota de carga chegam o tempo todo — areia, barrilha, colmeia, frete — e cada uma precisa ser conferida. Sem uma visão consolidada, divergência de quantidade, preço ou imposto aparece tarde, às vezes só na hora do pagamento.</p>
+
+        <div class="canvas" id="dash-notas">
+          <div class="report-head">
+            <div>
+              <div class="rt">Conferência de Notas Fiscais</div>
+              <div class="rs">Notas fiscais de compra e notas de carga: status, divergências e valores</div>
+            </div>
+            <span class="badge">Dados fictícios</span>
+          </div>
+          <div class="cross-note"><b>Clique nos gráficos para filtrar:</b> num mês, num fornecedor, num status ou num tipo de divergência — todos os outros visuais mudam junto, igual no Power BI. Clique de novo no mesmo lugar para desfazer.</div>
+
+          <div class="grid slicers">
+            <div class="visual slicer" data-group="periodo">
+              <h3>Período</h3>
+              <div class="opts">
+                <button aria-pressed="true" data-value="all">Jan–Jun</button>
+                <button aria-pressed="false" data-value="q1">Jan–Mar</button>
+                <button aria-pressed="false" data-value="q2">Abr–Jun</button>
+              </div>
+            </div>
+            <div class="visual slicer" data-group="fornecedor">
+              <h3>Fornecedor</h3>
+              <div class="opts" id="slicer-fornecedores">
+                <button aria-pressed="true" data-value="all">Todos</button>
+              </div>
+            </div>
+            <div class="visual slicer" data-group="tipo">
+              <h3>Tipo de documento</h3>
+              <div class="opts">
+                <button aria-pressed="true" data-value="all">Todos</button>
+                <button aria-pressed="false" data-value="NF-e de compra">NF-e de compra</button>
+                <button aria-pressed="false" data-value="Nota de carga">Nota de carga</button>
+              </div>
+            </div>
+            <div class="visual slicer" data-group="status">
+              <h3>Status da conferência</h3>
+              <div class="opts">
+                <button aria-pressed="true" data-value="all">Todos</button>
+                <button aria-pressed="false" data-value="Conferida">Conferida</button>
+                <button aria-pressed="false" data-value="Pendente">Pendente</button>
+                <button aria-pressed="false" data-value="Divergente">Divergente</button>
+              </div>
+            </div>
+          </div>
+          <div class="slicer-foot">
+            <button class="clear" data-clear="notas">Limpar filtros</button>
+            <span class="active-note" id="notas-note"></span>
+          </div>
+
+          <div class="grid kpis">
+            <div class="visual kpi"><p class="label">Valor total das notas</p><p class="value" id="k2-valor">—</p><p class="sub" id="k2-valor-sub"></p></div>
+            <div class="visual kpi"><p class="label">Notas conferidas</p><p class="value" id="k2-conferidas">—</p><p class="sub" id="k2-conferidas-sub"></p></div>
+            <div class="visual kpi alert"><p class="label">Taxa de divergência</p><p class="value" id="k2-taxa">—</p><p class="sub" id="k2-taxa-sub"></p></div>
+            <div class="visual kpi"><p class="label">Valor pendente ou divergente</p><p class="value" id="k2-aberto">—</p><p class="sub">ainda não liberado para pagamento</p></div>
+          </div>
+
+          <div class="grid charts">
+            <div class="visual">
+              <h3>Valor das notas por mês <span class="hint">(por status · clique num mês para filtrar)</span></h3>
+              <div class="stacked" id="chart-meses"></div>
+              <div class="legend">
+                <span><span class="sw" style="background:var(--blue)"></span>Conferida</span>
+                <span><span class="sw" style="background:var(--amber)"></span>Pendente</span>
+                <span><span class="sw" style="background:var(--red)"></span>Divergente</span>
+              </div>
+            </div>
+            <div class="visual">
+              <h3>Valor por fornecedor <span class="hint">(clique para filtrar)</span></h3>
+              <div class="hbars" id="chart-fornecedores"></div>
+            </div>
+          </div>
+
+          <div class="grid charts three">
+            <div class="visual">
+              <h3>Notas por status <span class="hint">(clique para filtrar)</span></h3>
+              <div class="donut-wrap">
+                <div id="chart-status-donut"></div>
+                <ul class="donut-legend" id="status-legend"></ul>
+              </div>
+            </div>
+            <div class="visual">
+              <h3>Divergências por tipo <span class="hint">(quantidade de notas · clique para filtrar)</span></h3>
+              <div class="hbars" id="chart-divergencias"></div>
+            </div>
+            <div class="visual">
+              <h3>Taxa de divergência por fornecedor <span class="hint">(clique para filtrar)</span></h3>
+              <div class="hbars" id="chart-taxa-fornecedor"></div>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="visual">
+              <h3>Notas no filtro <span class="hint">(mais recentes primeiro)</span></h3>
+              <table>
+                <thead><tr>
+                  <th>Documento</th><th>Fornecedor</th><th>Emissão</th>
+                  <th class="num">Valor</th><th>Status</th><th>Divergência</th>
+                </tr></thead>
+                <tbody id="table-notas"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="case">
+          <article>
+            <h3>O problema real</h3>
+            <p>Cada nota fiscal de compra e cada nota de carga precisa ser conferida contra o pedido e o recebimento: quantidade, preço, imposto e vencimento. Sem consolidar isso, ninguém sabe quantas notas estão pendentes, onde estão as divergências nem quanto valor está travado esperando conferência.</p>
+          </article>
+          <article>
+            <h3>O que o painel faz</h3>
+            <p>Ele centraliza as notas num relatório só, com status de conferência e tipo de divergência classificados. Segmentadores filtram a página, e os gráficos também: clicar num fornecedor, num mês ou num tipo de divergência recalcula KPIs, gráficos e tabela — dá para responder tanto “quanto entrou no mês” quanto “o que esse fornecedor vive errando” sem refazer planilha.</p>
+          </article>
+          <article>
+            <h3>Como usar na rotina</h3>
+            <p>A fila de pendentes e divergentes vira a pauta da conferência: primeiro o maior valor travado, depois o fornecedor com mais erro repetido. A ideia é tratar a divergência enquanto ainda dá para corrigir com o fornecedor, e não descobrir no pagamento.</p>
+          </article>
+        </div>
+
+        <div class="build">
+          <h3>Como eu construí</h3>
+          <ul class="chips">
+            <li>Power Query</li><li>Classificação de divergências</li><li>Medidas DAX</li><li>Segmentadores</li><li>Interações entre visuais</li><li>Colunas empilhadas por status</li>
+          </ul>
+          <p>Padronizo fornecedor, tipo de documento e status no Power Query, e deixo a taxa de divergência como medida DAX, recalculada a cada filtro e a cada clique num gráfico:</p>
+          <pre class="dax">Taxa de divergência =
+DIVIDE ( [Notas divergentes], [Total de notas] )
+
+Valor em aberto =
+CALCULATE (
+    [Valor total das notas],
+    Notas[Status] IN { "Pendente", "Divergente" }
+)</pre>
+        </div>
+      </section>
+
+      <footer>
+        <p>Recriação feita por Guilherme Broggio Sousa a partir de temas de Power BI que eu trabalhava na Nadir. Todos os dados exibidos são fictícios e nenhum detalhe interno da empresa aparece aqui.</p>
+      </footer>
+    </main>
+
+    <script>
+      "use strict";
+      var MESES = ["Jan","Fev","Mar","Abr","Mai","Jun"];
+      var PERIODOS = { all:[0,1,2,3,4,5], q1:[0,1,2], q2:[3,4,5] };
+      var nfBRL = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+      var nfNum = new Intl.NumberFormat("pt-BR");
+      function fmtBRL(v){ return nfBRL.format(Math.round(v)); }
+      function fmtCompact(v){
+        if (Math.abs(v) >= 1e6) return "R$ " + (v/1e6).toFixed(2).replace(".",",") + " mi";
+        if (Math.abs(v) >= 1e3) return "R$ " + Math.round(v/1e3) + " mil";
+        return fmtBRL(v);
+      }
+      function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+      function $(id){ return document.getElementById(id); }
+
+      /* ---------- Cross-filter: clique num gráfico filtra os demais ---------- */
+      function syncSlicers(canvasId, filtro){
+        $(canvasId).querySelectorAll(".slicer").forEach(function(slicer){
+          var grupo = slicer.getAttribute("data-group");
+          slicer.querySelectorAll("button").forEach(function(btn){
+            btn.setAttribute("aria-pressed", String(filtro[grupo]) === btn.getAttribute("data-value") ? "true" : "false");
+          });
+        });
+      }
+      function bindCross(canvasId, filtro, render){
+        $(canvasId).querySelectorAll("[data-cross]").forEach(function(el){
+          function ativar(){
+            var grupo = el.getAttribute("data-group");
+            var valor = el.getAttribute("data-value");
+            filtro[grupo] = (String(filtro[grupo]) === valor) ? "all" : valor;
+            syncSlicers(canvasId, filtro);
+            render();
+          }
+          el.addEventListener("click", ativar);
+          el.addEventListener("keydown", function(ev){
+            if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); ativar(); }
+          });
+        });
+      }
+      // Barra horizontal clicável; dim = outro valor do mesmo grupo está selecionado
+      function hbarHTML(grupo, valor, rotulo, valorTexto, frac, cor, selecionado){
+        var cls = "hbar" + (selecionado === valor ? " sel" : (selecionado !== "all" ? " dim" : ""));
+        return '<button type="button" class="' + cls + '" data-cross data-group="' + grupo + '" data-value="' + esc(valor) + '" ' +
+               'aria-pressed="' + (selecionado === valor) + '" title="Clique para filtrar: ' + esc(rotulo) + '">' +
+               '<span class="row" style="display:flex"><span>' + esc(rotulo) + '</span><span class="v">' + valorTexto + '</span></span>' +
+               '<span class="track" style="display:block"><span class="fill" style="display:block;width:' + Math.max(0, Math.min(100, frac*100)) + '%;background:' + cor + '"></span></span></button>';
+      }
+      // Rosca clicável + legenda clicável
+      function donutHTML(entradas, grupo, selecionado, centroTopo, centroBase){
+        var total = entradas.reduce(function(s,e){ return s + e.valor; }, 0) || 1;
+        var raio = 62, circ = 2 * Math.PI * raio, acumulado = 0;
+        var svg = '<svg viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Gráfico de rosca clicável">';
+        entradas.forEach(function(e){
+          var frac = e.valor / total;
+          if (frac > 0){
+            var op = (selecionado !== "all" && selecionado !== e.rotulo) ? ' opacity="0.3"' : "";
+            svg += '<circle cx="80" cy="80" r="' + raio + '" fill="none" stroke="' + e.cor + '" stroke-width="26"' + op + ' ' +
+                   'stroke-dasharray="' + (frac*circ) + " " + circ + '" stroke-dashoffset="' + (-acumulado*circ) + '" transform="rotate(-90 80 80)" ' +
+                   'data-cross data-group="' + grupo + '" data-value="' + esc(e.rotulo) + '" tabindex="0" role="button" ' +
+                   'aria-label="Filtrar por ' + esc(e.rotulo) + '"><title>' + esc(e.rotulo) + ": " + e.valor + '</title></circle>';
+          }
+          acumulado += frac;
+        });
+        svg += '<text x="80" y="76" text-anchor="middle" font-size="26" font-weight="700" fill="#252423">' + centroTopo + '</text>' +
+               '<text x="80" y="98" text-anchor="middle" font-size="12" fill="#605e5c">' + centroBase + '</text></svg>';
+        var legenda = entradas.map(function(e){
+          var cls = selecionado === e.rotulo ? "sel" : (selecionado !== "all" ? "dim" : "");
+          return '<li><button type="button" class="' + cls + '" data-cross data-group="' + grupo + '" data-value="' + esc(e.rotulo) + '" aria-pressed="' + (selecionado === e.rotulo) + '">' +
+                 '<span class="sw" style="background:' + e.cor + '"></span>' + esc(e.rotulo) + " — <b>" + e.valor + "</b></button></li>";
+        }).join("");
+        return { svg: svg, legenda: legenda };
+      }
+
+      /* ============ DASHBOARD 1 — ESTOQUE E COMPRAS (dados fictícios) ============ */
+      // nome, categoria, almoxarifado, estoque mínimo, custo unitário (R$), consumo mensal médio
+      // Insumos típicos de uma vidraria: minerais do vidro + embalagem de copos e taças.
+      var ITENS = [
+        ["Areia sílica branca (t)","Matéria-prima","Silos e pátios",6000,185,5200],
+        ["Areia sílica fina (t)","Matéria-prima","Silos e pátios",1800,210,1500],
+        ["Barrilha / soda calcinada (t)","Matéria-prima","Silos e pátios",1400,2850,1150],
+        ["Calcário calcítico (t)","Matéria-prima","Silos e pátios",1100,320,880],
+        ["Dolomita (t)","Matéria-prima","Silos e pátios",320,385,260],
+        ["Feldspato (t)","Matéria-prima","Silos e pátios",280,660,230],
+        ["Caco de vidro reciclado (t)","Matéria-prima","Silos e pátios",1600,150,1350],
+        ["Sulfato de sódio (kg)","Matéria-prima","Central",9000,4.60,7600],
+        ["Carbonato de potássio (kg)","Matéria-prima","Central",2400,18.50,1950],
+        ["Alumina calcinada (kg)","Matéria-prima","Central",5200,7.90,4400],
+        ["Colmeia divisória p/ caixa (un)","Embalagens","Expedição",90000,1.92,118000],
+        ["Papel de forro kraft (rolo)","Embalagens","Expedição",420,96.00,540],
+        ["Papel de forro reciclado (rolo)","Embalagens","Expedição",360,71.00,460],
+        ["Folha separadora de papelão (un)","Embalagens","Expedição",30000,1.15,39000],
+        ["Cantoneira de papelão (un)","Embalagens","Expedição",14000,0.86,17500],
+        ["Pallet de madeira (un)","Embalagens","Expedição",850,42.00,980],
+        ["Filme stretch 500 mm (rolo)","Embalagens","Expedição",520,46.00,640],
+        ["Fita adesiva 48 mm (un)","Embalagens","Central",1100,8.40,1350],
+        ["Etiqueta térmica 100×150 (rolo)","Embalagens","Expedição",430,27.00,510],
+        ["Tijolo refratário (un)","Manutenção","Manutenção",900,58.00,420],
+        ["Eletrodo de grafite (un)","Manutenção","Manutenção",140,310.00,85],
+        ["Molde p/ máquina formadora (un)","Manutenção","Manutenção",26,4200.00,14],
+        ["Rolamento 6205 (un)","Manutenção","Manutenção",120,36.00,95],
+        ["Correia dentada (un)","Manutenção","Manutenção",60,92.00,42],
+        ["Óleo lubrificante ISO 68 (L)","Manutenção","Manutenção",420,22.00,365],
+        ["Sensor indutivo (un)","Manutenção","Manutenção",45,152.00,30],
+        ["Válvula pneumática (un)","Manutenção","Manutenção",38,218.00,26],
+        ["Óculos de proteção (un)","EPI","Central",650,14.50,720],
+        ["Óculos de proteção 3D (un)","EPI","Central",180,22.00,210],
+        ["Óculos de grau p/ operador (un)","EPI","Central",15,240.00,9],
+        ["Luva de vaqueta p/ operador (par)","EPI","Central",420,16.50,540],
+        ["Luva de raspa (par)","EPI","Central",1800,9.80,2300],
+        ["Protetor solar FPS 50 (tubo)","EPI","Central",260,28.00,340],
+        ["Protetor auricular (par)","EPI","Central",2600,2.40,3300],
+        ["Toner para impressora (un)","Escritório e TI","Central",28,192.00,22],
+        ["Folha A4 sulfite (resma)","Escritório e TI","Central",320,25.00,290],
+        ["Monitor 24 pol. (un)","Escritório e TI","Central",6,780.00,4],
+        ["Mouse óptico (un)","Escritório e TI","Central",25,45.00,18],
+        ["Teclado USB (un)","Escritório e TI","Central",20,68.00,14],
+        ["Filtro de ar-condicionado (un)","Consumo interno","Central",40,32.00,30],
+        ["Detergente industrial (L)","Consumo interno","Central",520,8.80,575]
+      ];
+      var FATOR_MES = [0.92,1.04,0.98,1.12,1.07,1.17];
+      // Simula saldo, consumo e compras mês a mês para cada item
+      var itens = ITENS.map(function(t, i){
+        var item = { nome:t[0], categoria:t[1], almox:t[2], minimo:t[3], custo:t[4], consumoBase:t[5], meses:[] };
+        var saldo = Math.round(item.minimo * (1.0 + (i % 4) * 0.35));
+        for (var m = 0; m < 6; m++){
+          var variacao = 1 + Math.sin(i * 1.7 + m * 2.3) * 0.14;
+          var consumo = Math.round(item.consumoBase * FATOR_MES[m] * variacao);
+          var compras = 0;
+          var compraAtrasada = (i % 5 === 0) && m >= 4; // alguns itens ficam sem reposição no fim do semestre
+          if (!compraAtrasada && saldo - consumo < item.minimo * 1.25){
+            compras = Math.round(item.consumoBase * 1.6);
+          }
+          saldo = Math.max(Math.round(item.consumoBase * 0.45), saldo + compras - consumo);
+          item.meses.push({ consumo:consumo, compras:compras, saldo:saldo });
+        }
+        return item;
+      });
+
+      var filtroProd = { periodo:"all", categoria:"all", almox:"all", status:"all", mes:"all", item:"all" };
+      var filtroMat = { periodo:"all", categoria:"all", almox:"all", status:"all", mes:"all", item:"all" };
+      var cfgProd = { canvas:"dash-prod", p:"p1", filtro:filtroProd, cats:["Matéria-prima","Embalagens"] };
+      var cfgMat = { canvas:"dash-materiais", p:"p2", filtro:filtroMat, cats:["EPI","Escritório e TI","Manutenção","Consumo interno"] };
+      var COR_CATEGORIA = { "Matéria-prima":"#12239e", "Embalagens":"#118dff", "Manutenção":"#744ec2", "EPI":"#e66c37", "Escritório e TI":"#5c2e91", "Consumo interno":"#00a3a3" };
+      var COR_ALMOX = { "Silos e pátios":"#12239e", "Central":"#118dff", "Expedição":"#e66c37", "Manutenção":"#744ec2" };
+      var COR_STATUS_ITEM = { "Crítico":"#d64550", "Atenção":"#c19c00", "Adequado":"#1aab40" };
+
+      function statusItem(saldo, minimo){
+        if (saldo < minimo) return { rotulo:"Crítico", classe:"bad" };
+        if (saldo < minimo * 1.5) return { rotulo:"Atenção", classe:"warn" };
+        return { rotulo:"Adequado", classe:"ok" };
+      }
+
+      function renderEstoque(cfg){
+        var filtro1 = cfg.filtro;
+        var mesesPeriodo = PERIODOS[filtro1.periodo];
+        var mesesIdx = filtro1.mes !== "all" ? [Number(filtro1.mes)] : mesesPeriodo;
+        var ultimoMes = mesesIdx[mesesIdx.length - 1];
+
+        // Lista de itens aplicando os filtros, podendo ignorar um grupo
+        // (para o gráfico de origem continuar mostrando as outras opções, como no Power BI)
+        function listaItens(exceto){
+          return itens.filter(function(it){
+            if (cfg.cats.indexOf(it.categoria) === -1) return false;
+            if (exceto !== "categoria" && filtro1.categoria !== "all" && it.categoria !== filtro1.categoria) return false;
+            if (exceto !== "almox" && filtro1.almox !== "all" && it.almox !== filtro1.almox) return false;
+            if (exceto !== "item" && filtro1.item !== "all" && it.nome !== filtro1.item) return false;
+            if (exceto !== "status" && filtro1.status !== "all" &&
+                statusItem(it.meses[ultimoMes].saldo, it.minimo).rotulo !== filtro1.status) return false;
+            return true;
+          });
+        }
+        var lista = listaItens(null);
+
+        var valorEstoque = 0, comprasValor = 0, consumoValor = 0, criticos = 0;
+        lista.forEach(function(it){
+          var saldo = it.meses[ultimoMes].saldo;
+          valorEstoque += saldo * it.custo;
+          if (saldo < it.minimo) criticos++;
+          mesesIdx.forEach(function(m){
+            comprasValor += it.meses[m].compras * it.custo;
+            consumoValor += it.meses[m].consumo * it.custo;
+          });
+        });
+        var consumoDiario = consumoValor / (mesesIdx.length * 30);
+        var cobertura = consumoDiario > 0 ? Math.round(valorEstoque / consumoDiario) : 0;
+
+        $(cfg.p + "-valor").textContent = fmtCompact(valorEstoque);
+        $(cfg.p + "-valor-sub").textContent = "saldo ao fim de " + MESES[ultimoMes] + " · " + lista.length + (lista.length === 1 ? " item" : " itens");
+        $(cfg.p + "-criticos").textContent = nfNum.format(criticos);
+        $(cfg.p + "-criticos-sub").textContent = "de " + lista.length + (lista.length === 1 ? " item" : " itens") + " no filtro";
+        $(cfg.p + "-compras").textContent = fmtCompact(comprasValor);
+        $(cfg.p + "-compras-sub").textContent = "consumo de " + fmtCompact(consumoValor) + " no mesmo período";
+        $(cfg.p + "-cobertura").textContent = nfNum.format(cobertura) + " dias";
+
+        // --- Gráfico combinado: colunas de compras + linha de consumo (mês clicável) ---
+        var porMes = mesesPeriodo.map(function(m){
+          var compras = 0, consumo = 0;
+          lista.forEach(function(it){
+            compras += it.meses[m].compras * it.custo;
+            consumo += it.meses[m].consumo * it.custo;
+          });
+          return { mes:m, compras:compras, consumo:consumo };
+        });
+        var W = 640, H = 280, padL = 8, padR = 8, padT = 26, padB = 30;
+        var maxV = Math.max.apply(null, porMes.map(function(p){ return Math.max(p.compras, p.consumo); }).concat([1]));
+        var plotW = W - padL - padR, plotH = H - padT - padB;
+        var slot = plotW / porMes.length, barW = Math.min(56, slot * 0.52);
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Compras e consumo por mês; clique num mês para filtrar">';
+        [0.25,0.5,0.75,1].forEach(function(f){
+          var y = padT + plotH * (1 - f);
+          svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W-padR) + '" y2="' + y + '" stroke="#edebe9" stroke-width="1"/>';
+        });
+        var pontos = [];
+        porMes.forEach(function(p, k){
+          var cx = padL + slot * k + slot / 2;
+          var hC = plotH * p.compras / maxV, hU = plotH * p.consumo / maxV;
+          var op = (filtro1.mes !== "all" && Number(filtro1.mes) !== p.mes) ? ' opacity="0.3"' : "";
+          svg += '<g' + op + '>';
+          svg += '<rect x="' + (cx - barW/2) + '" y="' + (padT + plotH - hC) + '" width="' + barW + '" height="' + hC + '" fill="#118dff"/>';
+          svg += '<text x="' + cx + '" y="' + (padT + plotH - hC - 6) + '" text-anchor="middle" font-size="12" fill="#605e5c">' + esc(fmtCompact(p.compras).replace("R$ ","")) + '</text>';
+          svg += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle" font-size="13" font-weight="' + (Number(filtro1.mes) === p.mes ? "700" : "400") + '" fill="#605e5c">' + MESES[p.mes] + '</text>';
+          svg += "</g>";
+          // Área de clique larga sobre a coluna inteira
+          svg += '<rect x="' + (padL + slot * k) + '" y="' + padT + '" width="' + slot + '" height="' + plotH + '" fill="transparent" ' +
+                 'data-cross data-group="mes" data-value="' + p.mes + '" tabindex="0" role="button" aria-label="Filtrar pelo mês de ' + MESES[p.mes] + '">' +
+                 '<title>' + MESES[p.mes] + " — compras " + fmtBRL(p.compras) + ", consumo " + fmtBRL(p.consumo) + '</title></rect>';
+          pontos.push([cx, padT + plotH - hU]);
+        });
+        svg += '<polyline points="' + pontos.map(function(p){ return p[0] + "," + p[1]; }).join(" ") + '" fill="none" stroke="#e66c37" stroke-width="3" pointer-events="none"/>';
+        pontos.forEach(function(p){ svg += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#e66c37" pointer-events="none"/>'; });
+        svg += "</svg>";
+        $(cfg.p + "-combo").innerHTML = svg;
+
+        // --- Barras por categoria (ignora o próprio filtro, destaca a selecionada) ---
+        function barrasAgrupadas(exceto, campo, cores, grupo, selecionado){
+          var totais = {};
+          listaItens(exceto).forEach(function(it){
+            totais[it[campo]] = (totais[it[campo]] || 0) + it.meses[ultimoMes].saldo * it.custo;
+          });
+          var chaves = Object.keys(totais).sort(function(a,b){ return totais[b] - totais[a]; });
+          var max = Math.max.apply(null, chaves.map(function(c){ return totais[c]; }).concat([1]));
+          return chaves.length ? chaves.map(function(c){
+            return hbarHTML(grupo, c, c, fmtCompact(totais[c]), totais[c]/max, cores[c] || "#118dff", selecionado);
+          }).join("") : '<p class="empty">Nenhum item neste filtro.</p>';
+        }
+        $(cfg.p + "-categorias").innerHTML = barrasAgrupadas("categoria", "categoria", COR_CATEGORIA, "categoria", filtro1.categoria);
+        $(cfg.p + "-almox").innerHTML = barrasAgrupadas("almox", "almox", COR_ALMOX, "almox", filtro1.almox);
+
+        // --- Maiores valores parados por item (clique isola o item) ---
+        var topItens = listaItens("item").map(function(it){
+          return { nome:it.nome, categoria:it.categoria, valor:it.meses[ultimoMes].saldo * it.custo };
+        }).sort(function(a,b){ return b.valor - a.valor; }).slice(0, 6);
+        var maxTop = Math.max.apply(null, topItens.map(function(t){ return t.valor; }).concat([1]));
+        $(cfg.p + "-top-itens").innerHTML = topItens.length ? topItens.map(function(t){
+          return hbarHTML("item", t.nome, t.nome, fmtCompact(t.valor), t.valor/maxTop, COR_CATEGORIA[t.categoria], filtro1.item);
+        }).join("") : '<p class="empty">Nenhum item neste filtro.</p>';
+
+        // --- Tabela de itens que pedem ação ---
+        var linhas = lista.map(function(it){
+          var saldo = it.meses[ultimoMes].saldo;
+          var consumoMedio = mesesIdx.reduce(function(s,m){ return s + it.meses[m].consumo; }, 0) / mesesIdx.length;
+          return { it:it, saldo:saldo, cobertura: consumoMedio > 0 ? Math.round(saldo / (consumoMedio/30)) : 0, st:statusItem(saldo, it.minimo) };
+        }).sort(function(a,b){ return a.cobertura - b.cobertura; }).slice(0, 10);
+        $(cfg.p + "-table").innerHTML = linhas.length ? linhas.map(function(l){
+          return "<tr>" +
+            '<td data-label="Item">' + esc(l.it.nome) + "</td>" +
+            '<td data-label="Categoria">' + esc(l.it.categoria) + "</td>" +
+            '<td data-label="Almox.">' + esc(l.it.almox) + "</td>" +
+            '<td data-label="Saldo" class="num">' + nfNum.format(l.saldo) + "</td>" +
+            '<td data-label="Mínimo" class="num">' + nfNum.format(l.it.minimo) + "</td>" +
+            '<td data-label="Cobertura" class="num">' + nfNum.format(l.cobertura) + " dias</td>" +
+            '<td data-label="Status"><span class="pill ' + l.st.classe + '">' + l.st.rotulo + "</span></td></tr>";
+        }).join("") : '<tr><td data-label="Itens">Nenhum item neste filtro.</td></tr>';
+
+        // --- Rosca de status (ignora o próprio filtro) ---
+        var baseStatus = listaItens("status");
+        var contagemStatus = { "Crítico":0, "Atenção":0, "Adequado":0 };
+        baseStatus.forEach(function(it){
+          contagemStatus[statusItem(it.meses[ultimoMes].saldo, it.minimo).rotulo]++;
+        });
+        var donut = donutHTML(
+          ["Crítico","Atenção","Adequado"].map(function(r){ return { rotulo:r, valor:contagemStatus[r], cor:COR_STATUS_ITEM[r] }; }),
+          "status", filtro1.status, baseStatus.length, baseStatus.length === 1 ? "item" : "itens"
+        );
+        $(cfg.p + "-donut").innerHTML = donut.svg;
+        $(cfg.p + "-donut-legend").innerHTML = donut.legenda;
+
+        var ativos = [];
+        if (filtro1.categoria !== "all") ativos.push(filtro1.categoria);
+        if (filtro1.almox !== "all") ativos.push(filtro1.almox);
+        if (filtro1.status !== "all") ativos.push("Status " + filtro1.status);
+        if (filtro1.mes !== "all") ativos.push(MESES[Number(filtro1.mes)]);
+        if (filtro1.item !== "all") ativos.push(filtro1.item);
+        $(cfg.p + "-note").textContent = ativos.length ? "Filtro ativo: " + ativos.join(" · ") : "Mostrando todos os itens.";
+
+        bindCross(cfg.canvas, filtro1, function(){ renderEstoque(cfg); });
+      }
+
+      /* ============ DASHBOARD 2 — NOTAS FISCAIS (dados fictícios) ============ */
+      var FORNECEDORES = ["Alfa Embalagens","Beta Industrial","Gama Logística","Delta Suprimentos","Ômega Materiais","Vetor Transportes"];
+      var DIVERGENCIAS = ["Quantidade divergente","Preço unitário","Imposto destacado","Pedido não localizado","Vencimento divergente"];
+      function mulberry(seed){
+        return function(){
+          seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+          var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+          t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+          return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+      }
+      var rnd = mulberry(20261229);
+      var notas = [];
+      for (var n = 0; n < 96; n++){
+        var mes = Math.floor(rnd() * 6);
+        var tipo = rnd() < 0.72 ? "NF-e de compra" : "Nota de carga";
+        var fornecedor = FORNECEDORES[Math.floor(rnd() * FORNECEDORES.length)];
+        var sorteio = rnd();
+        var status = sorteio < 0.63 ? "Conferida" : (sorteio < 0.82 ? "Pendente" : "Divergente");
+        var valor = Math.round((1800 + rnd() * 78000) / 10) * 10;
+        if (tipo === "Nota de carga") valor = Math.round(valor * 0.35);
+        notas.push({
+          numero: (tipo === "NF-e de compra" ? "NF " : "Carga ") + (10400 + n * 7 + Math.floor(rnd() * 5)),
+          tipo: tipo, fornecedor: fornecedor, mes: mes,
+          dia: 1 + Math.floor(rnd() * 28), valor: valor, status: status,
+          divergencia: status === "Divergente" ? DIVERGENCIAS[Math.floor(rnd() * DIVERGENCIAS.length)] : "—"
+        });
+      }
+      var filtro2 = { periodo:"all", fornecedor:"all", tipo:"all", status:"all", mes:"all", divergencia:"all" };
+      var COR_STATUS = { "Conferida":"#118dff", "Pendente":"#c19c00", "Divergente":"#d64550" };
+      var CLASSE_STATUS = { "Conferida":"ok", "Pendente":"warn", "Divergente":"bad" };
+
+      // Botões de fornecedor gerados a partir dos dados fictícios
+      $("slicer-fornecedores").innerHTML =
+        '<button aria-pressed="true" data-value="all">Todos</button>' +
+        FORNECEDORES.map(function(f){ return '<button aria-pressed="false" data-value="' + esc(f) + '">' + esc(f) + "</button>"; }).join("");
+
+      function renderNotas(){
+        var mesesPeriodo = PERIODOS[filtro2.periodo];
+
+        function listaNotas(exceto){
+          var meses = (exceto !== "mes" && filtro2.mes !== "all") ? [Number(filtro2.mes)] : mesesPeriodo;
+          return notas.filter(function(nt){
+            if (meses.indexOf(nt.mes) === -1) return false;
+            if (exceto !== "fornecedor" && filtro2.fornecedor !== "all" && nt.fornecedor !== filtro2.fornecedor) return false;
+            if (exceto !== "tipo" && filtro2.tipo !== "all" && nt.tipo !== filtro2.tipo) return false;
+            if (exceto !== "status" && filtro2.status !== "all" && nt.status !== filtro2.status) return false;
+            if (exceto !== "divergencia" && filtro2.divergencia !== "all" && nt.divergencia !== filtro2.divergencia) return false;
+            return true;
+          });
+        }
+        var lista = listaNotas(null);
+
+        var valorTotal = 0, conferidas = 0, divergentes = 0, valorAberto = 0;
+        lista.forEach(function(nt){
+          valorTotal += nt.valor;
+          if (nt.status === "Conferida") conferidas++;
+          if (nt.status === "Divergente") divergentes++;
+          if (nt.status !== "Conferida") valorAberto += nt.valor;
+        });
+
+        $("k2-valor").textContent = fmtCompact(valorTotal);
+        $("k2-valor-sub").textContent = lista.length + " documentos no filtro";
+        $("k2-conferidas").textContent = lista.length ? Math.round(conferidas / lista.length * 100) + "%" : "—";
+        $("k2-conferidas-sub").textContent = conferidas + " de " + lista.length + " notas";
+        $("k2-taxa").textContent = lista.length ? (divergentes / lista.length * 100).toFixed(1).replace(".", ",") + "%" : "—";
+        $("k2-taxa-sub").textContent = divergentes + " notas divergentes";
+        $("k2-aberto").textContent = fmtCompact(valorAberto);
+
+        // --- Colunas empilhadas por mês e status (mês clicável; ignora o próprio filtro) ---
+        var porMes = mesesPeriodo.map(function(m){
+          return { mes:m, total:0, "Conferida":0, "Pendente":0, "Divergente":0 };
+        });
+        listaNotas("mes").forEach(function(nt){
+          var pm = porMes[mesesPeriodo.indexOf(nt.mes)];
+          if (pm){ pm.total += nt.valor; pm[nt.status] += nt.valor; }
+        });
+        var maxMes = Math.max.apply(null, porMes.map(function(p){ return p.total; }).concat([1]));
+        $("chart-meses").innerHTML = porMes.map(function(p){
+          var altura = 170 * p.total / maxMes;
+          var segs = ["Conferida","Pendente","Divergente"].map(function(st){
+            if (!p[st] || !p.total) return "";
+            return '<span class="seg" style="display:block;height:' + (altura * p[st] / p.total) + 'px;background:' + COR_STATUS[st] + '"></span>';
+          }).join("");
+          var cls = "col" + (Number(filtro2.mes) === p.mes && filtro2.mes !== "all" ? " sel" : (filtro2.mes !== "all" ? " dim" : ""));
+          return '<button type="button" class="' + cls + '" data-cross data-group="mes" data-value="' + p.mes + '" ' +
+                 'aria-pressed="' + (filtro2.mes !== "all" && Number(filtro2.mes) === p.mes) + '" title="Clique para filtrar: ' + MESES[p.mes] + '">' +
+                 '<span class="total">' + (p.total ? fmtCompact(p.total) : "—") + '</span>' +
+                 '<span class="bar" style="height:' + altura + 'px">' + segs + "</span>" +
+                 '<span class="mlabel">' + MESES[p.mes] + "</span></button>";
+        }).join("");
+
+        // --- Barras por fornecedor (ignora o próprio filtro) ---
+        var porFornecedor = {};
+        listaNotas("fornecedor").forEach(function(nt){
+          porFornecedor[nt.fornecedor] = (porFornecedor[nt.fornecedor] || 0) + nt.valor;
+        });
+        var forns = Object.keys(porFornecedor).sort(function(a,b){ return porFornecedor[b] - porFornecedor[a]; });
+        var maxForn = Math.max.apply(null, forns.map(function(f){ return porFornecedor[f]; }).concat([1]));
+        $("chart-fornecedores").innerHTML = forns.length ? forns.map(function(f){
+          return hbarHTML("fornecedor", f, f, fmtCompact(porFornecedor[f]), porFornecedor[f]/maxForn, "#118dff", filtro2.fornecedor);
+        }).join("") : '<p class="empty">Nenhuma nota neste filtro.</p>';
+
+        // --- Rosca por status (ignora o próprio filtro) ---
+        var baseStatus = listaNotas("status");
+        var contagemStatus = { "Conferida":0, "Pendente":0, "Divergente":0 };
+        baseStatus.forEach(function(nt){ contagemStatus[nt.status]++; });
+        var donut = donutHTML(
+          ["Conferida","Pendente","Divergente"].map(function(r){ return { rotulo:r, valor:contagemStatus[r], cor:COR_STATUS[r] }; }),
+          "status", filtro2.status, baseStatus.length, baseStatus.length === 1 ? "nota" : "notas"
+        );
+        $("chart-status-donut").innerHTML = donut.svg;
+        $("status-legend").innerHTML = donut.legenda;
+
+        // --- Barras de divergências por tipo (ignora o próprio filtro) ---
+        var porDivergencia = {};
+        listaNotas("divergencia").forEach(function(nt){
+          if (nt.status === "Divergente") porDivergencia[nt.divergencia] = (porDivergencia[nt.divergencia] || 0) + 1;
+        });
+        var divs = Object.keys(porDivergencia).sort(function(a,b){ return porDivergencia[b] - porDivergencia[a]; });
+        var maxDiv = Math.max.apply(null, divs.map(function(d){ return porDivergencia[d]; }).concat([1]));
+        $("chart-divergencias").innerHTML = divs.length ? divs.map(function(d){
+          return hbarHTML("divergencia", d, d, porDivergencia[d] + (porDivergencia[d] === 1 ? " nota" : " notas"),
+                          porDivergencia[d]/maxDiv, "#d64550", filtro2.divergencia);
+        }).join("") : '<p class="empty">Sem divergências no filtro atual.</p>';
+
+        // --- Taxa de divergência por fornecedor (ignora o filtro de fornecedor) ---
+        var taxa = {};
+        listaNotas("fornecedor").forEach(function(nt){
+          if (!taxa[nt.fornecedor]) taxa[nt.fornecedor] = { total:0, divergentes:0 };
+          taxa[nt.fornecedor].total++;
+          if (nt.status === "Divergente") taxa[nt.fornecedor].divergentes++;
+        });
+        var fornsTaxa = Object.keys(taxa).sort(function(a,b){
+          return (taxa[b].divergentes/taxa[b].total) - (taxa[a].divergentes/taxa[a].total);
+        });
+        var maxTaxa = Math.max.apply(null, fornsTaxa.map(function(f){ return taxa[f].divergentes/taxa[f].total; }).concat([0.01]));
+        $("chart-taxa-fornecedor").innerHTML = fornsTaxa.length ? fornsTaxa.map(function(f){
+          var t = taxa[f].divergentes / taxa[f].total;
+          return hbarHTML("fornecedor", f, f, (t*100).toFixed(0) + "% (" + taxa[f].divergentes + "/" + taxa[f].total + ")",
+                          t/maxTaxa, "#e66c37", filtro2.fornecedor);
+        }).join("") : '<p class="empty">Nenhuma nota neste filtro.</p>';
+
+        // --- Tabela de notas ---
+        var recentes = lista.slice().sort(function(a,b){ return (b.mes - a.mes) || (b.dia - a.dia); }).slice(0, 10);
+        $("table-notas").innerHTML = recentes.length ? recentes.map(function(nt){
+          return "<tr>" +
+            '<td data-label="Documento">' + esc(nt.numero) + '<br><span style="color:var(--visual-muted);font-size:12px">' + esc(nt.tipo) + "</span></td>" +
+            '<td data-label="Fornecedor">' + esc(nt.fornecedor) + "</td>" +
+            '<td data-label="Emissão">' + nt.dia + "/" + MESES[nt.mes].toLowerCase() + "</td>" +
+            '<td data-label="Valor" class="num">' + fmtBRL(nt.valor) + "</td>" +
+            '<td data-label="Status"><span class="pill ' + CLASSE_STATUS[nt.status] + '">' + nt.status + "</span></td>" +
+            '<td data-label="Divergência">' + esc(nt.divergencia) + "</td></tr>";
+        }).join("") : '<tr><td data-label="Notas">Nenhuma nota neste filtro.</td></tr>';
+
+        var ativos = [];
+        if (filtro2.fornecedor !== "all") ativos.push(filtro2.fornecedor);
+        if (filtro2.tipo !== "all") ativos.push(filtro2.tipo);
+        if (filtro2.status !== "all") ativos.push(filtro2.status);
+        if (filtro2.mes !== "all") ativos.push(MESES[Number(filtro2.mes)]);
+        if (filtro2.divergencia !== "all") ativos.push(filtro2.divergencia);
+        $("notas-note").textContent = ativos.length ? "Filtro ativo: " + ativos.join(" · ") : "Mostrando todas as notas.";
+
+        bindCross("dash-notas", filtro2, renderNotas);
+      }
+
+      /* ============ DASHBOARD 3 — REQUISIÇÕES (dados fictícios) ============ */
+      var SETORES = ["Expedição","Produção","Manutenção","Administrativo","Qualidade","Almoxarifado"];
+      var SOLICITANTES = {
+        "Expedição":["Carlos M.","Roberto A.","Diego S."],
+        "Produção":["Marcos T.","Paulo R.","André L."],
+        "Manutenção":["Jorge P.","Fábio N.","Renato C."],
+        "Administrativo":["Ana Paula","Mariana F.","Juliana R."],
+        "Qualidade":["Fernanda L.","Camila D."],
+        "Almoxarifado":["Sérgio V.","Tiago B."]
+      };
+      // item/serviço, categoria, tipo, quantidade típica
+      var PEDIDOS = [
+        ["Óculos de proteção","EPI","Material",12],["Óculos de proteção 3D","EPI","Material",8],
+        ["Óculos de grau p/ operador","EPI","Material",1],["Luva de vaqueta p/ operador","EPI","Material",24],
+        ["Luva de raspa","EPI","Material",36],["Protetor solar FPS 50","EPI","Material",18],
+        ["Protetor auricular","EPI","Material",50],
+        ["Toner para impressora","Escritório e TI","Material",2],["Folha A4 sulfite (resma)","Escritório e TI","Material",10],
+        ["Monitor 24 pol.","Escritório e TI","Material",1],["Mouse óptico","Escritório e TI","Material",3],
+        ["Teclado USB","Escritório e TI","Material",2],
+        ["Filtro de ar-condicionado","Consumo interno","Material",4],["Detergente industrial (L)","Consumo interno","Material",20],
+        ["Rolamento 6205","Manutenção","Material",6],["Correia dentada","Manutenção","Material",2],
+        ["Sensor indutivo","Manutenção","Material",1],["Válvula pneumática","Manutenção","Material",1],
+        ["Óleo lubrificante ISO 68 (L)","Manutenção","Material",40],
+        ["Colmeia divisória p/ caixa","Embalagens","Material",4000],["Papel de forro kraft (rolo)","Embalagens","Material",12],
+        ["Pallet de madeira","Embalagens","Material",60],["Filme stretch 500 mm (rolo)","Embalagens","Material",24],
+        ["Troca de filtro do ar-condicionado","Manutenção","Manutenção",1],
+        ["Reparo em empilhadeira","Manutenção","Manutenção",1],
+        ["Troca de correia da esteira","Manutenção","Manutenção",1],
+        ["Manutenção em impressora","Escritório e TI","Manutenção",1],
+        ["Reparo em sensor da linha","Manutenção","Manutenção",1]
+      ];
+      var rnd3 = mulberry(20261230);
+      var requisicoes = [];
+      for (var q = 0; q < 132; q++){
+        var setor = SETORES[Math.floor(rnd3() * SETORES.length)];
+        var nomes = SOLICITANTES[setor];
+        var pedido = PEDIDOS[Math.floor(rnd3() * PEDIDOS.length)];
+        var atendida = rnd3() < 0.7;
+        requisicoes.push({
+          numero: "REQ " + (5200 + q * 3 + Math.floor(rnd3() * 3)),
+          setor: setor, solicitante: nomes[Math.floor(rnd3() * nomes.length)],
+          item: pedido[0], categoria: pedido[1], tipo: pedido[2],
+          qtd: Math.max(1, Math.round(pedido[3] * (0.6 + rnd3() * 0.9))),
+          mes: Math.floor(rnd3() * 6), dia: 1 + Math.floor(rnd3() * 28),
+          status: atendida ? "Atendida" : "Pendente",
+          tempo: atendida ? 1 + Math.floor(rnd3() * 9) : 2 + Math.floor(rnd3() * 24)
+        });
+      }
+      var filtro3 = { periodo:"all", setor:"all", tipo:"all", status:"all", mes:"all", categoria:"all", solicitante:"all" };
+      var COR_STATUS_REQ = { "Atendida":"#118dff", "Pendente":"#c19c00" };
+
+      $("slicer-setores").innerHTML =
+        '<button aria-pressed="true" data-value="all">Todos</button>' +
+        SETORES.map(function(s){ return '<button aria-pressed="false" data-value="' + esc(s) + '">' + esc(s) + "</button>"; }).join("");
+
+      function renderRequisicoes(){
+        var mesesPeriodo = PERIODOS[filtro3.periodo];
+        function listaReq(exceto){
+          var meses = (exceto !== "mes" && filtro3.mes !== "all") ? [Number(filtro3.mes)] : mesesPeriodo;
+          return requisicoes.filter(function(r){
+            if (meses.indexOf(r.mes) === -1) return false;
+            if (exceto !== "setor" && filtro3.setor !== "all" && r.setor !== filtro3.setor) return false;
+            if (exceto !== "tipo" && filtro3.tipo !== "all" && r.tipo !== filtro3.tipo) return false;
+            if (exceto !== "status" && filtro3.status !== "all" && r.status !== filtro3.status) return false;
+            if (exceto !== "categoria" && filtro3.categoria !== "all" && r.categoria !== filtro3.categoria) return false;
+            if (exceto !== "solicitante" && filtro3.solicitante !== "all" && r.solicitante !== filtro3.solicitante) return false;
+            return true;
+          });
+        }
+        var lista = listaReq(null);
+        var atendidas = lista.filter(function(r){ return r.status === "Atendida"; });
+        var pendentes = lista.filter(function(r){ return r.status === "Pendente"; });
+        var tempoMedio = atendidas.length ?
+          atendidas.reduce(function(s,r){ return s + r.tempo; }, 0) / atendidas.length : 0;
+
+        $("r-total").textContent = nfNum.format(lista.length);
+        $("r-total-sub").textContent = lista.filter(function(r){ return r.tipo === "Manutenção"; }).length + " de manutenção · " +
+          lista.filter(function(r){ return r.tipo === "Material"; }).length + " de material";
+        $("r-atendidas").textContent = lista.length ? Math.round(atendidas.length / lista.length * 100) + "%" : "—";
+        $("r-atendidas-sub").textContent = atendidas.length + " de " + lista.length + " requisições";
+        $("r-pendentes").textContent = nfNum.format(pendentes.length);
+        $("r-pendentes-sub").textContent = pendentes.length ?
+          "a mais antiga espera há " + Math.max.apply(null, pendentes.map(function(r){ return r.tempo; })) + " dias" : "nenhuma aguardando";
+        $("r-tempo").textContent = atendidas.length ? tempoMedio.toFixed(1).replace(".", ",") + " dias" : "—";
+
+        // Colunas empilhadas por mês e status (mês clicável)
+        var porMes = mesesPeriodo.map(function(m){ return { mes:m, total:0, "Atendida":0, "Pendente":0 }; });
+        listaReq("mes").forEach(function(r){
+          var pm = porMes[mesesPeriodo.indexOf(r.mes)];
+          if (pm){ pm.total++; pm[r.status]++; }
+        });
+        var maxMes = Math.max.apply(null, porMes.map(function(p){ return p.total; }).concat([1]));
+        $("r-meses").innerHTML = porMes.map(function(p){
+          var altura = 170 * p.total / maxMes;
+          var segs = ["Atendida","Pendente"].map(function(st){
+            if (!p[st] || !p.total) return "";
+            return '<span class="seg" style="display:block;height:' + (altura * p[st] / p.total) + 'px;background:' + COR_STATUS_REQ[st] + '"></span>';
+          }).join("");
+          var cls = "col" + (filtro3.mes !== "all" && Number(filtro3.mes) === p.mes ? " sel" : (filtro3.mes !== "all" ? " dim" : ""));
+          return '<button type="button" class="' + cls + '" data-cross data-group="mes" data-value="' + p.mes + '" ' +
+                 'aria-pressed="' + (filtro3.mes !== "all" && Number(filtro3.mes) === p.mes) + '" title="Clique para filtrar: ' + MESES[p.mes] + '">' +
+                 '<span class="total">' + (p.total || "—") + '</span>' +
+                 '<span class="bar" style="height:' + altura + 'px">' + segs + "</span>" +
+                 '<span class="mlabel">' + MESES[p.mes] + "</span></button>";
+        }).join("");
+
+        function barrasReq(exceto, campo, grupo, selecionado, cores, limite){
+          var totais = {};
+          listaReq(exceto).forEach(function(r){ totais[r[campo]] = (totais[r[campo]] || 0) + 1; });
+          var chaves = Object.keys(totais).sort(function(a,b){ return totais[b] - totais[a]; });
+          if (limite) chaves = chaves.slice(0, limite);
+          var max = Math.max.apply(null, chaves.map(function(c){ return totais[c]; }).concat([1]));
+          return chaves.length ? chaves.map(function(c){
+            return hbarHTML(grupo, c, c, totais[c] + (totais[c] === 1 ? " req." : " reqs."),
+                            totais[c]/max, (cores && cores[c]) || "#118dff", selecionado);
+          }).join("") : '<p class="empty">Nenhuma requisição neste filtro.</p>';
+        }
+        $("r-setores").innerHTML = barrasReq("setor", "setor", "setor", filtro3.setor, null);
+        $("r-categorias").innerHTML = barrasReq("categoria", "categoria", "categoria", filtro3.categoria, COR_CATEGORIA);
+        $("r-solicitantes").innerHTML = barrasReq("solicitante", "solicitante", "solicitante", filtro3.solicitante, null, 6);
+
+        var baseStatus = listaReq("status");
+        var contagem = { "Atendida":0, "Pendente":0 };
+        baseStatus.forEach(function(r){ contagem[r.status]++; });
+        var donut = donutHTML(
+          ["Atendida","Pendente"].map(function(r){ return { rotulo:r, valor:contagem[r], cor:COR_STATUS_REQ[r] }; }),
+          "status", filtro3.status, baseStatus.length, baseStatus.length === 1 ? "requisição" : "requisições"
+        );
+        $("r-donut").innerHTML = donut.svg;
+        $("r-donut-legend").innerHTML = donut.legenda;
+
+        var ordenadas = lista.slice().sort(function(a,b){
+          if (a.status !== b.status) return a.status === "Pendente" ? -1 : 1;
+          return b.tempo - a.tempo;
+        }).slice(0, 10);
+        $("r-table").innerHTML = ordenadas.length ? ordenadas.map(function(r){
+          return "<tr>" +
+            '<td data-label="Requisição">' + esc(r.numero) + '<br><span style="color:var(--visual-muted);font-size:12px">' + esc(r.tipo) + "</span></td>" +
+            '<td data-label="Setor · Solicitante">' + esc(r.setor) + " · " + esc(r.solicitante) + "</td>" +
+            '<td data-label="Item / serviço">' + esc(r.item) + '<br><span style="color:var(--visual-muted);font-size:12px">' + esc(r.categoria) + "</span></td>" +
+            '<td data-label="Qtd." class="num">' + nfNum.format(r.qtd) + "</td>" +
+            '<td data-label="Abertura">' + r.dia + "/" + MESES[r.mes].toLowerCase() + "</td>" +
+            '<td data-label="Status"><span class="pill ' + (r.status === "Atendida" ? "ok" : "warn") + '">' + r.status + "</span></td>" +
+            '<td data-label="Tempo" class="num">' + r.tempo + (r.status === "Atendida" ? " dias" : " dias aguardando") + "</td></tr>";
+        }).join("") : '<tr><td data-label="Requisições">Nenhuma requisição neste filtro.</td></tr>';
+
+        var ativos = [];
+        if (filtro3.setor !== "all") ativos.push(filtro3.setor);
+        if (filtro3.tipo !== "all") ativos.push(filtro3.tipo);
+        if (filtro3.status !== "all") ativos.push(filtro3.status);
+        if (filtro3.categoria !== "all") ativos.push(filtro3.categoria);
+        if (filtro3.solicitante !== "all") ativos.push(filtro3.solicitante);
+        if (filtro3.mes !== "all") ativos.push(MESES[Number(filtro3.mes)]);
+        $("req-note").textContent = ativos.length ? "Filtro ativo: " + ativos.join(" · ") : "Mostrando todas as requisições.";
+
+        bindCross("dash-requisicoes", filtro3, renderRequisicoes);
+      }
+
+      /* ============ Segmentadores e abas ============ */
+      function ligarSegmentadores(canvasId, filtro, render){
+        var canvas = $(canvasId);
+        canvas.querySelectorAll(".slicer").forEach(function(slicer){
+          var grupo = slicer.getAttribute("data-group");
+          slicer.querySelectorAll("button").forEach(function(btn){
+            btn.addEventListener("click", function(){
+              filtro[grupo] = btn.getAttribute("data-value");
+              // Trocar o período desfaz o mês clicado no gráfico, para não conflitar
+              if (grupo === "periodo") filtro.mes = "all";
+              syncSlicers(canvasId, filtro);
+              render();
+            });
+          });
+        });
+      }
+      ligarSegmentadores("dash-prod", filtroProd, function(){ renderEstoque(cfgProd); });
+      ligarSegmentadores("dash-materiais", filtroMat, function(){ renderEstoque(cfgMat); });
+      ligarSegmentadores("dash-requisicoes", filtro3, renderRequisicoes);
+      ligarSegmentadores("dash-notas", filtro2, renderNotas);
+
+      var PAINEIS = {
+        prod:        { canvas:"dash-prod",        filtro:filtroProd, render:function(){ renderEstoque(cfgProd); } },
+        materiais:   { canvas:"dash-materiais",   filtro:filtroMat,  render:function(){ renderEstoque(cfgMat); } },
+        requisicoes: { canvas:"dash-requisicoes", filtro:filtro3,    render:renderRequisicoes },
+        notas:       { canvas:"dash-notas",       filtro:filtro2,    render:renderNotas }
+      };
+      document.querySelectorAll("[data-clear]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var painel = PAINEIS[btn.getAttribute("data-clear")];
+          Object.keys(painel.filtro).forEach(function(k){ painel.filtro[k] = "all"; });
+          syncSlicers(painel.canvas, painel.filtro);
+          painel.render();
+        });
+      });
+
+      var tabs = [
+        { tab:$("tab-estoque"), panel:$("panel-estoque") },
+        { tab:$("tab-materiais"), panel:$("panel-materiais") },
+        { tab:$("tab-requisicoes"), panel:$("panel-requisicoes") },
+        { tab:$("tab-notas"), panel:$("panel-notas") }
+      ];
+      tabs.forEach(function(t){
+        t.tab.addEventListener("click", function(){
+          tabs.forEach(function(o){
+            o.tab.setAttribute("aria-selected", o === t ? "true" : "false");
+            o.panel.hidden = o !== t;
+          });
+        });
+      });
+
+      renderEstoque(cfgProd);
+      renderEstoque(cfgMat);
+      renderRequisicoes();
+      renderNotas();
+    </script>
+  </body>
+</html>
