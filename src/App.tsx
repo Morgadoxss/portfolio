@@ -1,14 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { FOTO, baixarCurriculo } from './assets'
-import {
-  PRINT_VAGACERTA,
-  PRINT_TABARATO,
-  PRINT_HELPDESK,
-  PRINT_ESTOQUE,
-  PRINT_AUTOPRIME,
-  PRINT_FINANCEIRO,
-  PRINT_FLUENTIA
-} from './prints'
 
 const GITHUB = 'https://github.com/Morgadoxss'
 const LINKEDIN = 'https://www.linkedin.com/in/guilherme-broggio-de-sousa-65332a324'
@@ -90,7 +81,7 @@ const PROJECTS: Project[] = [
     site: 'https://morgadoxss.github.io/vagacerta-preview/',
     repo: 'https://github.com/Morgadoxss/vagacerta-preview',
     accent: '#2563EB',
-    print: PRINT_VAGACERTA
+    print: 'prints/vagacerta.jpg'
   },
   {
     name: 'FluentIA',
@@ -115,7 +106,7 @@ const PROJECTS: Project[] = [
     site: 'https://morgadoxss.github.io/fluentia/',
     repo: 'https://github.com/Morgadoxss/fluentia',
     accent: '#10B981',
-    print: PRINT_FLUENTIA
+    print: 'prints/fluentia.jpg'
   },
   {
     name: 'Gestão de Estoque',
@@ -140,7 +131,7 @@ const PROJECTS: Project[] = [
     site: 'https://morgadoxss.github.io/gestao-de-estoque/',
     repo: 'https://github.com/Morgadoxss/gestao-de-estoque',
     accent: '#7C3AED',
-    print: PRINT_ESTOQUE
+    print: 'prints/estoque.jpg'
   },
   {
     name: 'HelpDesk Pro',
@@ -165,7 +156,7 @@ const PROJECTS: Project[] = [
     site: 'https://morgadoxss.github.io/helpdesk-pro/',
     repo: 'https://github.com/Morgadoxss/helpdesk-pro',
     accent: '#118DFF',
-    print: PRINT_HELPDESK
+    print: 'prints/helpdesk.jpg'
   },
   {
     name: 'Tá Barato?',
@@ -190,7 +181,7 @@ const PROJECTS: Project[] = [
     site: 'https://morgadoxss.github.io/monitor-de-precos/',
     repo: 'https://github.com/Morgadoxss/monitor-de-precos',
     accent: '#0F9B8E',
-    print: PRINT_TABARATO
+    print: 'prints/tabarato.jpg'
   },
   {
     name: 'Controle Financeiro',
@@ -215,7 +206,7 @@ const PROJECTS: Project[] = [
     site: 'https://morgadoxss.github.io/controle-financeiro/',
     repo: 'https://github.com/Morgadoxss/controle-financeiro',
     accent: '#01B8AA',
-    print: PRINT_FINANCEIRO
+    print: 'prints/financeiro.jpg'
   },
   {
     name: 'AutoPrime Veículos',
@@ -240,7 +231,7 @@ const PROJECTS: Project[] = [
     site: 'https://morgadoxss.github.io/concessionaria/',
     repo: 'https://github.com/Morgadoxss/concessionaria',
     accent: '#B8860B',
-    print: PRINT_AUTOPRIME
+    print: 'prints/autoprime.jpg'
   }
 ]
 
@@ -362,7 +353,7 @@ function Section({
   return (
     <section
       id={id}
-      className={`mx-auto w-full max-w-5xl px-5 ${
+      className={`mx-auto w-full max-w-5xl scroll-mt-20 px-5 ${
         compact ? 'py-8 sm:py-10' : 'py-12 sm:py-16'
       }`}
     >
@@ -385,13 +376,13 @@ function ProjectPreview({ project }: { project: Project }) {
   const bars = [42, 68, 52, 84, 62, 96]
   if (project.print) {
     return (
-      <div className="mb-4 overflow-hidden rounded-xl border border-[var(--pf-border)] bg-white">
+      <div className="mb-3 overflow-hidden rounded-xl border border-[var(--pf-border)] bg-white">
         <div className="flex items-center gap-1.5 border-b border-black/10 bg-white px-3 py-2">
           <span className="h-2 w-2 rounded-full bg-[#D13438]" />
           <span className="h-2 w-2 rounded-full bg-[#F2C811]" />
           <span className="h-2 w-2 rounded-full bg-[#107C10]" />
           <span className="ml-2 truncate text-[10px] font-semibold text-neutral-500">
-            {project.site.replace('https://', '')}
+            {project.site.replace(/^https:\/\/morgadoxss\.github\.io/, '').replace(/\/$/, '')}
           </span>
           <span className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
             <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -418,7 +409,7 @@ function ProjectPreview({ project }: { project: Project }) {
         <span className="h-2 w-2 rounded-full bg-[#F2C811]" />
         <span className="h-2 w-2 rounded-full bg-[#107C10]" />
         <span className="ml-2 truncate text-[10px] font-semibold text-neutral-500">
-          {project.site.replace('https://', '')}
+          {project.site.replace(/^https:\/\/morgadoxss\.github\.io/, '').replace(/\/$/, '')}
         </span>
       </div>
       <div className="p-3">
@@ -500,6 +491,14 @@ function SalesDashboard() {
     vendas: SALES.filter((r) => r.canal === c).reduce((a, r) => a + r.vendas, 0)
   }))
   const totalGeral = porCanal.reduce((a, c) => a + c.vendas, 0)
+  const rawPcts = porCanal.map((c) => (c.vendas / totalGeral) * 100)
+  const floorPcts = rawPcts.map(Math.floor)
+  const remPct = 100 - floorPcts.reduce((a, b) => a + b, 0)
+  const pctOrder = rawPcts
+    .map((p, i) => ({ i, frac: p - floorPcts[i] }))
+    .sort((a, b) => b.frac - a.frac)
+  const canalPcts = [...floorPcts]
+  for (let k = 0; k < remPct; k++) canalPcts[pctOrder[k % pctOrder.length].i]++
 
   return (
     <div className="overflow-hidden rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface2)] text-[var(--pf-text)] shadow-sm dark:bg-[#141923]">
@@ -527,13 +526,13 @@ function SalesDashboard() {
           ))}
         </div>
 
-        <div className="mt-3 grid grid-cols-3 gap-3">
+        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
           {[
             { rotulo: 'Vendas (6 meses)', valor: brl(total) },
             { rotulo: 'Pedidos', valor: pedidos.toLocaleString('pt-BR') },
             { rotulo: 'Ticket médio', valor: brl(pedidos ? total / pedidos : 0) }
           ].map((kpi) => (
-            <div key={kpi.rotulo} className="rounded-lg border border-[var(--pf-border)] bg-[var(--pf-surface)] p-3 shadow-sm sm:p-4">
+            <div key={kpi.rotulo} className="min-w-0 rounded-lg border border-[var(--pf-border)] bg-[var(--pf-surface)] p-3 shadow-sm sm:p-4">
               <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--pf-muted)]">{kpi.rotulo}</p>
               <p className="mt-1 truncate text-base font-extrabold text-[var(--pf-text)] sm:text-2xl">{kpi.valor}</p>
             </div>
@@ -541,12 +540,13 @@ function SalesDashboard() {
         </div>
 
         <div className="mt-3 grid gap-3 lg:grid-cols-5">
-          <div className="rounded-lg border border-[var(--pf-border)] bg-[var(--pf-surface)] p-4 shadow-sm lg:col-span-3">
+          <div className="min-w-0 rounded-lg border border-[var(--pf-border)] bg-[var(--pf-surface)] p-3 shadow-sm sm:p-4 lg:col-span-3">
             <p className="text-sm font-bold text-[var(--pf-text)]">Vendas por mês</p>
-            <div className="mt-3 flex h-36 items-end gap-2 sm:gap-3">
+            <div className="mt-3 flex h-36 items-end gap-1.5 sm:gap-3">
               {meses.map((m) => (
-                <div key={m.mes} className="flex flex-1 flex-col items-center gap-1">
-                  <span className="text-[10px] font-semibold text-[var(--pf-muted)]">{brl(m.vendas)}</span>
+                <div key={m.mes} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+                  <span className="whitespace-nowrap text-[10px] font-semibold text-[var(--pf-muted)] sm:hidden">{Math.round(m.vendas / 1000)}k</span>
+                  <span className="hidden whitespace-nowrap text-[10px] font-semibold text-[var(--pf-muted)] sm:inline">{brl(m.vendas)}</span>
                   <div
                     className="w-full rounded-t bg-[#118DFF]"
                     style={{ height: `${Math.max(4, (m.vendas / maxMes) * 96)}px` }}
@@ -557,14 +557,14 @@ function SalesDashboard() {
               ))}
             </div>
           </div>
-          <div className="rounded-lg border border-[var(--pf-border)] bg-[var(--pf-surface)] p-4 shadow-sm lg:col-span-2">
+          <div className="min-w-0 rounded-lg border border-[var(--pf-border)] bg-[var(--pf-surface)] p-3 shadow-sm sm:p-4 lg:col-span-2">
             <p className="text-sm font-bold text-[var(--pf-text)]">Participação por canal</p>
             <div className="mt-3 space-y-3">
-              {porCanal.map((c) => (
+              {porCanal.map((c, idx) => (
                 <div key={c.canal}>
                   <div className="flex justify-between text-xs font-semibold text-[var(--pf-text)]">
                     <span>{c.canal}</span>
-                    <span>{Math.round((c.vendas / totalGeral) * 100)}%</span>
+                    <span>{canalPcts[idx]}%</span>
                   </div>
                   <div className="mt-1 h-3 rounded-full bg-neutral-200 dark:bg-white/10">
                     <div
@@ -673,7 +673,7 @@ function ProjectsCarousel() {
           <article
             key={project.name}
             data-project-card
-            className="pf-rise flex w-[82%] shrink-0 snap-start flex-col rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-5 shadow-sm transition hover:shadow-md sm:w-[46%] lg:w-[31.5%]"
+            className="pf-rise flex w-[82%] shrink-0 snap-start flex-col rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-4 shadow-sm transition hover:shadow-md sm:w-[46%] lg:w-[31.5%]"
             style={{ animationDelay: `${i * 70}ms` }}
           >
             <ProjectPreview project={project} />
@@ -684,16 +684,16 @@ function ProjectsCarousel() {
             <p className="mt-1 text-[11px] font-semibold text-[var(--pf-muted)]">
               {project.origin}
             </p>
-            <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[var(--pf-muted)]">
+            <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[var(--pf-muted)]">
               {project.description}
             </p>
-            <div className="mt-3 flex-1 rounded-lg bg-[var(--pf-surface2)] p-2.5 text-xs leading-relaxed text-[var(--pf-muted)]">
-              <p className="line-clamp-3">
+            <div className="mt-2.5 flex-1 rounded-lg bg-[var(--pf-surface2)] p-2.5 text-xs leading-relaxed text-[var(--pf-muted)]">
+              <p className="line-clamp-2">
                 <span className="font-bold text-[var(--pf-text)]">Resultado: </span>
                 {project.result}
               </p>
             </div>
-            <div className="mt-3.5 flex flex-wrap gap-1.5">
+            <div className="mt-3 flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
                 <span
                   key={tech}
@@ -707,16 +707,16 @@ function ProjectsCarousel() {
               type="button"
               onClick={() => setSelected(project)}
               aria-haspopup="dialog"
-              className="mt-4 w-full rounded-lg border border-[var(--pf-border)] px-3 py-2 text-sm font-bold transition hover:bg-[var(--pf-surface2)]"
+              className="mt-3 w-full whitespace-nowrap rounded-lg border border-[var(--pf-border)] px-3 py-2 text-sm font-bold transition hover:bg-[var(--pf-surface2)]"
             >
               Ver estudo de caso →
             </button>
-            <div className="mt-2.5 flex gap-2.5">
+            <div className="mt-2 flex gap-2">
               <a
                 href={project.site}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 rounded-lg px-3 py-2 text-center text-sm font-bold text-white shadow transition hover:brightness-110"
+                className="flex-1 whitespace-nowrap rounded-lg px-3 py-2 text-center text-sm font-bold text-white shadow transition hover:brightness-110"
                 style={{ background: project.accent }}
               >
                 Testar no ar ↗
@@ -725,7 +725,7 @@ function ProjectsCarousel() {
                 href={project.repo}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 rounded-lg border border-[var(--pf-border)] px-3 py-2 text-center text-sm font-bold transition hover:bg-[var(--pf-surface2)]"
+                className="flex-1 whitespace-nowrap rounded-lg border border-[var(--pf-border)] px-3 py-2 text-center text-sm font-bold transition hover:bg-[var(--pf-surface2)]"
               >
                 Código ↗
               </a>
@@ -743,9 +743,10 @@ function ProjectsCarousel() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-dialog-title"
-            className="max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-6 shadow-xl"
+            className="flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
+            <div className="overflow-y-auto p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -824,12 +825,13 @@ function ProjectsCarousel() {
               ))}
             </div>
 
-            <div className="mt-6 flex gap-2.5">
+            </div>
+            <div className="flex shrink-0 gap-2.5 border-t border-[var(--pf-border)] bg-[var(--pf-surface)] px-6 py-4">
               <a
                 href={selected.site}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 rounded-lg px-3 py-2.5 text-center text-sm font-bold text-white shadow transition hover:brightness-110"
+                className="flex-1 whitespace-nowrap rounded-lg px-3 py-2.5 text-center text-sm font-bold text-white shadow transition hover:brightness-110"
                 style={{ background: selected.accent }}
               >
                 Testar no ar ↗
@@ -838,7 +840,7 @@ function ProjectsCarousel() {
                 href={selected.repo}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 rounded-lg border border-[var(--pf-border)] px-3 py-2.5 text-center text-sm font-bold transition hover:bg-[var(--pf-surface2)]"
+                className="flex-1 whitespace-nowrap rounded-lg border border-[var(--pf-border)] px-3 py-2.5 text-center text-sm font-bold transition hover:bg-[var(--pf-surface2)]"
               >
                 Ver código no GitHub ↗
               </a>
@@ -960,7 +962,7 @@ export default function App() {
           aria-hidden
           className="pointer-events-none absolute -bottom-40 left-[-10%] h-80 w-80 rounded-full bg-[#2563EB]/15 blur-3xl"
         />
-        <div className="relative mx-auto w-full max-w-5xl px-5 pb-8 pt-10 sm:pb-10 sm:pt-14">
+        <div className="relative mx-auto w-full max-w-5xl px-5 pb-6 pt-6 sm:pb-8 sm:pt-8">
           <div className="pf-rise flex items-center gap-4">
             <img
               src={FOTO}
@@ -977,14 +979,14 @@ export default function App() {
                 Em busca de estágio em TI ou Dados
               </p>
               <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-500" />
+                <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
                 Disponível para estágio presencial (Suzano/SP e região), híbrido ou remoto · início imediato
               </p>
             </div>
           </div>
 
           <h1
-            className="pf-rise mt-8 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl"
+            className="pf-rise mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl"
             style={{ animationDelay: '60ms' }}
           >
             Guilherme Broggio Sousa
@@ -996,14 +998,14 @@ export default function App() {
             Dados, suporte técnico e sistemas web
           </p>
           <p
-            className="pf-rise mt-5 max-w-2xl text-base leading-relaxed text-[var(--pf-muted)] sm:text-lg"
+            className="pf-rise mt-3 max-w-2xl text-base leading-relaxed text-[var(--pf-muted)] sm:text-lg"
             style={{ animationDelay: '180ms' }}
           >
             Estudante de Análise e Desenvolvimento de Sistemas na UMC, em busca de estágio em TI ou Dados. Transformo rotinas reais de suporte, operações e dados em dashboards e sistemas web no ar — usando Power BI, Python, React, TypeScript e Supabase.
           </p>
 
           <div
-            className="pf-rise mt-8 flex flex-wrap gap-3"
+            className="pf-rise mt-5 flex flex-wrap gap-3"
             style={{ animationDelay: '240ms' }}
           >
             <a
@@ -1045,7 +1047,7 @@ export default function App() {
 
           {/* resumo em números — assinatura visual de dashboard */}
           <div
-            className="pf-rise mt-8 overflow-hidden rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface2)] shadow-sm"
+            className="pf-rise mt-6 overflow-hidden rounded-xl border border-[var(--pf-border)] bg-[var(--pf-surface2)] shadow-sm"
             style={{ animationDelay: '320ms' }}
             aria-label="Resumo em números"
           >
@@ -1056,8 +1058,8 @@ export default function App() {
             <div className="grid grid-cols-3 gap-2 p-2 sm:gap-3 sm:p-3">
               {[
                 { valor: '7', rotulo: 'projetos publicados' },
-                { valor: '3', rotulo: 'experiências profissionais' },
-                { valor: '285', rotulo: 'lições no FluentIA' }
+                { valor: '4', rotulo: 'dashboards Power BI' },
+                { valor: '3', rotulo: 'experiências profissionais' }
               ].map((kpi) => (
                 <div
                   key={kpi.rotulo}
@@ -1093,8 +1095,7 @@ export default function App() {
         subtitle="Relatório estilo Power BI com segmentadores que filtram os visuais, como os que uso para acompanhar vendas em marketplaces. Dados demonstrativos."
         compact
       >
-        <SalesDashboard />
-        <div className="pf-rise mt-6 rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-6 shadow-sm sm:p-8">
+        <div className="pf-rise mb-6 rounded-2xl border border-[var(--pf-border)] bg-[var(--pf-surface)] p-6 shadow-sm sm:p-8">
           <h3 className="text-lg font-bold text-[var(--pf-text)]">Dashboards Power BI — minha rotina na Nadir</h3>
           <p className="mt-2 leading-relaxed text-[var(--pf-muted)]">
             Na Nadir, eu construía relatórios em Power BI para acompanhar o estoque de insumos de produção, os
@@ -1104,11 +1105,12 @@ export default function App() {
           </p>
           <a
             href="power-bi/"
-            className="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--pf-accent,#2563eb)] px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90"
+            className="mt-4 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[var(--pf-accent,#2563eb)] px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90"
           >
             Abrir os dashboards Power BI ↗
           </a>
         </div>
+        <SalesDashboard />
       </Section>
 
       {/* sobre */}
@@ -1142,7 +1144,7 @@ export default function App() {
                 {group.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-full bg-[var(--pf-surface2)] px-3 py-1.5 text-sm font-semibold text-[var(--pf-text)]"
+                    className="whitespace-nowrap rounded-full bg-[var(--pf-surface2)] px-2.5 py-1 text-xs font-semibold text-[var(--pf-text)] sm:text-sm"
                   >
                     {skill}
                   </span>

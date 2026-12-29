@@ -55,11 +55,11 @@ Publicado no **GitHub Pages** em https://morgadoxss.github.io/portfolio/ a parti
 ```
 portfolio/
 ├── index.html          # título, fontes e tema inicial
+├── public/prints/      # prints reais dos 7 projetos (carregados sob demanda)
 ├── src/
 │   ├── App.tsx         # hero, estudos de caso, dashboard, sobre, habilidades, experiência, formação
 │   ├── assets.ts       # foto e helper de download do currículo
 │   ├── curriculo.ts    # currículo PDF embutido (carregamento sob demanda)
-│   ├── prints.ts       # prints reais dos 7 projetos
 │   ├── index.css       # tokens de cor (claro/escuro) e animações
 │   └── main.tsx
 ├── package.json
