@@ -10,28 +10,27 @@ Este repositório é o código do meu portfólio, onde reúno quem sou, minhas
 habilidades, minha experiência profissional e os projetos que construí e
 coloquei no ar, com link direto para cada site e para o código no GitHub.
 
-**Site:** https://portfolio-3wo6.onrender.com
+**No ar, testável agora (GitHub Pages):** https://morgadoxss.github.io/portfolio/
 
 ## Projetos em destaque
 
-| Projeto | O que é | Site |
+| Projeto | Problema resolvido | Site (no ar) |
 | --- | --- | --- |
-| **VagaCerta** | Adaptação de currículo com IA e busca de vagas | https://vagacerta-preview.onrender.com |
-| **Tá Barato?** | Comparação e monitoramento de preços com alertas | https://monitor-de-precos-k6j7.onrender.com |
-| **HelpDesk Pro** | Chamados de suporte com SLA e dashboard estilo Power BI | https://helpdesk-pro-t2xi.onrender.com |
-| **Gestão de Estoque** | Compras, estoque, expedição e notas fiscais de entrada | https://gestao-de-estoque-2pc6.onrender.com |
-| **Controle Financeiro** | Finanças pessoais em Python (FastAPI + SQLite) com dashboard | https://controle-financeiro-yipv.onrender.com |
-| **AutoPrime Veículos** | Concessionária full-stack: React/TypeScript + Python + SQL | https://concessionaria-971d.onrender.com |
+| **VagaCerta** | Adaptação de currículo com IA automática, vagas reais e alertas por e-mail (Supabase) | https://morgadoxss.github.io/vagacerta-preview/ |
+| **FluentIA** | Inglês e espanhol para brasileiros: 285 lições, duas vozes e tutor de IA (Supabase) | https://morgadoxss.github.io/fluentia/ |
+| **Gestão de Estoque** | Rotina real da Nadir: compras, estoque, expedição e NFs com dashboard estilo Power BI | https://morgadoxss.github.io/gestao-de-estoque/ |
+| **HelpDesk Pro** | Rotina real da Sniper: chamados sem prioridade viram fila com SLA e métricas | https://morgadoxss.github.io/helpdesk-pro/ |
+| **Tá Barato?** | Comparação de preços entre lojas, histórico em gráfico e alertas de queda | https://morgadoxss.github.io/monitor-de-precos/ |
+| **Controle Financeiro** | Receitas, despesas, meta mensal e exportação CSV em Python (FastAPI + SQLite) | https://morgadoxss.github.io/controle-financeiro/ |
+| **AutoPrime Veículos** | Projeto da UMC refeito full-stack: React/TS + Python/FastAPI + SQL | https://morgadoxss.github.io/concessionaria/ |
 
-Cada projeto nasceu da minha rotina real de trabalho ou dos estudos: suporte
-técnico, estoque e notas fiscais, vendas em marketplaces e o projeto de
-concessionária da faculdade.
+Cada projeto traz estudo de caso completo (*Problema → O que eu fiz → Resultado*), print real e link direto para testar no GitHub Pages e inspecionar o código.
 
 ## Tecnologias que uso
 
-- **Dados & BI:** Power BI, Dashboards, Power Query, Excel, SQL
-- **Desenvolvimento:** Python, Java, C++, React, TypeScript, Node
-- **Sistemas & ERPs:** Office 365, SAP, JDE Edwards, Bling
+- **Dados & BI:** Power BI, Dashboards, Power Query, Excel, SQL, PostgreSQL
+- **Desenvolvimento:** Python, React, TypeScript, Node, APIs REST, Java, C++
+- **Cloud & Sistemas:** Supabase, Git/GitHub, Office 365, SAP, JDE Edwards, Bling
 
 ## Stack deste site
 
@@ -47,21 +46,20 @@ npm run dev     # desenvolvimento em http://localhost:5173
 npm run build   # gera a pasta dist/
 ```
 
-## Publicação (Render)
+## Publicação (GitHub Pages)
 
-Publico como **Static Site** no Render: o `render.yaml` roda
-`npm install && npm run build` e serve a pasta `dist/`, sem precisar de
-servidor nem de plano pago.
+Publicado no **GitHub Pages** em https://morgadoxss.github.io/portfolio/ a partir do build estático (`dist/`) na branch `gh-pages`.
 
 ## Estrutura
 
 ```
 portfolio/
 ├── index.html          # título, fontes e tema inicial
-├── render.yaml         # publicação como Static Site no Render
 ├── src/
-│   ├── App.tsx         # hero, projetos, dashboard, sobre, habilidades, experiência, formação
-│   ├── assets.ts       # foto e currículo embutidos
+│   ├── App.tsx         # hero, estudos de caso, dashboard, sobre, habilidades, experiência, formação
+│   ├── assets.ts       # foto e helper de download do currículo
+│   ├── curriculo.ts    # currículo PDF embutido (carregamento sob demanda)
+│   ├── prints.ts       # prints reais dos 7 projetos
 │   ├── index.css       # tokens de cor (claro/escuro) e animações
 │   └── main.tsx
 ├── package.json
@@ -73,6 +71,6 @@ portfolio/
 - **E-mail:** guibroggio@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/guilherme-broggio-de-sousa-65332a324
 - **GitHub:** https://github.com/Morgadoxss
-- **Portfólio:** https://portfolio-3wo6.onrender.com
+- **Portfólio:** https://morgadoxss.github.io/portfolio/
 
-Disponível para estágio presencial em Suzano/SP e região, com início imediato.
+Disponível para estágio presencial (Suzano/SP e região), híbrido ou remoto, com início imediato.

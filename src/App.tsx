@@ -45,9 +45,11 @@ type ProjectCategory = 'ia' | 'dados' | 'python'
 type Project = {
   name: string
   tagline: string
+  origin: string
   description: string
   problem: string
   did: string
+  result: string
   highlights: string[]
   stack: string[]
   category: ProjectCategory
@@ -68,12 +70,15 @@ const PROJECTS: Project[] = [
   {
     name: 'VagaCerta',
     tagline: 'Currículo com IA e busca de vagas',
+    origin: 'Projeto autoral · GitHub Pages + Supabase',
     description:
-      'Adapta o currículo para cada vaga com inteligência artificial, mostra a aderência da candidatura e reúne vagas para buscar e se candidatar em um só lugar.',
+      'Adapta o currículo para cada vaga com IA automática, mede a aderência da candidatura e reúne busca de vagas reais e alertas por e-mail — no ar via GitHub Pages + Supabase.',
     problem:
-      'Adaptar o currículo para cada vaga leva tempo, e as vagas ficam espalhadas em vários sites. Sem ajustar o currículo, a candidatura perde aderência logo na triagem.',
+      'Adaptar o currículo para cada vaga consome tempo e as oportunidades ficam espalhadas em vários portais. Sem ajustar o conteúdo à descrição da vaga, a candidatura perde aderência logo na triagem.',
     did:
-      'Construí uma plataforma que lê o currículo, adapta o conteúdo para a descrição da vaga com IA, mostra a aderência e reúne busca de vagas, alertas e candidaturas em um só lugar — com login e dados isolados no Supabase.',
+      'Construí a plataforma em React, TypeScript e Supabase (Auth, Postgres com RLS e Edge Functions) com adaptação automática de currículo por IA, prévia fiel ao PDF, busca de vagas reais (incluindo PCD), treino de entrevista e alertas por e-mail.',
+    result:
+      'No ar no GitHub Pages com backend serverless no Supabase, testável agora sem servidor dormindo: importa currículo, adapta com IA automática e envia alertas de vagas com dados isolados por conta (RLS).',
     highlights: [
       'Currículo adaptado com IA e prévia fiel ao PDF',
       'Busca de vagas reais com filtros, incluindo vagas PCD e tipo de deficiência',
@@ -90,12 +95,15 @@ const PROJECTS: Project[] = [
   {
     name: 'FluentIA',
     tagline: 'Inglês e espanhol para brasileiros',
+    origin: 'Projeto autoral · GitHub Pages + Supabase',
     description:
-      'Plataforma de inglês e espanhol feita para brasileiros: 285 lições em trilha por nível, do A1 ao Nativo+, com áudio natural em duas vozes, tutor de IA que corrige vícios de brasileiro, pronúncia avaliada pelo microfone, revisão espaçada e prova de saída por nível.',
+      'Plataforma de inglês e espanhol para brasileiros: 285 lições do A1 ao Nativo+, áudio natural em duas vozes, tutor de IA, pronúncia pelo microfone, revisão espaçada e prova de saída.',
     problem:
-      'Aplicativo de idioma genérico não corrige o erro típico de quem fala português, promete fluência rápida e deixa o aluno clicando sem falar de verdade.',
+      'Apps genéricos de idioma não corrigem os vícios típicos de quem fala português, prometem fluência rápida e mantêm o aluno clicando em exercícios isolados sem praticar fala real.',
     did:
-      'Construí uma plataforma completa em JavaScript puro, com trilha estruturada por nível nos dois idiomas, gramática em português com as armadilhas clássicas de brasileiro, diálogo para ouvir antes de ler, ditado, escrita livre e fala espontânea em cada lição — com conta individual e progresso que retoma exatamente onde cada pessoa parou.',
+      'Desenvolvi em JavaScript puro a trilha por nível em inglês (185 lições) e espanhol (100 lições), com gramática em PT-BR voltada às armadilhas de brasileiros, áudio natural em duas vozes, ditado, avaliação de pronúncia pelo microfone, tutor de IA (Modo Dante) e revisão espaçada sincronizada no Supabase.',
+    result:
+      '285 lições completas publicadas no GitHub Pages (30 capítulos de inglês e 20 de espanhol), testáveis agora em modo visitante ou conta própria com progresso salvo e correção por IA.',
     highlights: [
       '285 lições: 185 de inglês e 100 de espanhol, do A1 ao Nativo+',
       'Áudio natural em duas vozes, feminina e masculina, em todas as lições',
@@ -112,12 +120,15 @@ const PROJECTS: Project[] = [
   {
     name: 'Gestão de Estoque',
     tagline: 'Compras, estoque e notas fiscais',
+    origin: 'Origem: rotina na Nadir',
     description:
-      'Controle de compras, recebimento, estoque, expedição e levantamento de notas fiscais de entrada, com dashboard de indicadores em estilo Power BI. Inspirado na rotina de uma indústria de vidro.',
+      'Controle de compras, recebimento, estoque, expedição e notas fiscais de entrada, com dashboard de indicadores estilo Power BI. Baseado na minha rotina real na indústria de vidro (Nadir).',
     problem:
-      'Na rotina industrial que vivi, compras de insumos, recebimento, estoque, expedição e notas fiscais de entrada precisavam bater — qualquer divergência travava o setor.',
+      'Na minha rotina como assistente administrativo na Nadir (indústria de vidro), compras de insumos, recebimento, estoque, expedição e notas fiscais de entrada precisavam bater — qualquer divergência em planilha solta travava o setor.',
     did:
-      'Transformei essa rotina em sistema: controle de compras, entrada e saída de estoque, expedição e levantamento de notas fiscais de entrada, com indicadores para enxergar o estoque sem planilha solta.',
+      'Transformei esse fluxo em sistema web (React, TypeScript e Node) unindo matérias-primas, embalagens e produtos acabados, pedidos de compra, movimentações, notas fiscais e dashboard estilo Power BI com segmentadores e cross-filtering.',
+    result:
+      'Fluxo de compras a expedição centralizado e no ar no GitHub Pages, testável agora sem login, com KPIs de valor em estoque, alertas de mínimo e movimentação dos últimos 14 dias.',
     highlights: [
       'Compras de insumos e controle de estoque',
       'Recebimento, expedição e notas fiscais de entrada',
@@ -134,12 +145,15 @@ const PROJECTS: Project[] = [
   {
     name: 'HelpDesk Pro',
     tagline: 'Chamados de suporte com SLA',
+    origin: 'Origem: rotina na Sniper',
     description:
-      'Sistema de chamados de suporte técnico com prioridades, prazos de SLA, histórico de atendimento e dashboard de indicadores em estilo Power BI. Inspirado na rotina real de service desk.',
+      'Sistema de chamados de suporte técnico com triagem, prioridades, prazos de SLA, timeline de atendimento e dashboard estilo Power BI. Nasceu da minha rotina real na Sniper.',
     problem:
-      'No suporte técnico, chamado sem prioridade e sem prazo vira bagunça: o urgente espera atrás do simples e ninguém sabe o que está atrasado.',
+      'Na minha rotina como assistente técnico na Sniper, chamados sem prioridade e sem prazo viravam fila desorganizada: demandas urgentes esperavam atrás de pedidos simples e ninguém via o que estava atrasado.',
     did:
-      'A partir da minha experiência como assistente técnico, desenvolvi um sistema de chamados com prioridades, prazos de SLA, histórico de atendimento e indicadores para acompanhar a fila.',
+      'Modelei um service desk completo (React, TypeScript e Node) com abertura numerada de chamados, SLA automático por prioridade (4h, 8h, 24h e 72h), atribuição de técnicos, timeline com soluções e dashboard estilo Power BI com gauge de meta de 90% de SLA.',
+    result:
+      'Central de suporte no ar no GitHub Pages, pronta para testar abertura, triagem, resolução e métricas de SLA/backlog em tempo real, demonstrando organização de atendimento N1/N2.',
     highlights: [
       'Chamados com prioridade, status e prazo de SLA',
       'Histórico e comentários em cada atendimento',
@@ -156,12 +170,15 @@ const PROJECTS: Project[] = [
   {
     name: 'Tá Barato?',
     tagline: 'Comparação e monitoramento de preços',
+    origin: 'Projeto autoral · GitHub Pages',
     description:
-      'Compara preços entre lojas, acompanha o histórico de cada produto e avisa quando o preço cai — feito para não perder promoção.',
+      'Comparador e monitor de preços entre Amazon, Americanas e Carrefour, com histórico em gráfico, selo de menor preço e alertas de queda quando o produto atinge o valor-alvo.',
     problem:
-      'O mesmo produto muda de preço de uma loja para outra, e promoção boa some rápido. Conferir loja por loja, todo dia, não funciona.',
+      'O mesmo eletrônico muda de preço entre lojas e promoções boas somem rápido; conferir Amazon, Americanas e Carrefour manualmente todo dia não funciona.',
     did:
-      'Criei um comparador que reúne ofertas de eletrônicos e outros produtos, acompanha o histórico de preço e avisa quando o valor cai, para comprar na hora certa.',
+      'Criei um comparador e monitor de preços (React, TypeScript e Node) que consulta múltiplas lojas, destaca o menor preço, registra o histórico em gráfico e dispara alerta no site ao atingir o preço-alvo.',
+    result:
+      'Comparador no ar no GitHub Pages, testável agora para pesquisar produtos, acompanhar histórico de variação e configurar alertas de oferta em uma única tela.',
     highlights: [
       'Comparação de preços entre Amazon, Americanas e Carrefour',
       'Histórico de preço de cada produto',
@@ -178,12 +195,15 @@ const PROJECTS: Project[] = [
   {
     name: 'Controle Financeiro',
     tagline: 'Finanças pessoais em Python',
+    origin: 'Projeto autoral · Python + Dashboard',
     description:
-      'Controle de receitas e despesas com saldo do mês, meta de economia, despesas por categoria e evolução de 6 meses em dashboard estilo Power BI. Backend em Python com FastAPI e SQLite, exportação em CSV.',
+      'Controle de receitas e despesas com saldo, meta mensal de economia, gastos por categoria, evolução de 6 meses em dashboard estilo Power BI e exportação em CSV. Back-end em Python (FastAPI + SQLite).',
     problem:
-      'Sem registrar receitas e despesas, o dinheiro do mês some sem a gente saber para onde foi — e guardar uma meta de economia fica só na intenção.',
+      'Sem registrar receitas e despesas de forma estruturada, o dinheiro do mês some sem visibilidade por categoria e a meta de economia fica só na intenção.',
     did:
-      'Desenvolvi em Python uma aplicação para lançar receitas e despesas, acompanhar saldo e meta do mês, ver gastos por categoria e a evolução dos últimos meses, com exportação para planilha.',
+      'Desenvolvi em Python uma API REST (FastAPI + SQLite) com dashboard estilo Power BI contendo segmentador mensal, KPIs, barra de meta, gráficos por categoria e evolução de 6 meses, mais exportação em CSV compatível com Excel.',
+    result:
+      'Aplicação financeira no ar no GitHub Pages para testar lançamentos, filtros por mês/categoria e exportação de CSV pronto para análise no Excel ou Power BI.',
     highlights: [
       'Receitas, despesas, saldo e meta de economia do mês',
       'Despesas por categoria e evolução de 6 meses',
@@ -200,12 +220,15 @@ const PROJECTS: Project[] = [
   {
     name: 'AutoPrime Veículos',
     tagline: 'Concessionária full-stack',
+    origin: 'Origem: projeto de ADS na UMC',
     description:
-      'Site de concessionária refeito de um projeto da faculdade: catálogo com filtros, simulador de financiamento, agendamento de test drive e controle de estoque. Front em React e TypeScript, back-end em Python com FastAPI e banco SQL.',
+      'Concessionária full-stack refeita a partir de um projeto da faculdade (UMC): catálogo com filtros, simulador de financiamento, agendamento de test drive e gestão de estoque em React/TS + Python/FastAPI + SQL.',
     problem:
-      'Um projeto de concessionária da faculdade precisava virar um site completo de verdade: catálogo navegável, financiamento calculado e test drive agendado, não só telas paradas.',
+      'Um projeto de concessionária da faculdade (ADS/UMC) era apenas um conjunto de telas estáticas, sem filtragem combinável, simulação de financiamento, persistência SQL ou gestão de estoque.',
     did:
-      'Refiz o projeto de forma full-stack, com front em React e TypeScript e back-end em Python com banco SQL, ligando catálogo, estoque e agendamento no mesmo sistema.',
+      'Refiz o sistema de forma full-stack: front-end em React + TypeScript (catálogo, filtros, simulador de financiamento e agendamento de test drive) integrado a back-end em Python/FastAPI e banco SQL (SQLite).',
+    result:
+      'Concessionária interativa no ar no GitHub Pages, testável agora no catálogo, simulador e estoque — comprovando integração full-stack entre React/TypeScript, Python e SQL.',
     highlights: [
       'Catálogo de veículos com filtros e estoque',
       'Simulador de financiamento',
@@ -368,6 +391,10 @@ function ProjectPreview({ project }: { project: Project }) {
           <span className="h-2 w-2 rounded-full bg-[#107C10]" />
           <span className="ml-2 truncate text-[10px] font-semibold text-neutral-500">
             {project.site.replace('https://', '')}
+          </span>
+          <span className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            No ar · testável
           </span>
         </div>
         <img
@@ -653,9 +680,18 @@ function ProjectsCarousel() {
             <p className="mt-0.5 text-sm font-bold" style={{ color: project.accent }}>
               {project.tagline}
             </p>
-            <p className="mt-2.5 line-clamp-4 flex-1 text-sm leading-relaxed text-[var(--pf-muted)]">
+            <p className="mt-1 text-[11px] font-semibold text-[var(--pf-muted)]">
+              {project.origin}
+            </p>
+            <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[var(--pf-muted)]">
               {project.description}
             </p>
+            <div className="mt-3 flex-1 rounded-lg bg-[var(--pf-surface2)] p-2.5 text-xs leading-relaxed text-[var(--pf-muted)]">
+              <p className="line-clamp-3">
+                <span className="font-bold text-[var(--pf-text)]">Resultado: </span>
+                {project.result}
+              </p>
+            </div>
             <div className="mt-3.5 flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
                 <span
@@ -672,7 +708,7 @@ function ProjectsCarousel() {
               aria-haspopup="dialog"
               className="mt-4 w-full rounded-lg border border-[var(--pf-border)] px-3 py-2 text-sm font-bold transition hover:bg-[var(--pf-surface2)]"
             >
-              Ver detalhes do projeto
+              Ver estudo de caso →
             </button>
             <div className="mt-2.5 flex gap-2.5">
               <a
@@ -682,7 +718,7 @@ function ProjectsCarousel() {
                 className="flex-1 rounded-lg px-3 py-2 text-center text-sm font-bold text-white shadow transition hover:brightness-110"
                 style={{ background: project.accent }}
               >
-                Abrir site ↗
+                Testar no ar ↗
               </a>
               <a
                 href={project.repo}
@@ -711,9 +747,18 @@ function ProjectsCarousel() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    No ar · testável agora
+                  </span>
+                  <span className="text-[11px] font-semibold text-[var(--pf-muted)]">
+                    {selected.origin}
+                  </span>
+                </div>
                 <h3
                   id="project-dialog-title"
-                  className="text-2xl font-extrabold tracking-tight"
+                  className="mt-2 text-2xl font-extrabold tracking-tight"
                 >
                   {selected.name}
                 </h3>
@@ -732,16 +777,29 @@ function ProjectsCarousel() {
             </div>
 
             <h4 className="mt-6 text-sm font-extrabold uppercase tracking-wide text-[var(--pf-muted)]">
-              O problema
+              1. O problema
             </h4>
             <p className="mt-1.5 leading-relaxed text-[var(--pf-muted)]">{selected.problem}</p>
 
             <h4 className="mt-5 text-sm font-extrabold uppercase tracking-wide text-[var(--pf-muted)]">
-              O que eu fiz
+              2. O que eu fiz
             </h4>
             <p className="mt-1.5 leading-relaxed text-[var(--pf-muted)]">{selected.did}</p>
 
-            <ul className="mt-4 space-y-1.5 text-[var(--pf-muted)]">
+            <h4 className="mt-5 text-sm font-extrabold uppercase tracking-wide text-[var(--pf-muted)]">
+              3. O resultado
+            </h4>
+            <p
+              className="mt-1.5 border-l-2 pl-3 leading-relaxed text-[var(--pf-text)]"
+              style={{ borderColor: selected.accent }}
+            >
+              {selected.result}
+            </p>
+
+            <h4 className="mt-5 text-sm font-extrabold uppercase tracking-wide text-[var(--pf-muted)]">
+              Destaques
+            </h4>
+            <ul className="mt-2 space-y-1.5 text-[var(--pf-muted)]">
               {selected.highlights.map((item) => (
                 <li key={item} className="flex gap-2">
                   <span
@@ -773,7 +831,7 @@ function ProjectsCarousel() {
                 className="flex-1 rounded-lg px-3 py-2.5 text-center text-sm font-bold text-white shadow transition hover:brightness-110"
                 style={{ background: selected.accent }}
               >
-                Abrir site ↗
+                Testar no ar ↗
               </a>
               <a
                 href={selected.repo}
@@ -1021,7 +1079,7 @@ export default function App() {
       <Section
         id="projetos"
         title="Projetos"
-        subtitle="Sistemas completos, no ar e com código aberto no GitHub. Abra, teste e veja funcionando."
+        subtitle="7 sistemas no ar pelo GitHub Pages, testáveis agora — cada um com estudo de caso (problema, solução e resultado) e código aberto no GitHub."
         compact
       >
         <ProjectsCarousel />
