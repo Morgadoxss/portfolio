@@ -27,7 +27,11 @@
         padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
       button{font:inherit; cursor:pointer; min-height:36px}
-      .wrap{max-width:1280px; margin:0 auto; padding:28px 20px 56px}
+      .wrap{max-width:1280px; margin:0 auto; padding:22px 20px 56px}
+      .topnav{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid var(--line); font-size:14px}
+      .topnav a{color:var(--accent); text-decoration:none; font-weight:600}
+      .topnav a:hover{text-decoration:underline}
+      .topnav .back,.topnav .ext{display:flex; gap:14px}
 
       /* ---------- Cabeçalho do estudo de caso ---------- */
       .kicker{font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); margin:0 0 6px}
@@ -100,7 +104,7 @@
 
       .kpis{grid-template-columns:repeat(4,1fr); margin-bottom:10px}
       .kpi .label{font-size:13px; color:var(--visual-muted); margin:0}
-      .kpi .value{font-size:clamp(26px,3.4vw,38px); font-weight:700; line-height:1.15; margin:2px 0}
+      .kpi .value{font-size:clamp(20px,3vw,36px); font-weight:700; line-height:1.15; margin:2px 0; white-space:nowrap}
       .kpi .sub{font-size:13px; color:var(--visual-muted); margin:0}
       .kpi.alert .value{color:var(--red)}
 
@@ -110,6 +114,11 @@
       .legend{display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--visual-muted); margin-top:8px}
       .legend .sw{display:inline-block; width:12px; height:12px; margin-right:5px; vertical-align:-1px}
       .legend .ln{display:inline-block; width:16px; height:3px; margin-right:5px; vertical-align:middle}
+      .combo-tip{margin:6px 0 0; font-size:12.5px; color:var(--visual-muted); min-height:19px}
+      .table-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
+      .table-head h3{margin:0}
+      .btn-csv{border:1px solid #c8c6c4; background:#fff; color:var(--visual-ink); font-size:12.5px; font-weight:600; padding:4px 10px; border-radius:2px; min-height:30px}
+      .btn-csv:hover{background:#f3f2f1}
 
       /* Barras horizontais clicáveis (cross-filter) */
       .hbars{display:grid; gap:6px}
@@ -177,6 +186,9 @@
       .build p{margin:0 0 12px; font-size:15px; max-width:88ch}
       .chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; padding:0; list-style:none}
       .chips li{font-size:13px; font-weight:600; border:1px solid #c8c6c4; padding:4px 12px; border-radius:999px}
+      .model-meta{font-size:13.5px; background:#f8f8f7; border:1px solid var(--visual-line); border-left:3px solid var(--blue); padding:10px 12px; margin:0 0 12px; font-family:Consolas,"Cascadia Mono",monospace; overflow-wrap:anywhere}
+      .code-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+      .code-label{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--visual-muted); margin:0 0 6px}
       pre.dax{
         margin:0; background:#f3f2f1; border:1px solid var(--visual-line); padding:14px 16px;
         font-family:Consolas,"Cascadia Mono",monospace; font-size:13.5px; line-height:1.55;
@@ -184,6 +196,9 @@
       }
       footer{margin-top:34px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:14px}
       footer p{margin:0}
+      footer .footer-links{display:flex; flex-wrap:wrap; gap:14px; margin-top:8px}
+      footer a{color:var(--accent); text-decoration:none; font-weight:600}
+      footer a:hover{text-decoration:underline}
 
       @media (max-width:1100px){
         .charts.three{grid-template-columns:1fr 1fr}
@@ -191,12 +206,13 @@
       @media (max-width:960px){
         .slicers,.slicers.three{grid-template-columns:1fr 1fr}
         .charts,.charts.equal,.charts.three{grid-template-columns:1fr}
-        .case{grid-template-columns:1fr}
+        .case,.code-grid{grid-template-columns:1fr}
       }
       @media (max-width:640px){
         .wrap{padding:20px 12px 48px}
         .canvas{padding:8px}
         .kpis{grid-template-columns:1fr 1fr}
+        .kpi .value{font-size:clamp(18px,5vw,24px)}
         .slicers,.slicers.three{grid-template-columns:1fr}
         .tab{flex:1 1 100%; text-align:left}
         table, tbody, tr, td{display:block; width:100%}
@@ -209,7 +225,7 @@
         .stacked .col .total{font-size:11px}
       }
       @media print{
-        .tabs,.clear,.cross-note{display:none}
+        .tabs,.clear,.cross-note,.topnav,.btn-csv,.combo-tip{display:none}
         .panel[hidden]{display:block}
         body{background:#fff}
       }
@@ -217,6 +233,13 @@
   </head>
   <body>
     <main class="wrap">
+      <nav class="topnav" aria-label="Navegação">
+        <a class="back" href="../">← Voltar ao portfólio</a>
+        <div class="ext">
+          <a href="https://github.com/Morgadoxss" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/guilherme-broggio-de-sousa-65332a324" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </div>
+      </nav>
       <p class="kicker">Power BI · Estudo de caso</p>
       <h1>Dashboards que eu construía na Nadir</h1>
       <p class="byline"><strong>Guilherme Broggio Sousa</strong> — projetos de Power BI do meu período na Nadir</p>
@@ -288,6 +311,7 @@
             <div class="visual">
               <h3>Compras × consumo por mês <span class="hint">(valor · clique num mês para filtrar)</span></h3>
               <div id="p1-combo"></div>
+              <p class="combo-tip" id="p1-combo-tip" aria-live="polite">Passe o mouse ou clique num mês para detalhar e filtrar.</p>
               <div class="legend">
                 <span><span class="sw" style="background:var(--blue)"></span>Compras</span>
                 <span><span class="ln" style="background:var(--orange)"></span>Consumo</span>
@@ -319,7 +343,7 @@
 
           <div class="grid">
             <div class="visual">
-              <h3>Itens que pedem ação <span class="hint">(menor cobertura primeiro)</span></h3>
+              <div class="table-head"><h3>Itens que pedem ação <span class="hint">(menor cobertura primeiro)</span></h3><button type="button" class="btn-csv" data-csv="prod">Exportar CSV</button></div>
               <table>
                 <thead><tr>
                   <th>Item</th><th>Categoria</th><th>Almox.</th>
@@ -347,18 +371,37 @@
         </div>
 
         <div class="build">
-          <h3>Como eu construo esse tipo de relatório</h3>
+          <h3>Como eu construo esse relatório</h3>
           <ul class="chips">
-            <li>Power Query</li><li>Modelo com tabelas de fato e dimensão</li><li>Medidas DAX</li><li>Segmentadores</li><li>Interações entre visuais</li><li>Formatação condicional</li>
+            <li>Power Query (M)</li><li>Esquema estrela</li><li>Medidas DAX</li><li>Segmentadores</li><li>Interações entre visuais</li><li>Formatação condicional</li>
           </ul>
+          <div class="model-meta">Modelo estrela: fMovimentacoes (N) ──► (1) dItens · (1) dCalendario · (1) dAlmoxarifados</div>
           <p>Trato e padronizo as bases no Power Query antes de relacionar as tabelas do modelo, e deixo as regras de negócio em medidas DAX — assim elas recalculam a cada segmentador e a cada clique num gráfico:</p>
-          <pre class="dax">Cobertura (dias) =
-DIVIDE ( [Saldo atual], [Consumo médio diário] )
+          <div class="code-grid">
+            <div>
+              <p class="code-label">Medidas DAX</p>
+              <pre class="dax">Cobertura (dias) =
+DIVIDE ( [Saldo atual], [Consumo médio diário], 0 )
 
 Itens abaixo do mínimo =
 COUNTROWS (
-    FILTER ( Itens, Itens[Saldo atual] &lt; Itens[Estoque mínimo] )
+    FILTER ( dItens, [Saldo atual] &lt; dItens[Estoque mínimo] )
 )</pre>
+            </div>
+            <div>
+              <p class="code-label">Power Query (M)</p>
+              <pre class="dax">let
+    Fonte = Excel.Workbook(File.Contents("mov.xlsx"), null, true),
+    Tipado = Table.TransformColumnTypes(
+        Fonte{[Name="Base"]}[Data],
+        {{"Data", type date}, {"Saldo", type number},
+         {"Consumo", type number}, {"CustoUnitario", Currency.Type}}
+    ),
+    SemNulos = Table.SelectRows(Tipado, each [Data] &lt;&gt; null)
+in
+    SemNulos</pre>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -421,6 +464,7 @@ COUNTROWS (
             <div class="visual">
               <h3>Compras × consumo por mês <span class="hint">(valor · clique num mês para filtrar)</span></h3>
               <div id="p2-combo"></div>
+              <p class="combo-tip" id="p2-combo-tip" aria-live="polite">Passe o mouse ou clique num mês para detalhar e filtrar.</p>
               <div class="legend">
                 <span><span class="sw" style="background:var(--blue)"></span>Compras</span>
                 <span><span class="ln" style="background:var(--orange)"></span>Consumo</span>
@@ -452,7 +496,7 @@ COUNTROWS (
 
           <div class="grid">
             <div class="visual">
-              <h3>Itens que pedem ação <span class="hint">(menor cobertura primeiro)</span></h3>
+              <div class="table-head"><h3>Itens que pedem ação <span class="hint">(menor cobertura primeiro)</span></h3><button type="button" class="btn-csv" data-csv="materiais">Exportar CSV</button></div>
               <table>
                 <thead><tr>
                   <th>Item</th><th>Categoria</th><th>Almox.</th>
@@ -480,16 +524,30 @@ COUNTROWS (
         </div>
 
         <div class="build">
-          <h3>Como eu construo esse tipo de relatório</h3>
+          <h3>Como eu construo esse relatório</h3>
           <ul class="chips">
-            <li>Power Query</li><li>Páginas separadas por tema</li><li>Medidas DAX</li><li>Segmentadores</li><li>Interações entre visuais</li><li>Formatação condicional</li>
+            <li>Power Query (M)</li><li>Esquema estrela</li><li>Páginas separadas por tema</li><li>Medidas DAX</li><li>Segmentadores</li><li>Formatação condicional</li>
           </ul>
+          <div class="model-meta">Modelo estrela: fMovimentacoes (N) ──► (1) dItens [Categoria IN EPI/Operação] · (1) dCalendario · (1) dAlmoxarifados</div>
           <p>A mesma base de itens alimenta as duas páginas de estoque; o que muda é o filtro de página por categoria, do jeito que eu separava os relatórios para cada público entender o seu:</p>
-          <pre class="dax">Itens críticos de EPI =
+          <div class="code-grid">
+            <div>
+              <p class="code-label">Medidas DAX</p>
+              <pre class="dax">Itens críticos de EPI =
 CALCULATE (
     [Itens abaixo do mínimo],
-    Itens[Categoria] = "EPI"
+    dItens[Categoria] = "EPI"
 )</pre>
+            </div>
+            <div>
+              <p class="code-label">Power Query (M)</p>
+              <pre class="dax">CategoriasOperacao = {"EPI", "Escritório e TI", "Manutenção", "Consumo interno"},
+ItensOperacao = Table.SelectRows(
+    dItens,
+    each List.Contains(CategoriasOperacao, [Categoria])
+)</pre>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -587,7 +645,7 @@ CALCULATE (
 
           <div class="grid">
             <div class="visual">
-              <h3>Requisições no filtro <span class="hint">(pendentes mais antigas primeiro)</span></h3>
+              <div class="table-head"><h3>Requisições no filtro <span class="hint">(pendentes mais antigas primeiro)</span></h3><button type="button" class="btn-csv" data-csv="requisicoes">Exportar CSV</button></div>
               <table>
                 <thead><tr>
                   <th>Requisição</th><th>Setor · Solicitante</th><th>Item / serviço</th>
@@ -615,19 +673,35 @@ CALCULATE (
         </div>
 
         <div class="build">
-          <h3>Como eu construí</h3>
+          <h3>Como eu construo esse relatório</h3>
           <ul class="chips">
-            <li>Power Query</li><li>Medidas DAX</li><li>Segmentadores</li><li>Interações entre visuais</li><li>Colunas empilhadas por status</li>
+            <li>Power Query (M)</li><li>Esquema estrela</li><li>Medidas DAX</li><li>Segmentadores</li><li>Interações entre visuais</li><li>Colunas empilhadas por status</li>
           </ul>
+          <div class="model-meta">Modelo estrela: fRequisicoes (N) ──► (1) dSetores · (1) dSolicitantes · (1) dCalendario</div>
           <p>Padronizo setor, solicitante, tipo e status no Power Query, e deixo atendimento e tempo médio como medidas DAX, recalculadas a cada filtro e a cada clique num gráfico:</p>
-          <pre class="dax">% atendidas =
-DIVIDE ( [Requisições atendidas], [Total de requisições] )
+          <div class="code-grid">
+            <div>
+              <p class="code-label">Medidas DAX</p>
+              <pre class="dax">% atendidas =
+DIVIDE ( [Requisições atendidas], [Total de requisições], 0 )
 
 Tempo médio de atendimento =
 AVERAGEX (
-    FILTER ( Requisicoes, Requisicoes[Status] = "Atendida" ),
-    Requisicoes[Data atendimento] - Requisicoes[Data abertura]
+    FILTER ( fRequisicoes, fRequisicoes[Status] = "Atendida" ),
+    DATEDIFF ( fRequisicoes[Data abertura], fRequisicoes[Data atendimento], DAY )
 )</pre>
+            </div>
+            <div>
+              <p class="code-label">Power Query (M)</p>
+              <pre class="dax">Padronizado = Table.TransformColumns(
+    fRequisicoes,
+    {
+        {"Setor", each Text.Proper(Text.Trim(_)), type text},
+        {"Status", each Text.Proper(Text.Trim(_)), type text}
+    }
+)</pre>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -727,7 +801,7 @@ AVERAGEX (
 
           <div class="grid">
             <div class="visual">
-              <h3>Notas no filtro <span class="hint">(mais recentes primeiro)</span></h3>
+              <div class="table-head"><h3>Notas no filtro <span class="hint">(mais recentes primeiro)</span></h3><button type="button" class="btn-csv" data-csv="notas">Exportar CSV</button></div>
               <table>
                 <thead><tr>
                   <th>Documento</th><th>Fornecedor</th><th>Emissão</th>
@@ -755,24 +829,46 @@ AVERAGEX (
         </div>
 
         <div class="build">
-          <h3>Como eu construí</h3>
+          <h3>Como eu construo esse relatório</h3>
           <ul class="chips">
-            <li>Power Query</li><li>Classificação de divergências</li><li>Medidas DAX</li><li>Segmentadores</li><li>Interações entre visuais</li><li>Colunas empilhadas por status</li>
+            <li>Power Query (M)</li><li>Esquema estrela</li><li>Classificação de divergências</li><li>Medidas DAX</li><li>Segmentadores</li><li>Colunas empilhadas por status</li>
           </ul>
+          <div class="model-meta">Modelo estrela: fNotasFiscais (N) ──► (1) dFornecedores · (1) dTiposDoc · (1) dCalendario</div>
           <p>Padronizo fornecedor, tipo de documento e status no Power Query, e deixo a taxa de divergência como medida DAX, recalculada a cada filtro e a cada clique num gráfico:</p>
-          <pre class="dax">Taxa de divergência =
-DIVIDE ( [Notas divergentes], [Total de notas] )
+          <div class="code-grid">
+            <div>
+              <p class="code-label">Medidas DAX</p>
+              <pre class="dax">Taxa de divergência =
+DIVIDE ( [Notas divergentes], [Total de notas], 0 )
 
 Valor em aberto =
 CALCULATE (
     [Valor total das notas],
-    Notas[Status] IN { "Pendente", "Divergente" }
+    fNotasFiscais[Status] IN { "Pendente", "Divergente" }
 )</pre>
+            </div>
+            <div>
+              <p class="code-label">Power Query (M)</p>
+              <pre class="dax">Limpo = Table.TransformColumns(
+    fNotasFiscais,
+    {{"Fornecedor", each Text.Proper(Text.Trim(_)), type text}}
+),
+SemVazio = Table.ReplaceValue(
+    Limpo, null, "Sem divergência", Replacer.ReplaceValue, {"Divergencia"}
+)</pre>
+            </div>
+          </div>
         </div>
       </section>
 
       <footer>
         <p>Recriação feita por Guilherme Broggio Sousa a partir de temas de Power BI que eu trabalhava na Nadir. Todos os dados exibidos são fictícios e nenhum detalhe interno da empresa aparece aqui.</p>
+        <p class="footer-links">
+          <a href="../">← Voltar ao portfólio</a>
+          <a href="https://github.com/Morgadoxss" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/guilherme-broggio-de-sousa-65332a324" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href="mailto:guibroggio@gmail.com">guibroggio@gmail.com</a>
+        </p>
       </footer>
     </main>
 
@@ -827,7 +923,7 @@ CALCULATE (
       function donutHTML(entradas, grupo, selecionado, centroTopo, centroBase){
         var total = entradas.reduce(function(s,e){ return s + e.valor; }, 0) || 1;
         var raio = 62, circ = 2 * Math.PI * raio, acumulado = 0;
-        var svg = '<svg viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Gráfico de rosca clicável">';
+        var svg = '<svg viewBox="0 0 160 160" width="160" height="160" role="group" aria-label="Gráfico de rosca clicável">';
         entradas.forEach(function(e){
           var frac = e.valor / total;
           if (frac > 0){
@@ -839,8 +935,8 @@ CALCULATE (
           }
           acumulado += frac;
         });
-        svg += '<text x="80" y="76" text-anchor="middle" font-size="26" font-weight="700" fill="#252423">' + centroTopo + '</text>' +
-               '<text x="80" y="98" text-anchor="middle" font-size="12" fill="#605e5c">' + centroBase + '</text></svg>';
+        svg += '<text x="80" y="76" text-anchor="middle" font-size="26" font-weight="700" fill="#252423" pointer-events="none">' + centroTopo + '</text>' +
+               '<text x="80" y="98" text-anchor="middle" font-size="12" fill="#605e5c" pointer-events="none">' + centroBase + '</text></svg>';
         var legenda = entradas.map(function(e){
           var cls = selecionado === e.rotulo ? "sel" : (selecionado !== "all" ? "dim" : "");
           return '<li><button type="button" class="' + cls + '" data-cross data-group="' + grupo + '" data-value="' + esc(e.rotulo) + '" aria-pressed="' + (selecionado === e.rotulo) + '">' +
@@ -916,8 +1012,27 @@ CALCULATE (
 
       var filtroProd = { periodo:"all", categoria:"all", almox:"all", status:"all", mes:"all", item:"all" };
       var filtroMat = { periodo:"all", categoria:"all", almox:"all", status:"all", mes:"all", item:"all" };
-      var cfgProd = { canvas:"dash-prod", p:"p1", filtro:filtroProd, cats:["Matéria-prima","Embalagens"] };
-      var cfgMat = { canvas:"dash-materiais", p:"p2", filtro:filtroMat, cats:["EPI","Escritório e TI","Manutenção","Consumo interno"] };
+      var EXPORT_ROWS = { prod: [], materiais: [], requisicoes: [], notas: [] };
+      function csvCell(v){
+        var s = String(v == null ? "" : v);
+        return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }
+      function exportarCSV(chave){
+        var rows = EXPORT_ROWS[chave] || [];
+        if (!rows.length) return;
+        var csv = "\uFEFF" + rows.map(function(r){ return r.map(csvCell).join(";"); }).join("\r\n");
+        var blob = new Blob([csv], { type:"text/csv;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "power-bi-" + chave + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+      }
+      var cfgProd = { key:"prod", canvas:"dash-prod", p:"p1", filtro:filtroProd, cats:["Matéria-prima","Embalagens"] };
+      var cfgMat = { key:"materiais", canvas:"dash-materiais", p:"p2", filtro:filtroMat, cats:["EPI","Escritório e TI","Manutenção","Consumo interno"] };
       var COR_CATEGORIA = { "Matéria-prima":"#12239e", "Embalagens":"#118dff", "Manutenção":"#744ec2", "EPI":"#e66c37", "Escritório e TI":"#5c2e91", "Consumo interno":"#00a3a3" };
       var COR_ALMOX = { "Silos e pátios":"#12239e", "Central":"#118dff", "Expedição":"#e66c37", "Manutenção":"#744ec2" };
       var COR_STATUS_ITEM = { "Crítico":"#d64550", "Atenção":"#c19c00", "Adequado":"#1aab40" };
@@ -979,35 +1094,50 @@ CALCULATE (
           });
           return { mes:m, compras:compras, consumo:consumo };
         });
-        var W = 640, H = 280, padL = 8, padR = 8, padT = 26, padB = 30;
+        var W = 640, H = 290, padL = 8, padR = 8, padT = 36, padB = 30;
         var maxV = Math.max.apply(null, porMes.map(function(p){ return Math.max(p.compras, p.consumo); }).concat([1]));
         var plotW = W - padL - padR, plotH = H - padT - padB;
         var slot = plotW / porMes.length, barW = Math.min(56, slot * 0.52);
-        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Compras e consumo por mês; clique num mês para filtrar">';
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="group" aria-label="Compras e consumo por mês; clique num mês para filtrar">';
         [0.25,0.5,0.75,1].forEach(function(f){
           var y = padT + plotH * (1 - f);
           svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W-padR) + '" y2="' + y + '" stroke="#edebe9" stroke-width="1"/>';
         });
-        var pontos = [];
+        var pontos = [], labels = [];
         porMes.forEach(function(p, k){
           var cx = padL + slot * k + slot / 2;
           var hC = plotH * p.compras / maxV, hU = plotH * p.consumo / maxV;
           var op = (filtro1.mes !== "all" && Number(filtro1.mes) !== p.mes) ? ' opacity="0.3"' : "";
+          var tip = MESES[p.mes] + " — Compras: " + fmtBRL(p.compras) + " · Consumo: " + fmtBRL(p.consumo);
           svg += '<g' + op + '>';
           svg += '<rect x="' + (cx - barW/2) + '" y="' + (padT + plotH - hC) + '" width="' + barW + '" height="' + hC + '" fill="#118dff"/>';
-          svg += '<text x="' + cx + '" y="' + (padT + plotH - hC - 6) + '" text-anchor="middle" font-size="12" fill="#605e5c">' + esc(fmtCompact(p.compras).replace("R$ ","")) + '</text>';
           svg += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle" font-size="13" font-weight="' + (Number(filtro1.mes) === p.mes ? "700" : "400") + '" fill="#605e5c">' + MESES[p.mes] + '</text>';
           svg += "</g>";
+          labels.push({ cx:cx, y:padT + plotH - Math.max(hC, hU) - 10, txt:fmtCompact(p.compras).replace("R$ ",""), op:op });
           // Área de clique larga sobre a coluna inteira
           svg += '<rect x="' + (padL + slot * k) + '" y="' + padT + '" width="' + slot + '" height="' + plotH + '" fill="transparent" ' +
-                 'data-cross data-group="mes" data-value="' + p.mes + '" tabindex="0" role="button" aria-label="Filtrar pelo mês de ' + MESES[p.mes] + '">' +
-                 '<title>' + MESES[p.mes] + " — compras " + fmtBRL(p.compras) + ", consumo " + fmtBRL(p.consumo) + '</title></rect>';
+                 'data-cross data-group="mes" data-value="' + p.mes + '" data-tip="' + esc(tip) + '" tabindex="0" role="button" aria-label="Filtrar pelo mês de ' + MESES[p.mes] + '">' +
+                 '<title>' + esc(tip) + '</title></rect>';
           pontos.push([cx, padT + plotH - hU]);
         });
         svg += '<polyline points="' + pontos.map(function(p){ return p[0] + "," + p[1]; }).join(" ") + '" fill="none" stroke="#e66c37" stroke-width="3" pointer-events="none"/>';
         pontos.forEach(function(p){ svg += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#e66c37" pointer-events="none"/>'; });
+        labels.forEach(function(lb){ svg += '<text x="' + lb.cx + '" y="' + lb.y + '" text-anchor="middle" font-size="12" font-weight="600" fill="#252423" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" pointer-events="none"' + lb.op + '>' + esc(lb.txt) + '</text>'; });
         svg += "</svg>";
-        $(cfg.p + "-combo").innerHTML = svg;
+        var comboEl = $(cfg.p + "-combo");
+        comboEl.innerHTML = svg;
+        var tipEl = $(cfg.p + "-combo-tip");
+        var selMesObj = filtro1.mes !== "all" ? porMes.filter(function(p){ return String(p.mes) === String(filtro1.mes); })[0] : null;
+        var defaultTip = selMesObj ? (MESES[selMesObj.mes] + " — Compras: " + fmtBRL(selMesObj.compras) + " · Consumo: " + fmtBRL(selMesObj.consumo)) : "Passe o mouse ou clique num mês para detalhar e filtrar.";
+        tipEl.textContent = defaultTip;
+        comboEl.querySelectorAll("[data-tip]").forEach(function(el){
+          function show(){ tipEl.textContent = el.getAttribute("data-tip"); }
+          function reset(){ tipEl.textContent = defaultTip; }
+          el.addEventListener("mouseenter", show);
+          el.addEventListener("focus", show);
+          el.addEventListener("mouseleave", reset);
+          el.addEventListener("blur", reset);
+        });
 
         // --- Barras por categoria (ignora o próprio filtro, destaca a selecionada) ---
         function barrasAgrupadas(exceto, campo, cores, grupo, selecionado){
@@ -1034,11 +1164,15 @@ CALCULATE (
         }).join("") : '<p class="empty">Nenhum item neste filtro.</p>';
 
         // --- Tabela de itens que pedem ação ---
-        var linhas = lista.map(function(it){
+        var todasLinhas = lista.map(function(it){
           var saldo = it.meses[ultimoMes].saldo;
           var consumoMedio = mesesIdx.reduce(function(s,m){ return s + it.meses[m].consumo; }, 0) / mesesIdx.length;
           return { it:it, saldo:saldo, cobertura: consumoMedio > 0 ? Math.round(saldo / (consumoMedio/30)) : 0, st:statusItem(saldo, it.minimo) };
-        }).sort(function(a,b){ return a.cobertura - b.cobertura; }).slice(0, 10);
+        }).sort(function(a,b){ return a.cobertura - b.cobertura; });
+        EXPORT_ROWS[cfg.key] = [["Item","Categoria","Almoxarifado","Saldo","Estoque minimo","Cobertura (dias)","Valor em estoque (R$)","Status"]].concat(
+          todasLinhas.map(function(l){ return [l.it.nome, l.it.categoria, l.it.almox, l.saldo, l.it.minimo, l.cobertura, (l.saldo * l.it.custo).toFixed(2).replace(".",","), l.st.rotulo]; })
+        );
+        var linhas = todasLinhas.slice(0, 10);
         $(cfg.p + "-table").innerHTML = linhas.length ? linhas.map(function(l){
           return "<tr>" +
             '<td data-label="Item">' + esc(l.it.nome) + "</td>" +
@@ -1218,7 +1352,11 @@ CALCULATE (
         }).join("") : '<p class="empty">Nenhuma nota neste filtro.</p>';
 
         // --- Tabela de notas ---
-        var recentes = lista.slice().sort(function(a,b){ return (b.mes - a.mes) || (b.dia - a.dia); }).slice(0, 10);
+        var todasRecentes = lista.slice().sort(function(a,b){ return (b.mes - a.mes) || (b.dia - a.dia); });
+        EXPORT_ROWS.notas = [["Documento","Tipo","Fornecedor","Emissao","Valor (R$)","Status","Divergencia"]].concat(
+          todasRecentes.map(function(nt){ return [nt.numero, nt.tipo, nt.fornecedor, nt.dia + "/" + MESES[nt.mes], nt.valor.toFixed(2).replace(".",","), nt.status, nt.divergencia]; })
+        );
+        var recentes = todasRecentes.slice(0, 10);
         $("table-notas").innerHTML = recentes.length ? recentes.map(function(nt){
           return "<tr>" +
             '<td data-label="Documento">' + esc(nt.numero) + '<br><span style="color:var(--visual-muted);font-size:12px">' + esc(nt.tipo) + "</span></td>" +
@@ -1371,10 +1509,14 @@ CALCULATE (
         $("r-donut").innerHTML = donut.svg;
         $("r-donut-legend").innerHTML = donut.legenda;
 
-        var ordenadas = lista.slice().sort(function(a,b){
+        var todasOrdenadas = lista.slice().sort(function(a,b){
           if (a.status !== b.status) return a.status === "Pendente" ? -1 : 1;
           return b.tempo - a.tempo;
-        }).slice(0, 10);
+        });
+        EXPORT_ROWS.requisicoes = [["Requisicao","Tipo","Setor","Solicitante","Item / servico","Categoria","Quantidade","Abertura","Status","Tempo (dias)"]].concat(
+          todasOrdenadas.map(function(r){ return [r.numero, r.tipo, r.setor, r.solicitante, r.item, r.categoria, r.qtd, r.dia + "/" + MESES[r.mes], r.status, r.tempo]; })
+        );
+        var ordenadas = todasOrdenadas.slice(0, 10);
         $("r-table").innerHTML = ordenadas.length ? ordenadas.map(function(r){
           return "<tr>" +
             '<td data-label="Requisição">' + esc(r.numero) + '<br><span style="color:var(--visual-muted);font-size:12px">' + esc(r.tipo) + "</span></td>" +
@@ -1434,20 +1576,51 @@ CALCULATE (
         });
       });
 
+      document.querySelectorAll("[data-csv]").forEach(function(btn){
+        btn.addEventListener("click", function(){ exportarCSV(btn.getAttribute("data-csv")); });
+      });
+
       var tabs = [
-        { tab:$("tab-estoque"), panel:$("panel-estoque") },
-        { tab:$("tab-materiais"), panel:$("panel-materiais") },
-        { tab:$("tab-requisicoes"), panel:$("panel-requisicoes") },
-        { tab:$("tab-notas"), panel:$("panel-notas") }
+        { tab:$("tab-estoque"), panel:$("panel-estoque"), hash:"estoque" },
+        { tab:$("tab-materiais"), panel:$("panel-materiais"), hash:"epi" },
+        { tab:$("tab-requisicoes"), panel:$("panel-requisicoes"), hash:"requisicoes" },
+        { tab:$("tab-notas"), panel:$("panel-notas"), hash:"notas" }
       ];
-      tabs.forEach(function(t){
-        t.tab.addEventListener("click", function(){
-          tabs.forEach(function(o){
-            o.tab.setAttribute("aria-selected", o === t ? "true" : "false");
-            o.panel.hidden = o !== t;
-          });
+      function ativarAba(idx, atualizarHash){
+        tabs.forEach(function(o, j){
+          var ativo = j === idx;
+          o.tab.setAttribute("aria-selected", ativo ? "true" : "false");
+          o.tab.tabIndex = ativo ? 0 : -1;
+          o.panel.hidden = !ativo;
+        });
+        if (atualizarHash && history.replaceState) history.replaceState(null, "", "#" + tabs[idx].hash);
+      }
+      function idxPorHash(){
+        var h = (location.hash || "").replace("#", "");
+        for (var i = 0; i < tabs.length; i++){ if (tabs[i].hash === h) return i; }
+        return -1;
+      }
+      tabs.forEach(function(t, i){
+        t.tab.addEventListener("click", function(){ ativarAba(i, true); });
+        t.tab.addEventListener("keydown", function(ev){
+          var next = -1;
+          if (ev.key === "ArrowRight") next = (i + 1) % tabs.length;
+          else if (ev.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+          else if (ev.key === "Home") next = 0;
+          else if (ev.key === "End") next = tabs.length - 1;
+          if (next !== -1){
+            ev.preventDefault();
+            ativarAba(next, true);
+            tabs[next].tab.focus();
+          }
         });
       });
+      window.addEventListener("hashchange", function(){
+        var i = idxPorHash();
+        if (i !== -1) ativarAba(i, false);
+      });
+      var initIdx = idxPorHash();
+      ativarAba(initIdx !== -1 ? initIdx : 0, false);
 
       renderEstoque(cfgProd);
       renderEstoque(cfgMat);
