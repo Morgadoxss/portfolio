@@ -168,20 +168,20 @@ const PROJECTS: Project[] = [
     problem:
       'Conferir NF-e e nota de carga contra pedidos de compra manualmente deixa passar divergências de preço, quantidade faltante, imposto fora do padrão ou CNPJ inválido.',
     did:
-      'Desenvolvi em Java 21 (records, BigDecimal, DOM XML com proteção XXE) um conciliador que audita CNPJ/chave de 44 dígitos, aplica tolerância de 2% no preço e exporta CSV, SQL (DDL + INSERT), JSON e relatório HTML interativo.',
+      'Desenvolvi em Java 21 (records, BigDecimal, DOM XML com proteção XXE) um conciliador multi-itens que audita CNPJ/chave de 44 dígitos, confere ICMS/IPI/frete com tolerância de 2% no preço e exporta CSV, SQL, JSON e painel HTML (GitHub Primer Dark · Ribbon / BI).',
     result:
-      '12 XMLs auditados (5 conferidas, 6 divergentes, 1 pendente), 18 testes automatizados no CI e relatório interativo no ar no GitHub Pages com detalhe do XML por nota.',
+      '72 XMLs multi-itens (200 itens, Jul–Dez 2026: 44 conferidas, 21 divergentes, 7 pendentes), 32 testes automatizados e painel no ar com inspetor XML×Pedido e validador Mod-11 ao vivo.',
     highlights: [
-      'Validação de CNPJ e chave NF-e (44 dígitos) via módulo 11',
-      'Parser XML com proteção XXE desabilitando DOCTYPE',
-      'Cálculo financeiro exato com BigDecimal e tolerância de 2%',
-      'Exporta CSV, SQL (DDL + INSERT), JSON e relatório HTML'
+      '72 NF-es multi-itens (6 meses, ICMS + IPI + frete)',
+      'Inspetor XML × Pedido item a item + ranking de risco',
+      'Validador ao vivo de CNPJ, chave 44 díg. (Mod-11) e XML',
+      'Parser XML com proteção XXE e exportação CSV/SQL/JSON'
     ],
     stack: ['Java 21', 'XML', 'SQL', 'BigDecimal'],
     category: 'sistemas',
     site: 'https://morgadoxss.github.io/conciliador-nfe-java/',
     repo: 'https://github.com/Morgadoxss/conciliador-nfe-java',
-    accent: '#EA580C',
+    accent: '#1F6FEB',
     print: 'prints/conciliador-nfe.jpg'
   },
   {
