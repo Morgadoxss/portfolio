@@ -31,7 +31,7 @@ function whatsappLink(message: string) {
   return WHATSAPP_BASE + encodeURIComponent(message)
 }
 
-type ProjectCategory = 'ia' | 'dados' | 'python'
+type ProjectCategory = 'ia' | 'dados' | 'sistemas' | 'python'
 
 type Project = {
   name: string
@@ -52,8 +52,9 @@ type Project = {
 
 const PROJECT_FILTERS: { id: 'todos' | ProjectCategory; label: string }[] = [
   { id: 'todos', label: 'Todos' },
-  { id: 'ia', label: 'IA & Full-Stack' },
+  { id: 'sistemas', label: 'Java · C++ · C#' },
   { id: 'dados', label: 'Dados & BI' },
+  { id: 'ia', label: 'IA & Full-Stack' },
   { id: 'python', label: 'Python' }
 ]
 
@@ -159,6 +160,81 @@ const PROJECTS: Project[] = [
     print: 'prints/helpdesk.jpg'
   },
   {
+    name: 'Conciliador NF-e',
+    tagline: 'Auditoria de XMLs em Java 21',
+    origin: 'Origem: rotina na Nadir e B4B Imports',
+    description:
+      'Motor em Java 21 (zero dependências) que lê XMLs de NF-e, valida CNPJ/chave (módulo 11), confere totais/ICMS com BigDecimal e cruza cada nota com o pedido de compra.',
+    problem:
+      'Conferir NF-e e nota de carga contra pedidos de compra manualmente deixa passar divergências de preço, quantidade faltante, imposto fora do padrão ou CNPJ inválido.',
+    did:
+      'Desenvolvi em Java 21 (records, BigDecimal, DOM XML com proteção XXE) um conciliador que audita CNPJ/chave de 44 dígitos, aplica tolerância de 2% no preço e exporta CSV, SQL (DDL + INSERT), JSON e relatório HTML interativo.',
+    result:
+      '12 XMLs auditados (5 conferidas, 6 divergentes, 1 pendente), 18 testes automatizados no CI e relatório interativo no ar no GitHub Pages com detalhe do XML por nota.',
+    highlights: [
+      'Validação de CNPJ e chave NF-e (44 dígitos) via módulo 11',
+      'Parser XML com proteção XXE desabilitando DOCTYPE',
+      'Cálculo financeiro exato com BigDecimal e tolerância de 2%',
+      'Exporta CSV, SQL (DDL + INSERT), JSON e relatório HTML'
+    ],
+    stack: ['Java 21', 'XML', 'SQL', 'BigDecimal'],
+    category: 'sistemas',
+    site: 'https://morgadoxss.github.io/conciliador-nfe-java/',
+    repo: 'https://github.com/Morgadoxss/conciliador-nfe-java',
+    accent: '#EA580C',
+    print: 'prints/conciliador-nfe.jpg'
+  },
+  {
+    name: 'Motor Curva ABC',
+    tagline: 'Pareto e ponto de pedido em C++20',
+    origin: 'Origem: estoque industrial e e-commerce',
+    description:
+      'Motor em C++20 (CMake + CTest, -O3) que processa 100 mil movimentações CSV em 28 ms, classifica Curva ABC (80/15/5%) e calcula estoque de segurança e ponto de reposição.',
+    problem:
+      'Em estoques com grande volume de movimentações, tratar todos os SKUs com o mesmo peso em planilhas lentas causa ruptura em itens críticos e capital parado em baixo giro.',
+    did:
+      'Implementei em C++20 um parser CSV bufferizado com std::from_chars e motor estatístico para Curva A/B/C, desvio padrão (σ), estoque de segurança (Z·σ·√L) e relatório HTML com gráfico de Pareto e simulador.',
+    result:
+      '100.000 movimentações (48 SKUs) processadas em 28,21 ms (3,54M linhas/s), CTest 100% aprovado no CI e painel interativo no ar no GitHub Pages com simulação de nível de serviço.',
+    highlights: [
+      'Benchmark real: 100.000 linhas em 28,21 ms (3,54M linhas/s)',
+      'Curva ABC (Pareto), desvio padrão, ES e ponto de pedido',
+      'Gráfico de Pareto SVG + simulador de Z e lead time',
+      'Zero dependências externas, CMake + CTest no CI'
+    ],
+    stack: ['C++20', 'CMake', 'CTest', 'Estatística'],
+    category: 'sistemas',
+    site: 'https://morgadoxss.github.io/curva-abc-cpp/',
+    repo: 'https://github.com/Morgadoxss/curva-abc-cpp',
+    accent: '#4F46E5',
+    print: 'prints/curva-abc.jpg'
+  },
+  {
+    name: 'Margem Marketplaces',
+    tagline: 'Lucro líquido e preço em C# / .NET 8',
+    origin: 'Origem: rotina na B4B Imports',
+    description:
+      'Motor financeiro e Minimal API em C# / .NET 8 que aplica taxas de Mercado Livre, Shopee e Magalu, frete e imposto, aponta SKUs no prejuízo e sugere preço para 15% de margem.',
+    problem:
+      'Vender em marketplaces sem descontar comissão por anúncio, taxa fixa de ticket baixo (R$ 6 no ML < R$ 79 / R$ 4 na Shopee), frete e imposto esconde anúncios dando prejuízo.',
+    did:
+      'Construí em C# / .NET 8 (decimal financeiro, zero NuGets) o motor de regras por canal, endpoints Minimal API (/api/summary, /api/skus, /api/simulate), exportação CSV e dashboard com simulador de precificação.',
+    result:
+      '24 anúncios auditados (6 no prejuízo sinalizados com preço sugerido), 11 testes aprovados no CI e simulador interativo publicado no GitHub Pages.',
+    highlights: [
+      'Regras reais: ML Clássico/Premium (<R$ 79), Shopee e Magalu',
+      'Cálculo de break-even e preço mínimo para 15% de margem',
+      'ASP.NET Core Minimal API + exportação CSV/JSON',
+      'Simulador interativo de precificação por canal no navegador'
+    ],
+    stack: ['C#', '.NET 8', 'ASP.NET', 'Financeiro'],
+    category: 'sistemas',
+    site: 'https://morgadoxss.github.io/margem-marketplaces-dotnet/',
+    repo: 'https://github.com/Morgadoxss/margem-marketplaces-dotnet',
+    accent: '#6D28D9',
+    print: 'prints/margem-marketplaces.jpg'
+  },
+  {
     name: 'Tá Barato?',
     tagline: 'Comparação e monitoramento de preços',
     origin: 'Projeto autoral · GitHub Pages',
@@ -251,10 +327,11 @@ const SKILL_GROUPS: {
   },
   {
     title: 'Desenvolvimento',
-    skills: ['Python', 'React', 'TypeScript', 'Node', 'APIs REST', 'Java', 'C++'],
+    skills: ['Python', 'Java', 'C++', 'C# (.NET)', 'React', 'TypeScript', 'Node', 'APIs REST'],
     ondeUsei: [
-      { label: 'FluentIA', href: 'https://morgadoxss.github.io/fluentia/' },
-      { label: 'VagaCerta', href: 'https://morgadoxss.github.io/vagacerta-preview/' }
+      { label: 'Conciliador NF-e (Java)', href: 'https://morgadoxss.github.io/conciliador-nfe-java/' },
+      { label: 'Curva ABC (C++)', href: 'https://morgadoxss.github.io/curva-abc-cpp/' },
+      { label: 'Margem Marketplaces (C#)', href: 'https://morgadoxss.github.io/margem-marketplaces-dotnet/' }
     ]
   },
   {
@@ -1057,7 +1134,7 @@ export default function App() {
             </div>
             <div className="grid grid-cols-3 gap-2 p-2 sm:gap-3 sm:p-3">
               {[
-                { valor: '7', rotulo: 'projetos publicados' },
+                { valor: '10', rotulo: 'projetos publicados' },
                 { valor: '4', rotulo: 'dashboards Power BI' },
                 { valor: '3', rotulo: 'experiências profissionais' }
               ].map((kpi) => (
@@ -1082,7 +1159,7 @@ export default function App() {
       <Section
         id="projetos"
         title="Projetos"
-        subtitle="7 sistemas no ar pelo GitHub Pages, testáveis agora — cada um com estudo de caso (problema, solução e resultado) e código aberto no GitHub."
+        subtitle="10 sistemas no ar pelo GitHub Pages, testáveis agora — cada um com estudo de caso (problema, solução e resultado) e código aberto no GitHub."
         compact
       >
         <ProjectsCarousel />

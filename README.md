@@ -20,6 +20,9 @@ coloquei no ar, com link direto para cada site e para o código no GitHub.
 | **FluentIA** | Inglês e espanhol para brasileiros: 285 lições, duas vozes e tutor de IA (Supabase) | https://morgadoxss.github.io/fluentia/ |
 | **Gestão de Estoque** | Rotina real da Nadir: compras, estoque, expedição e NFs com dashboard estilo Power BI | https://morgadoxss.github.io/gestao-de-estoque/ |
 | **HelpDesk Pro** | Rotina real da Sniper: chamados sem prioridade viram fila com SLA e métricas | https://morgadoxss.github.io/helpdesk-pro/ |
+| **Conciliador NF-e** | Java 21: auditoria de XMLs de NF-e × pedidos, CNPJ/chave (mód. 11), SQL e CSV | https://morgadoxss.github.io/conciliador-nfe-java/ |
+| **Motor Curva ABC** | C++20: 100 mil movimentações em 28 ms, Pareto ABC e ponto de pedido | https://morgadoxss.github.io/curva-abc-cpp/ |
+| **Margem Marketplaces** | C# / .NET 8: lucro líquido, taxas ML/Shopee/Magalu e preço sugerido | https://morgadoxss.github.io/margem-marketplaces-dotnet/ |
 | **Tá Barato?** | Comparação de preços entre lojas, histórico em gráfico e alertas de queda | https://morgadoxss.github.io/monitor-de-precos/ |
 | **Controle Financeiro** | Receitas, despesas, meta mensal e exportação CSV em Python (FastAPI + SQLite) | https://morgadoxss.github.io/controle-financeiro/ |
 | **AutoPrime Veículos** | Projeto da UMC refeito full-stack: React/TS + Python/FastAPI + SQL | https://morgadoxss.github.io/concessionaria/ |
@@ -29,7 +32,7 @@ Cada projeto traz estudo de caso completo (*Problema → O que eu fiz → Result
 ## Tecnologias que uso
 
 - **Dados & BI:** Power BI, Dashboards, Power Query, Excel, SQL, PostgreSQL
-- **Desenvolvimento:** Python, React, TypeScript, Node, APIs REST, Java, C++
+- **Desenvolvimento:** Python, Java, C++, C# (.NET), React, TypeScript, Node, APIs REST
 - **Cloud & Sistemas:** Supabase, Git/GitHub, Office 365, SAP, JDE Edwards, Bling
 
 ## Stack deste site
